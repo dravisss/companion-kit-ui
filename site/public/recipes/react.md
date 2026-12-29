@@ -2,13 +2,21 @@
 
 Selecione um caminho para o seu aplicativo. Instale os pacotes para atualizar por versão ou copie o código pelo registry para adaptá-lo. O código original usa a licença 0BSD.
 
+## Instalar pelo npm
+
+Em um projeto com React 19 e React DOM 19, instale os dois pacotes na mesma versão.
+
+```sh
+npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
+```
+
 ## Idioma por área
 
 O idioma padrão é o português brasileiro. Envolva os componentes em `<CompanionLocale language="en" messages={english}>` para usar inglês. Importe `CompanionLocale` e `english` de `@companion-kit/react`. Mantenha o provedor montado para preservar o estado e alterne para `language="pt-BR"` com `messages={{}}`. O catálogo usa `examples` para traduzir também seus exemplos. [Guia em inglês](../en/recipes/react.md).
 
 ## Pacotes locais
 
-Use React 19, React DOM 19 e um bundler com suporte a módulos ESM e CSS. Esta prévia usa os arquivos da versão 0.1.0-beta.1. Os dois pacotes precisam estar na mesma instalação para o npm resolver a dependência do núcleo.
+Use React 19, React DOM 19 e um bundler com suporte a módulos ESM e CSS. Esta opção usa os arquivos da versão 0.1.0-beta.1. Os dois pacotes precisam estar na mesma instalação para o npm resolver a dependência do núcleo.
 
 Abra o terminal no projeto que receberá o kit. Defina CK_ORIGIN com a origem do catálogo, com protocolo, porta quando necessária e caminho do projeto, sem barra final. O comando usa curl e shasum.
 

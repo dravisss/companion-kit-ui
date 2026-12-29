@@ -25,19 +25,8 @@ export function Guide({
   const trUI = useKitCopy();
   const lang = import.meta.env.BASE_URL.slice(0, -1) + (trUI.language === "en" ? "/en" : "");
   const [copy, setCopy] = useState(false);
-  const files = [core, react].map(
-    (pkg) => pkg.name.slice(1).replace("/", "-") + "-" + pkg.version + ".tgz",
-  );
+  const install = "npm install " + [core, react].map(pkg => pkg.name + "@" + pkg.version).join(" ");
   const url = location.origin + import.meta.env.BASE_URL.slice(0, -1);
-  const install = `CK_ORIGIN="${url}"
-mkdir -p vendor/companion-kit && (
-  cd vendor/companion-kit || exit 1
-  for file in ${files.join(" ")} SHA256SUMS
-  do
-    curl -fsSLO "$CK_ORIGIN/downloads/$file" || exit 1
-  done
-  shasum -a 256 -c SHA256SUMS
-) && npm install ${files.map((file) => "./vendor/companion-kit/" + file).join(" ")}`;
   const registry = "pnpm dlx shadcn add " + url + "/r/mascot-playground.json";
   const example =
     !copy && trUI.language === "en"
@@ -76,7 +65,7 @@ export default function App() {
         >
           <button aria-pressed={!copy} onClick={() => setCopy(false)}>
             <Box size={17} />
-            {trUI("Pacotes")}
+            npm
           </button>
           <button aria-pressed={copy} onClick={() => setCopy(true)}>
             <Files size={17} />
@@ -97,18 +86,12 @@ export default function App() {
                 "Use o terminal de um projeto TypeScript com shadcn configurado. Confira os arquivos antes de substituir componentes que você já personalizou.",
               )
             ) : (
-              <>
-                {trUI(
-                  "No terminal do projeto, use Bash, curl e shasum para baixar e verificar a versão",
-                )}{" "}
-                <code>{react.version}</code>
-                {trUI(". Guarde os arquivos em")}{" "}
-                <code>vendor/companion-kit</code>{" "}
-                {trUI("para reinstalar sem depender do catálogo.")}
-              </>
+              trUI.language === "en"
+                ? "Run this command in your React 19 project. Keep both packages on the same beta version."
+                : "Execute o comando no seu projeto React 19. Mantenha os dois pacotes na mesma versão beta."
             )}
           </p>
-          <Code key={String(copy)} language={copy ? "Terminal" : "Bash"}>
+          <Code key={String(copy)} language="Terminal">
             {copy ? registry : install}
           </Code>
           <div className="guide-links actions">
@@ -121,9 +104,11 @@ export default function App() {
               </>
             ) : (
               <>
-                <a href={import.meta.env.BASE_URL + "downloads/SHA256SUMS"}>
-                  {trUI("Verificar integridade")}
-                </a>
+                {[core, react].map(pkg => (
+                  <a key={pkg.name} href={"https://www.npmjs.com/package/" + pkg.name}>
+                    {pkg.name}
+                  </a>
+                ))}
                 <a
                   href={
                     trUI.language === "en"

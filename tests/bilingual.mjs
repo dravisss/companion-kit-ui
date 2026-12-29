@@ -48,8 +48,15 @@ try {
       await page.locator(`.guide-sources a[href^="${base}en/"]`).count(),
       9,
     );
+    const verifyInstall = async () => {
+      const command = await page.locator(".guide .snippet pre").first().innerText();
+      assert.match(command, /^npm install @companion-kit\/core@(\S+) @companion-kit\/react@\1$/);
+      assert.equal(await page.locator('.guide a[href^="https://www.npmjs.com/package/"]').count(), 2);
+    };
+    await verifyInstall();
     assert.ok((await page.locator(".guide").innerText()).includes('language="en"'));
     await toggle("pt-BR");
+    await verifyInstall();
     assert.ok(!(await page.locator(".guide").innerText()).includes('language="en"'));
     await toggle("en");
     await button("shadcn").click();

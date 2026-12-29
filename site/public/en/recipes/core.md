@@ -1,9 +1,9 @@
 # Run a mission with the core package
 
-Download and verify the archives using the [installation guide](https://dravisss.github.io/companion-kit-ui/en/recipes/react.md). This example only needs the core package. If you installed both packages already, skip the install command.
+Install the core package on its own for this Node.js example. If you already installed both packages using the React guide, skip this step.
 
 ```sh
-npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz
+npm install @companion-kit/core@0.1.0-beta.1
 ```
 
 ## Run a session from start to finish

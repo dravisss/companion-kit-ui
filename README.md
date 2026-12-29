@@ -33,12 +33,13 @@ The coordinated demos use scripted interactions and save work in the browser. Yo
 
 ## Add a companion to React 19
 
-Run `pnpm package` in this repository. Copy the two archives and `SHA256SUMS` from `site/public/downloads/` into `vendor/companion-kit/` in your React 19 app. In that app, install both archives together.
+Install [core](https://www.npmjs.com/package/@companion-kit/core) and [React](https://www.npmjs.com/package/@companion-kit/react) together in a React 19 project. Pin both to the same beta.
 
 ```sh
-(cd vendor/companion-kit && shasum -a 256 -c SHA256SUMS) &&
-npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz ./vendor/companion-kit/companion-kit-react-0.1.0-beta.1.tgz
+npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
 ```
+
+For offline installation, follow the [archive instructions](site/public/en/recipes/react.md#install-from-archives).
 
 Render this client component and import the stylesheet once. Write a draft, minimize the companion and reopen it to check continuity.
 
@@ -83,6 +84,12 @@ Create the adapter on the client. Start with the [runnable mock session](site/pu
 ## Português
 
 [Abrir a biblioteca em português](https://dravisss.github.io/companion-kit-ui/?lang=pt-BR)
+
+Em um projeto com React 19, instale os dois pacotes na mesma versão.
+
+```sh
+npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
+```
 
 Use EN e PT no cabeçalho ou compartilhe `/?lang=pt-BR#biblioteca`. A preferência fica neste navegador. O aplicativo pode definir o idioma por área com `CompanionLocale`.
 

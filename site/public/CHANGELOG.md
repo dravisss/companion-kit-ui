@@ -2,7 +2,7 @@
 
 ## 0.1.0-beta.1 · Beta pública
 
-O código original, incluindo o dos mascotes, usa a licença 0BSD. As licenças de terceiros permanecem em vigor. A marca fica fora dessa concessão. A publicação no npm está pendente.
+O código original, incluindo o dos mascotes, usa a licença 0BSD. As licenças de terceiros permanecem em vigor. A marca fica fora dessa concessão. Os pacotes @companion-kit/core e @companion-kit/react estão disponíveis no npm com a tag beta.
 
 ### Compor uma interface
 
