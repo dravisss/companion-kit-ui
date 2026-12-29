@@ -50,14 +50,14 @@ import '@companion-kit/react/styles.css'
 
 export default function App() {
   return (
-    <CompanionLocale language="en" messages={english}>
+    <CompanionLocale language="en" messages={english} examples>
       <FloatingCompanion character="orb" appearance="midnight" />
     </CompanionLocale>
   )
 }
 ```
 
-This example uses a built-in simulation. For real data, pass your adapter to a stable provider. The host owns authentication, permissions, storage and model calls. The kit renders state and forwards user actions.
+The `examples` flag translates the built-in simulation’s sample data. Omit it when you connect your own adapter so the kit preserves user content. Keep the provider mounted between interactions. The host owns authentication, permissions, storage and model calls. The kit renders state and forwards user actions.
 
 ```tsx
 'use client'
