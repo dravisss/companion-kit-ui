@@ -1,6 +1,6 @@
 Companion Kit · Avisos de terceiros
 
-Prévia 0.1.0-beta.1 · O código original do Companion Kit, incluindo o código dos mascotes, usa a licença 0BSD. A marca não faz parte dessa concessão. Os avisos abaixo identificam as dependências diretas instaladas para esta prévia. As versões no aplicativo consumidor podem variar. Consulte também os arquivos de licença das dependências transitivas na árvore instalada.
+Prévia 0.1.0-beta.2 · O código original do Companion Kit, incluindo o código dos mascotes, usa a licença 0BSD. A marca não faz parte dessa concessão. Os avisos abaixo identificam as dependências diretas instaladas para esta prévia. As versões no aplicativo consumidor podem variar. Consulte também os arquivos de licença das dependências transitivas na árvore instalada.
 
 The original code, including the mascot code, is available under 0BSD. No trademark rights are granted. The following notices cover third-party dependencies and the fonts used on the catalog site.
 

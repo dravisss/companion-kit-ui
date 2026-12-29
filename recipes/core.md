@@ -3,7 +3,7 @@
 O núcleo roda sem React. Para este exemplo, use Node.js 22 ou superior. Se já instalou os dois pacotes pelo guia React, pule esta etapa.
 
 ```sh
-npm install @companion-kit/core@0.1.0-beta.1
+npm install @companion-kit/core@0.1.0-beta.2
 ```
 
 Salve o exemplo em `mission.mjs` e rode `node mission.mjs`. A execução deve imprimir o título de um artefato.

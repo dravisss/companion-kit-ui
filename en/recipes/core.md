@@ -3,7 +3,7 @@
 Install the core package on its own for this Node.js example. If you already installed both packages using the React guide, skip this step.
 
 ```sh
-npm install @companion-kit/core@0.1.0-beta.1
+npm install @companion-kit/core@0.1.0-beta.2
 ```
 
 ## Run a session from start to finish
