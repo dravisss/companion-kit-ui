@@ -204,6 +204,14 @@
   background: var(--sf-soft);
   overflow: hidden;
 }
+.ck-s-stage[data-overlay="true"] {
+  position: absolute;
+  inset: 0;
+  height: auto;
+  background: transparent;
+  pointer-events: none;
+  border-radius: 0;
+}
 .ck-s-stage[data-viewport="true"] {
   position: fixed;
   inset: 0;
@@ -278,6 +286,23 @@
   border-radius: 0;
   max-width: none;
   max-height: none;
+}
+.ck-s-dock[data-standalone="true"] {
+  flex-direction: column;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 0;
+  background: transparent;
+  border: 0;
+}
+.ck-s-dock[data-standalone="true"] .ck-s-host {
+  padding: 0;
+}
+.ck-s-dock[data-standalone="true"] .ck-s-side {
+  width: min(390px, 100vw);
+  max-width: 100%;
+  border: 1px solid var(--sf-line);
+  border-radius: 14px;
 }
 .ck-s-side:modal {
   position: fixed;

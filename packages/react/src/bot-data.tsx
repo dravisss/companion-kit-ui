@@ -24,6 +24,8 @@ export interface PersistentBot {
   autonomy: "ask" | "draft" | "auto";
 }
 export interface BotBaseProps {
+  /** Opt into the catalog fixtures. Host data always takes precedence. */
+  demo?: boolean;
   bots?: PersistentBot[];
   botId?: string;
   onBotChange?: (id: string) => void;
@@ -31,6 +33,10 @@ export interface BotBaseProps {
   presentation?: "full" | "compact" | "focus";
   state?: "ready" | "loading" | "empty" | "error";
   onRetry?: () => void;
+}
+const noBots: PersistentBot[] = [];
+export function botTeam({ bots, demo }: Pick<BotBaseProps, "bots" | "demo">) {
+  return bots ?? (demo ? demoBots : noBots);
 }
 export const demoBots: PersistentBot[] = [
   {

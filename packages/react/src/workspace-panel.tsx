@@ -20,7 +20,7 @@ export type WorkspaceFile = {
 };
 export interface WorkspacePanelProps extends Pick<
   BotBaseProps,
-  "state" | "onRetry" | "presentation"
+  "demo" | "state" | "onRetry" | "presentation"
 > {
   groups?: { label: string; files: WorkspaceFile[] }[];
   label?: string;
@@ -33,6 +33,7 @@ export interface WorkspacePanelProps extends Pick<
   children?: ReactNode;
 }
 export function WorkspacePanel({
+  demo,
   groups,
   label = "Painel de artefatos",
   heading = "Artefatos",
@@ -47,7 +48,7 @@ export function WorkspacePanel({
   presentation,
 }: WorkspacePanelProps = {}) {
   const trUI = useKitCopy();
-  if (!groups && !children)
+  if (demo && !groups && !children)
     return (
       <WorkspacePanelDemo
         presentation={presentation}
@@ -96,7 +97,7 @@ export function WorkspacePanel({
         }}
         state={state}
         onRetry={onRetry}
-        empty={!!groups && !groups.some((g) => g.files.length) && !children}
+        empty={!groups?.some((g) => g.files.length) && !children}
       >
         {groups && (
           <div className="ck-workspace-files team-files-list">

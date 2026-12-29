@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import {
   BotBoundary,
+  botTeam,
   demoBots,
   type BotBaseProps,
   type PersistentBot,
@@ -36,7 +37,7 @@ function Pane({
       <BotBoundary
         state={p.state}
         onRetry={p.onRetry}
-        empty={empty || !(p.bots ?? demoBots).length}
+        empty={empty || !botTeam(p).length}
       >
         <div className="cr-sheet">{children}</div>
       </BotBoundary>
@@ -55,7 +56,7 @@ export interface BotTakeoverProps extends BotBaseProps {
   onReturn?: (action: "resume" | "skip") => void | Promise<void>;
 }
 export function BotTakeover(p: BotTakeoverProps = {}) {
-  const bots = p.bots ?? demoBots,
+  const bots = botTeam(p),
     b = bots.find((x) => x.id === p.botId) ?? bots[0];
   return (
     <Pane p={p}>{b && <Takeover key={b.id + p.task} {...p} bot={b} />}</Pane>
@@ -63,8 +64,9 @@ export function BotTakeover(p: BotTakeoverProps = {}) {
 }
 function Takeover({
   bot,
-  task = "Conferir autorização da entrevista",
-  reason = "O termo permite usar o relato sem identificar a fonte?",
+  demo,
+  task = demo ? "Conferir autorização da entrevista" : bot.activity,
+  reason = demo ? "O termo permite usar o relato sem identificar a fonte?" : "",
   onReturn,
   preview,
   presentation,
@@ -113,14 +115,15 @@ function Takeover({
             <p>{trUI.sample(reason)}</p>
           )}
           {step === "mine" &&
-            (preview ?? (
-              <blockquote>
-                {trUI(
-                  "“Autorizo a publicação do relato sem o meu nome e sem a identificação da embarcação.”",
-                )}
-                <small>{trUI("Termo 02 · trecho de demonstração")}</small>
-              </blockquote>
-            ))}
+            (preview ??
+              (demo && (
+                <blockquote>
+                  {trUI(
+                    "“Autorizo a publicação do relato sem o meu nome e sem a identificação da embarcação.”",
+                  )}
+                  <small>{trUI("Termo 02 · trecho de demonstração")}</small>
+                </blockquote>
+              )))}
           {error && (
             <p role="alert">
               {trUI("O controle continua com você. Tente novamente.")}
@@ -129,7 +132,7 @@ function Takeover({
           <footer>
             <button
               type="button"
-              disabled={busy}
+              disabled={busy || (!demo && !onReturn)}
               onClick={() => (step === "mine" ? go("waiting") : finish("skip"))}
             >
               {trUI.label(step === "mine" ? "Voltar" : "Pular etapa")}
@@ -137,7 +140,7 @@ function Takeover({
             <button
               type="button"
               className="cr-main"
-              disabled={busy}
+              disabled={busy || (!demo && !onReturn)}
               onClick={() => (step === "mine" ? finish("resume") : go("mine"))}
             >
               {step === "mine" ? <Check /> : <Hand />}
@@ -166,7 +169,7 @@ function Takeover({
           )}
         </p>
       )}
-      {!onReturn && <small>{trUI("Simulação local")}</small>}
+      {demo && !onReturn && <small>{trUI("Simulação local")}</small>}
     </div>
   );
 }
@@ -175,7 +178,7 @@ export interface BotTemplatePickerProps extends BotBaseProps {
 }
 export function BotTemplatePicker(p: BotTemplatePickerProps = {}) {
   const trUI = useKitCopy();
-  const bots = p.bots ?? demoBots;
+  const bots = botTeam(p);
   const [selected, pick] = useState(""),
     [term, search] = useState(""),
     [skill, filter] = useState(""),
@@ -253,11 +256,12 @@ export function BotTemplatePicker(p: BotTemplatePickerProps = {}) {
           <p>{trUI.sample(bot.description)}</p>
           <footer>
             <small>
-              {trUI.label(p.onChoose ? bot.role : "Simulação local")}
+              {trUI.label(p.onChoose || !p.demo ? bot.role : "Simulação local")}
             </small>
             <button
               type="button"
               className="cr-main"
+              disabled={!p.demo && !p.onChoose}
               onClick={() => {
                 p.onChoose?.(bot);
                 done(bot.id);
@@ -305,12 +309,12 @@ const stopped: StoppedTask[] = [
 ];
 export function BotResumeStack(p: BotResumeStackProps = {}) {
   const trUI = useKitCopy();
-  const bots = p.bots ?? demoBots;
+  const bots = botTeam(p);
   const [sent, finish] = useState<string[]>([]),
     [busy, wait] = useState(""),
     [err, fail] = useState(""),
     [selected, pick] = useState<Record<string, string>>({});
-  const rows = (p.tasks ?? (bots === demoBots ? stopped : [])).filter(
+  const rows = (p.tasks ?? (p.demo && bots === demoBots ? stopped : [])).filter(
     (t) => !sent.includes(t.id),
   );
   const focus = p.presentation === "focus",
@@ -377,7 +381,7 @@ export function BotResumeStack(p: BotResumeStackProps = {}) {
             <footer>
               <small>
                 {trUI.label(
-                  !p.onResume
+                  p.demo && !p.onResume
                     ? "Simulação local"
                     : t.botId === b.id
                       ? "Mesmo responsável"
@@ -386,7 +390,7 @@ export function BotResumeStack(p: BotResumeStackProps = {}) {
               </small>
               <button
                 type="button"
-                disabled={!!busy}
+                disabled={!!busy || (!p.demo && !p.onResume)}
                 className="cr-main"
                 onClick={async () => {
                   wait(t.id);

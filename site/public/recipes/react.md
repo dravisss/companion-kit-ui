@@ -7,7 +7,7 @@ Selecione um caminho para o seu aplicativo. Instale os pacotes para atualizar po
 Em um projeto com React 19 e React DOM 19, instale os dois pacotes na mesma versão.
 
 ```sh
-npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
+npm install @companion-kit/core@0.1.0-beta.2 @companion-kit/react@0.1.0-beta.2
 ```
 
 ## Idioma por área
@@ -16,7 +16,7 @@ O idioma padrão é o português brasileiro. Envolva os componentes em `<Compani
 
 ## Pacotes locais
 
-Use React 19, React DOM 19 e um bundler com suporte a módulos ESM e CSS. Esta opção usa os arquivos da versão 0.1.0-beta.1. Os dois pacotes precisam estar na mesma instalação para o npm resolver a dependência do núcleo.
+Use React 19, React DOM 19 e um bundler com suporte a módulos ESM e CSS. Esta opção usa os arquivos da versão 0.1.0-beta.2. Os dois pacotes precisam estar na mesma instalação para o npm resolver a dependência do núcleo.
 
 Abra o terminal no projeto que receberá o kit. Defina CK_ORIGIN com a origem do catálogo, com protocolo, porta quando necessária e caminho do projeto, sem barra final. O comando usa curl e shasum.
 
@@ -25,12 +25,12 @@ Abra o terminal no projeto que receberá o kit. Defina CK_ORIGIN com a origem do
 mkdir -p vendor/companion-kit
 (
   cd vendor/companion-kit || exit 1
-  for item in companion-kit-core-0.1.0-beta.1.tgz companion-kit-react-0.1.0-beta.1.tgz SHA256SUMS
+  for item in companion-kit-core-0.1.0-beta.2.tgz companion-kit-react-0.1.0-beta.2.tgz SHA256SUMS
   do
     curl -fsSLO "$CK_ORIGIN/downloads/$item" || exit 1
   done
   shasum -a 256 -c SHA256SUMS
-) && npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz ./vendor/companion-kit/companion-kit-react-0.1.0-beta.1.tgz
+) && npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.2.tgz ./vendor/companion-kit/companion-kit-react-0.1.0-beta.2.tgz
 ```
 
 Também é possível executar `pnpm package` no repositório e copiar os arquivos de `site/public/downloads` para `vendor/companion-kit` no aplicativo. Mantenha os arquivos junto ao projeto para reinstalações com o lockfile.
@@ -64,7 +64,15 @@ export function Assistente() {
 
 Se usar apenas o personagem, troque os dois imports do kit por `@companion-kit/react/characters` para o componente e `@companion-kit/react/characters.css` para o estilo. Evite carregar as duas folhas de estilo na mesma página.
 
-Para experimentar a composição completa, importe FloatingCompanion da mesma biblioteca e renderize `<FloatingCompanion />` na página do aplicativo. Confirme quais recursos usam dados locais antes de conectar um runtime. Para testar o personagem isolado, use `<MascotPlayground />`.
+Dentro de `CompanionProvider`, use `<Companion initialSurface="mascot" />`. O clique abre o chat compacto. Escape recolhe a conversa e preserva o rascunho. O HUD fica no menu de visualização. A barra abaixo do mascote só aparece se você passar `mascotActions` ou precisar desligar áudio ativo. Se controlar `surface`, aceite `popover` no seu `onSurfaceChange`.
+
+Sem provedor, `Companion` fica desconectado. Para experimentar dados fictícios, use `<FloatingCompanion demo />`. Se o próprio aplicativo fornece a sessão, habilite a voz de demonstração com `simulateVoice` no provedor apenas em testes.
+
+## Separar os exemplos dos dados do aplicativo
+
+Na versão em desenvolvimento, passe os dados do aplicativo diretamente e omita `demo`. Use `<TaskList tasks={[]} />` para uma fila vazia e `<TaskList demo />` para explorar a amostra. Alguns componentes, como `SpeechBubble`, não aparecem sem conteúdo. `WorkspaceSidebarDemo`, `BotDecisionDemo` e `ArtifactDiffDemo` são exemplos interativos. Para integrar, use os componentes sem o sufixo `Demo`.
+
+Forneça ao aplicativo as ações permitidas por meio de callbacks. Quando trocar de usuário ou organização, use uma `key` diferente para descartar rascunhos locais. O serviço do aplicativo continua responsável por validar cada operação.
 
 ## Copiar código com shadcn
 

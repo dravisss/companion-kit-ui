@@ -99,6 +99,7 @@ export type WorkMessage = {
 };
 type Command = void | Promise<void>;
 type Agents = {
+  demo?: boolean;
   agents?: readonly WorkAgent[];
   sessionId?: string;
   value?: string;
@@ -107,6 +108,7 @@ type Agents = {
   onCancel?: (id: string, runId: string) => Command;
 };
 type Tasks = {
+  demo?: boolean;
   tasks?: readonly WorkTask[];
   previousTasks?: readonly WorkTask[];
   onMove?: (task: WorkTask, status: WorkStatus) => Command;
@@ -299,7 +301,7 @@ const marks = new Map<string, string>([
 ]);
 function Avatar({ agent }: { agent: WorkAgent }) {
   const trUI = useKitCopy();
-  const path = marks.get(agent.id);
+  const path = sampleAgents.includes(agent) ? marks.get(agent.id) : undefined;
   return (
     <span className="ck-w-avatar" aria-hidden>
       {path ? (
@@ -409,7 +411,8 @@ function Provenance({ unit, children }: { unit: Unit; children?: ReactNode }) {
   );
 }
 function useSelection({
-  agents = sampleAgents,
+  demo = false,
+  agents = demo ? sampleAgents : [],
   value,
   selectedRunId,
   sessionId = "",
@@ -443,7 +446,7 @@ export function AgentSelector(props: Agents = {}) {
     <Panel
       icon={Bot}
       title={trUI("Agente da conversa")}
-      demo={props.agents === undefined}
+      demo={!!props.demo && props.agents === undefined}
     >
       <div className="ck-w-selector">
         <ChoicePicker
@@ -498,7 +501,7 @@ export function AgentRoster(props: Agents = {}) {
       title={trUI("Agentes disponíveis")}
       count={list.length}
       icon={Bot}
-      demo={props.agents === undefined}
+      demo={!!props.demo && props.agents === undefined}
     >
       {list.map((a) => (
         <button
@@ -563,10 +566,12 @@ function AgentInfo({ agent: a }: { agent: WorkAgent }) {
   );
 }
 export function SubagentCard({
+  demo = false,
   agent,
   onOpen,
-}: { agent?: WorkAgent; onOpen?: Agents["onSelect"] } = {}) {
+}: { demo?: boolean; agent?: WorkAgent; onOpen?: Agents["onSelect"] } = {}) {
   const trUI = useKitCopy();
+  if (!demo && !agent) return null;
   const a = agent ?? sampleAgents[2]!;
   return (
     <Panel title={trUI("Subagente")} icon={GitBranch} demo={!agent}>
@@ -632,7 +637,11 @@ function AgentDetail({
     </details>
   );
 }
-export function SubagentList({ agents, onSelect }: Agents = {}) {
+export function SubagentList({
+  demo = false,
+  agents = demo ? undefined : [],
+  onSelect,
+}: Agents = {}) {
   const trUI = useKitCopy();
   const list = unique(agents ?? sampleAgents.slice(1));
   const [onlyAttention, filter] = useState(false);
@@ -674,7 +683,11 @@ export function SubagentList({ agents, onSelect }: Agents = {}) {
     </Panel>
   );
 }
-export function AgentSwarm({ agents, onSelect }: Agents = {}) {
+export function AgentSwarm({
+  demo = false,
+  agents = demo ? undefined : [],
+  onSelect,
+}: Agents = {}) {
   const trUI = useKitCopy();
   const list = unique(agents ?? sampleAgents.slice(0, 3));
   const [errors, setErrors] = useState(false);
@@ -788,7 +801,10 @@ export function AgentSwarm({ agents, onSelect }: Agents = {}) {
     </Panel>
   );
 }
-export function DelegationTree({ agents }: Agents = {}) {
+export function DelegationTree({
+  demo = false,
+  agents = demo ? undefined : [],
+}: Agents = {}) {
   const trUI = useKitCopy();
   const list = unique(agents ?? sampleAgents),
     known = new Map(list.map((a) => [identity(a), a])),
@@ -1137,13 +1153,15 @@ function Timeline({
   );
 }
 export function AgentTimeline({
-  events,
-}: { events?: readonly WorkEvent[] } = {}) {
+  demo = false,
+  events = demo ? undefined : [],
+}: { demo?: boolean; events?: readonly WorkEvent[] } = {}) {
   return <Timeline events={events} byAgent />;
 }
 export function ExecutionTimeline({
-  events,
-}: { events?: readonly WorkEvent[] } = {}) {
+  demo = false,
+  events = demo ? undefined : [],
+}: { demo?: boolean; events?: readonly WorkEvent[] } = {}) {
   return <Timeline events={events} byAgent={false} />;
 }
 const sampleMessages: WorkMessage[] = [
@@ -1165,8 +1183,9 @@ const sampleMessages: WorkMessage[] = [
   },
 ];
 export function AgentCommunication({
-  messages,
-}: { messages?: readonly WorkMessage[] } = {}) {
+  demo = false,
+  messages = demo ? undefined : [],
+}: { demo?: boolean; messages?: readonly WorkMessage[] } = {}) {
   const trUI = useKitCopy();
   const [from, setFrom] = useState("");
   const rows = unique(messages ?? sampleMessages).filter(
@@ -1311,7 +1330,11 @@ function ParallelBranch({
     </div>
   );
 }
-export function ParallelExecution({ agents, onCancel }: Agents = {}) {
+export function ParallelExecution({
+  demo = false,
+  agents = demo ? undefined : [],
+  onCancel,
+}: Agents = {}) {
   const trUI = useKitCopy();
   const [sample, set] = useState<WorkAgent[]>(() =>
     sampleAgents
@@ -1362,7 +1385,7 @@ function Progress({
   milestones,
 }: {
   progress?: number;
-  label: string;
+  label?: string;
   milestones?: readonly number[];
 }) {
   const trUI = useKitCopy();
@@ -1376,13 +1399,17 @@ function Progress({
   return (
     <div className="ck-w-progress">
       <div className="ck-w-line">
-        <span className="ck-w-grow">{trUI.sample(label)}</span>
+        {label && <span className="ck-w-grow">{trUI.sample(label)}</span>}
         <strong>
           {trUI.label(value === undefined ? "Sem estimativa" : percent(value))}
         </strong>
       </div>
       <div className="ck-w-ruler">
-        <progress max={1} value={value} aria-label={trUI.label(label)} />
+        <progress
+          max={1}
+          value={value}
+          aria-label={trUI.label(label ?? "Progresso")}
+        />
         {Array.from(new Set(milestones))
           .filter((n) => n > 0 && n < 1)
           .map((n) => (
@@ -1394,19 +1421,20 @@ function Progress({
 }
 export function ProgressTracker(
   props: {
+    demo?: boolean;
     progress?: number;
     label?: string;
     milestones?: readonly number[];
   } = {},
 ) {
   const trUI = useKitCopy();
-  const preview = !("progress" in props) && !props.label;
+  const preview = !!props.demo && !("progress" in props) && !props.label;
   const [show, set] = useState(true);
   return (
     <Panel title={trUI("Progresso")} icon={ListChecks} demo={preview}>
       <Progress
         milestones={props.milestones}
-        label={trUI.label(props.label ?? "Análise")}
+        label={trUI.label(props.label ?? (preview ? "Análise" : undefined))}
         progress={preview && show ? 0.65 : props.progress}
       />
       {preview && (
@@ -1426,10 +1454,12 @@ const demoRun: WorkRun = {
     "Três decisões foram tomadas por consentimento. Uma delas será revista no próximo trimestre.",
 };
 export function MissionCard({
+  demo = false,
   run,
   onOpen,
-}: { run?: WorkRun; onOpen?: (id: string) => void } = {}) {
+}: { demo?: boolean; run?: WorkRun; onOpen?: (id: string) => void } = {}) {
   const trUI = useKitCopy();
+  if (!demo && !run) return null;
   const item = run ?? demoRun;
   return (
     <Panel title={trUI("Missão")} icon={Layers} demo={!run}>
@@ -1590,7 +1620,12 @@ function Count({ rows }: { rows: WorkTask[] }) {
     </span>
   );
 }
-export function TaskList({ tasks, onRetry, onInspect }: Tasks = {}) {
+export function TaskList({
+  demo = false,
+  tasks = demo ? undefined : [],
+  onRetry,
+  onInspect,
+}: Tasks = {}) {
   const trUI = useKitCopy();
   const [sample, set] = useState(sampleTasks);
   const rows = unique(tasks ?? sample);
@@ -1713,7 +1748,8 @@ export function TaskList({ tasks, onRetry, onInspect }: Tasks = {}) {
   );
 }
 export function ExecutionPlan({
-  tasks,
+  demo = false,
+  tasks = demo ? undefined : [],
   previousTasks,
   onInspect,
   onRetry,
@@ -1815,7 +1851,11 @@ export function ExecutionPlan({
     </Panel>
   );
 }
-export function TaskQueue({ tasks, onReorder }: Tasks = {}) {
+export function TaskQueue({
+  demo = false,
+  tasks = demo ? undefined : [],
+  onReorder,
+}: Tasks = {}) {
   const trUI = useKitCopy();
   const [sample, set] = useState<WorkTask[]>(() =>
     [
@@ -1969,7 +2009,11 @@ const columns: [string, WorkStatus[]][] = [
   ["Intervenção", ["waiting", "failed"]],
   ["Encerradas", ["completed", "cancelled"]],
 ];
-export function MissionBoard({ tasks, onMove }: Tasks = {}) {
+export function MissionBoard({
+  demo = false,
+  tasks = demo ? undefined : [],
+  onMove,
+}: Tasks = {}) {
   const trUI = useKitCopy();
   const [sample, set] = useState(sampleTasks);
   const rows = unique(tasks ?? sample);
@@ -2152,6 +2196,7 @@ export function MissionBoard({ tasks, onMove }: Tasks = {}) {
   );
 }
 type CheckpointProps = {
+  demo?: boolean;
   checkpointId?: string;
   version?: string;
   applied?: string;
@@ -2168,6 +2213,7 @@ export function Checkpoint(props: CheckpointProps = {}) {
   );
 }
 function CheckpointView({
+  demo: preview = false,
   checkpointId,
   label,
   applied,
@@ -2176,10 +2222,11 @@ function CheckpointView({
   onResume,
 }: CheckpointProps) {
   const trUI = useKitCopy();
-  const demo = checkpointId === undefined && !onResume;
+  const demo = preview && checkpointId === undefined && !onResume;
   const id = demo ? "R1·03" : checkpointId;
   const [done, set] = useState(new Set<string>());
   const { send, pending, notice } = useRequest();
+  if (!id && !label && !applied && !next) return null;
   return (
     <Panel title={trUI("Ponto de retomada")} icon={RotateCcw} demo={demo}>
       <div className="ck-w-anchor">
@@ -2255,18 +2302,20 @@ const examples: BackgroundJob[] = [
   },
 ];
 export function BackgroundJobs({
+  demo: preview = false,
   jobs,
   activeSessionId,
   supported,
   onOpen,
 }: {
+  demo?: boolean;
   jobs?: readonly BackgroundJob[];
   activeSessionId?: string;
   supported?: boolean;
   onOpen?: (sessionId: string) => void;
 } = {}) {
   const trUI = useKitCopy();
-  const demo = !jobs && supported === undefined && !onOpen;
+  const demo = preview && !jobs && supported === undefined && !onOpen;
   const [active, set] = useState("A");
   const rows = demo ? examples : (jobs ?? []);
   if (!demo && supported !== true) return null;
@@ -2339,6 +2388,7 @@ const demoTargets = [
   { id: "references", title: "Conferir referências" },
 ];
 export function ScheduledTasks({
+  demo: preview = false,
   targets,
   scheduled,
   confirmation,
@@ -2347,6 +2397,7 @@ export function ScheduledTasks({
 }: {
   confirmation?: string;
   targets?: readonly ScheduleTarget[];
+  demo?: boolean;
   scheduled?: readonly ScheduledWork[];
   onPauseChange?: (id: string, paused: boolean) => Command;
   onSchedule?: (
@@ -2356,7 +2407,8 @@ export function ScheduledTasks({
   ) => Command;
 } = {}) {
   const trUI = useKitCopy();
-  const demo = !scheduled && !onSchedule && !onPauseChange && !targets;
+  const demo =
+    preview && !scheduled && !onSchedule && !onPauseChange && !targets;
   const choices = demo ? demoTargets : (targets ?? []);
   const [picked, pick] = useState<string>();
   const target =
@@ -2366,7 +2418,11 @@ export function ScheduledTasks({
       : undefined);
   const [sample, set] = useState(calendar);
   const [local, setLocal] = useState("");
-  const [zone, setZone] = useState("America/Sao_Paulo");
+  const [zone, setZone] = useState(() =>
+    demo
+      ? "America/Sao_Paulo"
+      : Intl.DateTimeFormat().resolvedOptions().timeZone,
+  );
   const [error, setError] = useState("");
   const { send, pending, notice } = useRequest(confirmation);
   const rows = demo ? sample : (scheduled ?? []);

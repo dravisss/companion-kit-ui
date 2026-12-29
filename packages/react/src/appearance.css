@@ -54,7 +54,7 @@
   font-family: var(--ck-font, system-ui, sans-serif);
 }
 [data-ck-skin] :is(.ck-composer, .ck-rt, .ck-s-window, .ck-p-menu) {
-  border-radius: var(--ck-radius);
+  border-radius: var(--ck-radius, 14px);
 }
 [data-ck-skin]
   :is(.ck-talk, .ck-work, .ck-results)
@@ -81,7 +81,7 @@
   background: var(--ck-dark);
   color: #fff;
   border: 0;
-  border-radius: var(--ck-radius);
+  border-radius: var(--ck-radius, 14px);
   padding: 10px 16px;
 }
 [data-ck-skin] .ck-composer {
@@ -214,22 +214,31 @@
   padding: 0 0 10px;
 }
 .ck-mini-presence {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px;
+  display: grid;
+  justify-items: end;
+  gap: 6px;
 }
-.ck-mini-presence > button {
-  border: 0;
-  border-radius: 8px;
-  background: var(--ck-dark, #822f20);
-  color: white;
-  padding: 8px 12px;
+.ck-mini-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.ck-mini-actions > button {
+  border: 1px solid var(--ck-line, #e9dfd8);
+  border-radius: var(--ck-control-radius, 8px);
+  background: var(--ck-panel, #fffefa);
+  color: var(--ck-ink, #272220);
+  font: inherit;
+  padding: 6px 10px;
+  cursor: pointer;
 }
 .ck-hud-frame {
   position: relative;
   isolation: isolate;
   min-height: 340px;
   height: clamp(360px, 65dvh, 690px);
-  width: 100%;
+  width: min(420px, calc(100vw - 24px));
+  min-width: 100%;
+  max-width: 100%;
 }

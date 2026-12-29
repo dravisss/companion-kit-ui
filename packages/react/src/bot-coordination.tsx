@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import {
   BotBoundary,
-  demoBots,
+  botTeam,
   type BotBaseProps,
   type PersistentBot,
 } from "./bot-data";
@@ -374,7 +374,8 @@ function Activity({
   );
 }
 export function BotCoordination({
-  bots = demoBots,
+  demo,
+  bots = botTeam({ demo }),
   presentation,
   state,
   onRetry,
@@ -404,7 +405,7 @@ export function BotCoordination({
   const p = policy ?? config;
   const stage =
     phase ??
-    (local === "idle"
+    (demo && local === "idle"
       ? presentation === "compact"
         ? "blocked"
         : presentation === "focus"
@@ -418,6 +419,17 @@ export function BotCoordination({
   const detailsId = useId();
   const label =
     summary ??
+    (!demo
+      ? {
+          idle: "",
+          running: "Em andamento",
+          paused: "Trabalho em pausa",
+          blocked: "Aguardando decisão",
+          review: "Em revisão",
+          done: "Concluído",
+          cancelled: "Cancelado",
+        }[stage]
+      : undefined) ??
     {
       idle: "",
       running: "Conferindo as fontes",
@@ -429,11 +441,14 @@ export function BotCoordination({
     }[stage];
   const shown =
     tracks ??
-    bots.slice(0, 3).map((b) => ({
-      botId: b.id,
-      task: b.role,
-      status: stage === "paused" ? ("paused" as const) : ("active" as const),
-    }));
+    (!demo
+      ? []
+      : bots.slice(0, 3).map((b) => ({
+          botId: b.id,
+          task: b.role,
+          status:
+            stage === "paused" ? ("paused" as const) : ("active" as const),
+        })));
   const run = (key: CoordinationAction) => {
     if (onAction) onAction(key);
     else
@@ -461,7 +476,7 @@ export function BotCoordination({
     <button
       type="button"
       data-primary={primary}
-      disabled={!!disabledReason}
+      disabled={!!disabledReason || (!demo && !onAction)}
       onClick={() => run(key)}
     >
       {icon}
@@ -502,10 +517,15 @@ export function BotCoordination({
             primaryLabel={stage === "review" ? "Aprovar" : resolveLabel}
             onAccept={() => run(stage === "review" ? "approve" : "resolve")}
             onRevise={
-              stage === "review" && canRevise ? () => run("revise") : undefined
+              (demo || onAction) && stage === "review" && canRevise
+                ? () => run("revise")
+                : undefined
             }
-            onCancel={() => run("cancel")}
-            disabledReason={disabledReason}
+            onCancel={demo || onAction ? () => run("cancel") : undefined}
+            disabledReason={
+              disabledReason ??
+              (!demo && !onAction ? trUI("Somente leitura") : undefined)
+            }
             {...decision}
           />
         ) : (
@@ -573,7 +593,7 @@ export function BotCoordination({
               {stage === "running" && (
                 <>
                   {act("pause", "Pausar", <Pause size={13} />)}
-                  {!onAction && act("resolve", "Concluir análise")}
+                  {demo && !onAction && act("resolve", "Concluir análise")}
                 </>
               )}
               {stage === "paused" &&

@@ -57,9 +57,11 @@ type Data = {
   className?: string;
 };
 export interface GoalCardProps extends Data {
+  demo?: boolean;
   onOpen?: (goal: MissionGoal) => void;
 }
 export interface MissionMapProps extends Data {
+  demo?: boolean;
   view?: MissionView;
   defaultView?: MissionView;
   onViewChange?: (view: MissionView) => void;
@@ -210,8 +212,12 @@ const uid = (item: { runId: string; id: string }) =>
   JSON.stringify([item.runId, item.id]);
 const ownerOf = (task: MissionTask, agents: readonly MissionAgent[]) =>
   agents.find((a) => a.runId === task.runId && a.id === task.agentId);
-function dataFor({ goal, tasks, agents }: Data) {
-  const demo = !goal && !tasks && !agents;
+function dataFor({ goal, tasks, agents }: Data, showDemo: boolean) {
+  const demo =
+    showDemo &&
+    goal === undefined &&
+    tasks === undefined &&
+    agents === undefined;
   const scope = goal?.runId;
   return {
     demo,
@@ -440,7 +446,7 @@ function Goal({
 }
 export function GoalCard(props: GoalCardProps = {}) {
   const trUI = useKitCopy();
-  const data = dataFor(props);
+  const data = dataFor(props, props.demo === true);
   if (data.demo) {
     data.tasks = data.tasks.map((t) => ({
       ...t,
@@ -955,7 +961,7 @@ function Mission({
   );
 }
 export function MissionMap(options: MissionMapProps = {}) {
-  const data = dataFor(options);
+  const data = dataFor(options, options.demo === true);
   return (
     <Mission
       key={JSON.stringify([data.goal.id, data.goal.runId, data.demo])}

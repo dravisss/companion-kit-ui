@@ -77,15 +77,16 @@ function Avatar({ item, size = 26 }: { item: SidebarItem; size?: number }) {
       </span>
     );
 
-  const character = item.botId
-    ? undefined
-    : name === "Nadir"
-      ? "orb"
-      : name === "Lume"
-        ? "bot"
-        : name === "Vega"
-          ? "ghost"
-          : undefined;
+  const character =
+    item.botId || !sidebarExamples.includes(item)
+      ? undefined
+      : name === "Nadir"
+        ? "orb"
+        : name === "Lume"
+          ? "bot"
+          : name === "Vega"
+            ? "ghost"
+            : undefined;
   return character ? (
     <ProceduralMascot decorative paused size={size} character={character} />
   ) : (
@@ -95,6 +96,7 @@ function Avatar({ item, size = 26 }: { item: SidebarItem; size?: number }) {
   );
 }
 export type SidebarProps = {
+  demo?: boolean;
   layout?: SidebarLayout;
   items?: readonly SidebarItem[];
   value?: string;
@@ -207,7 +209,8 @@ const clean = (s: string) =>
 export function NavigationSidebar({
   view,
   layout: requested,
-  items = sidebarExamples,
+  demo = false,
+  items = demo ? sidebarExamples : [],
   value,
   onSelect,
   onCreate,
@@ -295,7 +298,8 @@ export function NavigationSidebar({
       reset();
     }
   }, [state]);
-  const all = [...local, ...(state === "empty" ? [] : items)];
+  const example = demo && items === sidebarExamples;
+  const all = [...(example ? local : []), ...(state === "empty" ? [] : items)];
   const pinned = (i: SidebarItem) =>
     (onPin ? i.pinned : (pins[i.id] ?? i.pinned)) ?? false;
   const matches = all.filter(
@@ -779,7 +783,7 @@ export function NavigationSidebar({
     filter(false);
   }
   const busy = state === "loading",
-    failed = state === "error" && !recovered;
+    failed = state === "error" && !(example && recovered);
   return (
     <nav
       className="ck-index"
@@ -799,7 +803,7 @@ export function NavigationSidebar({
         >
           <ListFilter />
         </button>
-        {(onCreate || items === sidebarExamples) && (
+        {(onCreate || example) && (
           <button
             type="button"
             aria-label={trUI("Nova conversa")}
@@ -919,6 +923,7 @@ export function NavigationSidebar({
             {trUI("Não foi possível atualizar.")}
             <button
               type="button"
+              disabled={!onRetry && !example}
               onClick={() => (onRetry ? onRetry() : retry(true))}
             >
               <RotateCw />
@@ -960,14 +965,14 @@ export function NavigationSidebar({
   );
 }
 export function HistorySidebar(p: SidebarProps = {}) {
-  return <NavigationSidebar {...p} view="history" />;
+  return <NavigationSidebar key={p.demo && !p.items ? "demo" : "host"} {...p} view="history" />;
 }
 export function ProjectSidebar(p: SidebarProps = {}) {
-  return <NavigationSidebar {...p} view="projects" />;
+  return <NavigationSidebar key={p.demo && !p.items ? "demo" : "host"} {...p} view="projects" />;
 }
 export function PrioritySidebar(p: SidebarProps = {}) {
-  return <NavigationSidebar {...p} view="priorities" />;
+  return <NavigationSidebar key={p.demo && !p.items ? "demo" : "host"} {...p} view="priorities" />;
 }
 export function BotSidebar(p: SidebarProps = {}) {
-  return <NavigationSidebar {...p} view="bots" />;
+  return <NavigationSidebar key={p.demo && !p.items ? "demo" : "host"} {...p} view="bots" />;
 }

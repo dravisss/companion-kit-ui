@@ -30,6 +30,7 @@ import {
 } from "lucide-react";
 import {
   BotBoundary,
+  botTeam,
   demoBots,
   type BotBaseProps,
   type PersistentBot,
@@ -62,7 +63,7 @@ function Frame({
       <BotBoundary
         state={base.state}
         onRetry={base.onRetry}
-        empty={empty || !(base.bots ?? demoBots).length}
+        empty={empty || !botTeam(base).length}
       >
         <header>
           {icon}
@@ -79,7 +80,8 @@ function Face({ bot, size = 30 }: { bot: PersistentBot; size?: number }) {
     <ProceduralMascot character={bot.character} size={size} decorative paused />
   );
 }
-function ownerOf({ bots = demoBots, botId }: BotBaseProps) {
+function ownerOf(props: BotBaseProps) {
+  const { bots = botTeam(props), botId } = props;
   return bots.find((b) => b.id === botId) ?? bots[0];
 }
 function Pages({
@@ -141,8 +143,8 @@ const demoSteps = [
 export function BotCollaboration(props: BotCollaborationProps = {}) {
   const trUI = useKitCopy();
   const {
-    bots = demoBots,
-    steps = bots === demoBots ? demoSteps : [],
+    bots = botTeam(props),
+    steps = props.demo && bots === demoBots ? demoSteps : [],
     presentation,
     onBotChange,
   } = props;
@@ -293,13 +295,16 @@ export function BotMemoryCapture(props: BotMemoryCaptureProps = {}) {
 function Capture({
   bot,
   presentation,
-  suggestion = "Revisar os horários com o diário antes de publicar.",
-  source = "Revisão da abertura",
+  demo,
+  suggestion = demo
+    ? "Revisar os horários com o diário antes de publicar."
+    : "",
+  source = demo ? "Revisão da abertura" : bot.name,
   onUpdateBot,
 }: BotMemoryCaptureProps & { bot: PersistentBot }) {
   const trUI = useKitCopy();
   const [text, write] = useState(suggestion);
-  const [editing, edit] = useState(false);
+  const [editing, edit] = useState(!suggestion);
   const [outcome, finish] = useState<"saved" | "dismissed">();
   const [mode, replace] = useState(false);
   const compact = presentation === "compact",
@@ -404,7 +409,7 @@ function Capture({
         <button
           type="button"
           className="ck-life-primary"
-          disabled={!text.trim() || match >= 0}
+          disabled={(!demo && !onUpdateBot) || !text.trim() || match >= 0}
           onClick={() => {
             const memory =
               focus && mode && existing
@@ -445,7 +450,9 @@ const modes = [
 function PolicyChoice({
   row,
   apply,
+  disabled,
 }: {
+  disabled: boolean;
   row: BotPermissionRow;
   apply: (mode: BotPermissionRow["mode"]) => void;
 }) {
@@ -460,6 +467,7 @@ function PolicyChoice({
         <button
           key={m.id}
           data-policy={m.id}
+          disabled={disabled}
           type="button"
           aria-label={trUI.label(m.label)}
           title={trUI.label(m.label)}
@@ -475,7 +483,11 @@ function PolicyChoice({
 }
 export function BotPermissionMatrix(props: BotPermissionMatrixProps = {}) {
   const trUI = useKitCopy();
-  const { rows = demoPermissions, presentation, onRowsChange } = props,
+  const {
+      rows = props.demo && !props.bots ? demoPermissions : [],
+      presentation,
+      onRowsChange,
+    } = props,
     bot = ownerOf(props);
   const [edits, adjust] = useState<Record<string, BotPermissionRow["mode"]>>(
     {},
@@ -487,7 +499,7 @@ export function BotPermissionMatrix(props: BotPermissionMatrixProps = {}) {
     JSON.stringify([bot?.id, rows[i].tool, rows[i].detail]);
   const visible = rows.map((row, i) => ({
     ...row,
-    mode: onRowsChange ? row.mode : (edits[key(i)] ?? row.mode),
+    mode: onRowsChange || !props.demo ? row.mode : (edits[key(i)] ?? row.mode),
   }));
   const compact = presentation === "compact",
     focus = presentation === "focus";
@@ -553,7 +565,11 @@ export function BotPermissionMatrix(props: BotPermissionMatrixProps = {}) {
                   <small>{trUI.sample(row.detail)}</small>
                 </span>
               </span>
-              <PolicyChoice row={row} apply={(mode) => update(i, mode)} />
+              <PolicyChoice
+                disabled={!props.demo && !onRowsChange}
+                row={row}
+                apply={(mode) => update(i, mode)}
+              />
             </div>
           );
         })}
@@ -561,7 +577,7 @@ export function BotPermissionMatrix(props: BotPermissionMatrixProps = {}) {
           <small role="status">{trUI("Nenhuma ferramenta neste grupo.")}</small>
         )}
       </div>
-      {!onRowsChange && (
+      {props.demo && !onRowsChange && (
         <small className="ck-life-foot">
           {trUI("Simulação local · sem alterar permissões reais")}
         </small>
@@ -627,9 +643,9 @@ const sampleRuns: BotRoutineRun[] = [
 export function BotRoutineTimeline(props: BotRoutineTimelineProps = {}) {
   const trUI = useKitCopy();
   const {
-    bots = demoBots,
+    bots = botTeam(props),
     presentation,
-    runs = bots === demoBots ? sampleRuns : [],
+    runs = props.demo && bots === demoBots ? sampleRuns : [],
     onOpenRun,
   } = props;
   const [selected, select] = useState<number>();
@@ -781,7 +797,7 @@ export function BotIntervention(props: BotInterventionProps = {}) {
       base={props}
       icon={<Pause />}
       title={trUI("Intervenção")}
-      caption={!props.onIntervene && "Simulação local"}
+      caption={props.demo && !props.onIntervene && "Simulação local"}
     >
       {bot && (
         <Controls
@@ -795,7 +811,8 @@ export function BotIntervention(props: BotInterventionProps = {}) {
 }
 function Controls({
   bot,
-  task = "Conferir as fontes da matéria",
+  demo,
+  task = demo ? "Conferir as fontes da matéria" : bot.activity,
   presentation,
   onIntervene,
 }: BotInterventionProps & { bot: PersistentBot }) {
@@ -838,14 +855,21 @@ function Controls({
           <small role="status">
             {trUI.sample(bot.name)} ·{" "}
             {trUI.label(
-              stopped ? "Encerrada" : paused ? "Em pausa" : "Em andamento",
+              !demo && !onIntervene
+                ? "Somente leitura"
+                : stopped
+                  ? "Encerrada"
+                  : paused
+                    ? "Em pausa"
+                    : "Em andamento",
             )}
           </small>
           <strong>{trUI.sample(task)}</strong>
         </span>
       </div>
       {instruction && <p>{trUI.sample(instruction)}</p>}
-      {!stopped &&
+      {(demo || onIntervene) &&
+        !stopped &&
         (confirmation ? (
           <div className="ck-life-confirm">
             <p>
@@ -918,7 +942,8 @@ function Controls({
               )}
               <button
                 type="button"
-                data-ui="end" aria-label={trUI("Encerrar")}
+                data-ui="end"
+                aria-label={trUI("Encerrar")}
                 title={trUI("Encerrar")}
                 className="ck-life-danger"
                 onClick={() => confirm(true)}

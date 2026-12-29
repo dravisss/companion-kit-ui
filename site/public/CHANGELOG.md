@@ -1,5 +1,9 @@
 # Companion Kit
 
+## 0.1.0-beta.2 · Exemplos explícitos
+
+Os componentes usam os dados do aplicativo por padrão. Para manter o exemplo, troque `<TaskList />` por `<TaskList demo />`. Em produção, use `<TaskList tasks={tarefas} />` e forneça os callbacks das ações. O mascote abre a conversa compacta diretamente. O teste de isolamento cobre 138 entradas em um aplicativo React externo.
+
 ## 0.1.0-beta.1 · Beta pública
 
 O código original, incluindo o dos mascotes, usa a licença 0BSD. As licenças de terceiros permanecem em vigor. A marca fica fora dessa concessão. Os pacotes @companion-kit/core e @companion-kit/react estão disponíveis no npm com a tag beta.

@@ -44,7 +44,7 @@ import {
 import { ProceduralMascot } from "./characters";
 import "./surfaces.css";
 
-type SurfaceBase = { title?: string; children?: ReactNode };
+type SurfaceBase = { demo?: boolean; title?: string; children?: ReactNode };
 export type SurfaceDisclosureProps = SurfaceBase & {
   open?: boolean;
   defaultOpen?: boolean;
@@ -252,7 +252,9 @@ export type FloatingWindowProps = SurfaceBase & {
   onRectChange?: (rect: WindowRect) => void;
   minimized?: boolean;
   onMinimizedChange?: (value: boolean) => void;
+  /** Parent containment overlays the nearest positioned ancestor when no host is supplied. */
   containment?: "parent" | "viewport";
+  demo?: boolean;
   resizable?: boolean;
   host?: ReactNode;
 };
@@ -289,6 +291,7 @@ export function FloatingWindow({
   minimized,
   onMinimizedChange,
   containment = "parent",
+  demo = false,
   children,
   host,
   resizable = false,
@@ -296,6 +299,7 @@ export function FloatingWindow({
 }: FloatingWindowProps = {}) {
   const trUI = useKitCopy();
   const viewport = containment === "viewport";
+  const overlay = viewport || (!demo && host == null);
   const ref = useRef<HTMLDivElement>(null);
   const bounds = useBounds(ref, viewport);
   const skin = usePortalSkin(viewport);
@@ -373,9 +377,10 @@ export function FloatingWindow({
       className="ck-surface ck-s-stage"
       ref={ref}
       data-viewport={viewport}
+      data-overlay={overlay}
       style={viewport ? skin.style : undefined}
     >
-      {host ?? (!viewport && !children ? <HostPaper /> : null)}
+      {host ?? (!viewport && demo && children == null ? <HostPaper /> : null)}
       <section
         className="ck-s-window"
         data-gesture={gesture ?? undefined}
@@ -421,7 +426,7 @@ export function FloatingWindow({
           </button>
         </header>
         <div id={body} hidden={mini} className="ck-s-content">
-          {trUI.sample(children ?? sample)}
+          {trUI.sample(children ?? (demo && !viewport ? sample : null))}
         </div>
         {resizable && !mini && (
           <button
@@ -465,20 +470,24 @@ export function DockedSidebar({
   onOpenChange,
   trigger,
   breakpoint = 470,
-}: SurfaceDisclosureProps & { host?: ReactNode; breakpoint?: number } = {}) {
+  demo = false,
+}: SurfaceDisclosureProps & { host?: ReactNode; breakpoint?: number; demo?: boolean } = {}) {
   const trUI = useKitCopy();
   const [shown, setShown] = useSetting(open, defaultOpen, onOpenChange);
   const region = useRef<HTMLDivElement>(null),
     sidebar = useRef<HTMLDialogElement>(null),
     anchor = useRef<HTMLButtonElement>(null);
   const { width } = useBounds(region);
-  const narrow = width > 0 && width < breakpoint;
+  const standalone = host == null && !demo;
+  const showTrigger = !standalone || trigger != null || (open === undefined && !shown);
+  const ready = standalone || width > 0;
+  const narrow = !standalone && width > 0 && width < breakpoint;
   const id = useId(),
     sample = useExample();
   const previous = useRef(false);
   useClientLayout(() => {
     const node = sidebar.current;
-    if (!node || !width) return;
+    if (!node || !ready) return;
     const focused = document.activeElement;
     const restore =
       focused instanceof HTMLElement && node.contains(focused) ? focused : null;
@@ -498,23 +507,32 @@ export function DockedSidebar({
         field.setSelectionRange(start, end);
     } else if (previous.current) anchor.current?.focus({ preventScroll: true });
     previous.current = shown;
-  }, [shown, narrow, !!width]);
+  }, [shown, narrow, ready]);
   return (
-    <div className="ck-surface ck-s-dock" ref={region} data-narrow={narrow}>
-      <div className="ck-s-host">
-        <button
-          type="button"
-          ref={anchor}
-          aria-controls={id}
-          aria-expanded={shown}
-          className="ck-s-action"
-          onClick={() => setShown(!shown)}
-        >
-          <PanelRight />
-          {trUI.sample(trigger ?? (shown ? "Recolher" : "Abrir painel"))}
-        </button>
-        {host ?? <HostPaper />}
-      </div>
+    <div
+      className="ck-surface ck-s-dock"
+      ref={region}
+      data-narrow={narrow}
+      data-standalone={standalone}
+    >
+      {(!standalone || showTrigger) && (
+        <div className="ck-s-host">
+          {showTrigger && (
+            <button
+              type="button"
+              ref={anchor}
+              aria-controls={id}
+              aria-expanded={shown}
+              className="ck-s-action"
+              onClick={() => setShown(!shown)}
+            >
+              <PanelRight />
+              {trUI.sample(trigger ?? (shown ? "Recolher" : "Abrir painel"))}
+            </button>
+          )}
+          {host ?? (demo ? <HostPaper /> : null)}
+        </div>
+      )}
       <dialog
         ref={sidebar}
         id={id}
@@ -542,16 +560,17 @@ export function DockedSidebar({
             <X />
           </button>
         </header>
-        <div className="ck-s-content">{trUI.sample(children ?? sample)}</div>
+        <div className="ck-s-content">{trUI.sample(children ?? (demo ? sample : null))}</div>
       </dialog>
     </div>
   );
 }
 export function ExpandablePanel({
+  demo = false,
   open,
   defaultOpen = true,
   onOpenChange,
-  title = "Conversa em andamento",
+  title = demo ? "Conversa em andamento" : "Conversa",
   summary,
   trigger,
   children,
@@ -598,13 +617,14 @@ export function ExpandablePanel({
           if (!body.current?.contains(e.relatedTarget)) inside.current = false;
         }}
       >
-        {trUI.sample(children ?? sample)}
+        {trUI.sample(children ?? (demo ? sample : null))}
       </div>
     </section>
   );
 }
 /** Portaled children unmount on close. Store drafts and reading position in the host. */
 export function FullscreenWorkspace({
+  demo = false,
   open,
   defaultOpen = false,
   onOpenChange,
@@ -641,12 +661,12 @@ export function FullscreenWorkspace({
               </Dialog.Close>
             </header>
             <div className="ck-s-content">
-              {children ?? (
+              {children ?? (demo && (
                 <div className="ck-s-spread">
                   <HostPaper />
                   {sample}
                 </div>
-              )}
+              ))}
             </div>
           </Dialog.Content>
         </Dialog.Portal>
@@ -655,7 +675,8 @@ export function FullscreenWorkspace({
   );
 }
 export function MiniPlayer({
-  title = "Voz · simulação",
+  demo = false,
+  title = demo ? "Voz · simulação" : "Voz",
   playback,
   muted,
   onMutedChange,
@@ -671,6 +692,7 @@ export function MiniPlayer({
 } = {}) {
   const trUI = useKitCopy();
   const [quiet, mute] = useSetting(muted, false, onMutedChange);
+  const hasAudio = demo || !!playback || muted !== undefined || !!onMutedChange;
   const [mini, minimize] = useSetting(minimized, false, onMinimizedChange);
   const id = useId();
   return (
@@ -683,7 +705,7 @@ export function MiniPlayer({
               ? playback.playing
                 ? "speaking"
                 : "idle"
-              : quiet
+              : quiet || !hasAudio
                 ? "idle"
                 : "listening"
           }
@@ -705,6 +727,7 @@ export function MiniPlayer({
               quiet ? "Ativar microfone" : "Silenciar microfone",
             )}
             className="ck-s-icon"
+            disabled={!demo && !onMutedChange}
             aria-pressed={quiet}
             onClick={() => mute(!quiet)}
           >
@@ -723,7 +746,7 @@ export function MiniPlayer({
         </button>
       </header>
       <div id={id} hidden={mini} className="ck-s-content">
-        {children ?? (
+        {children ?? (hasAudio && (
           <div className="ck-s-wave" role="status" data-quiet={quiet}>
             <span>
               {trUI.label(
@@ -747,7 +770,7 @@ export function MiniPlayer({
               />
             ))}
           </div>
-        )}
+        ))}
       </div>
     </section>
   );
@@ -792,7 +815,8 @@ export function CommandPalette({
   title = "Ações do Companion",
   trigger,
   children,
-  actions = exampleActions,
+  demo = false,
+  actions = demo ? exampleActions : [],
   onSelect,
   open,
   defaultOpen = false,
@@ -1017,7 +1041,7 @@ export function ContextualPopover({
 } = {}) {
   const trUI = useKitCopy();
   const [preview, setPreview] = useState<string>();
-  const demo = selection === undefined && !onAttach;
+  const demo = props.demo && selection === undefined && !onAttach;
   const text = selection ?? (demo ? excerpt : "");
   return (
     <Anchored
@@ -1061,6 +1085,7 @@ export function ContextualPopover({
   );
 }
 export function CompactCompanionPopover({
+  demo = false,
   title = "Companion",
   onExpand,
   children,
@@ -1082,7 +1107,7 @@ export function CompactCompanionPopover({
         )
       }
     >
-      {trUI.sample(children ?? sample)}
+      {trUI.sample(children ?? (demo ? sample : null))}
       {onExpand && (
         <Popover.Close className="ck-s-action" onClick={onExpand}>
           {trUI("Abrir conversa")} <ArrowUpRight />

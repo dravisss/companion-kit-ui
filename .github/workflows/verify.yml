@@ -23,5 +23,6 @@ jobs:
       - run: pnpm build
       - run: git diff --exit-code -- site/public/llms-full.txt site/public/en/llms-full.txt
       - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:isolation
       - run: pnpm test:release
       - run: bash scripts/check-host.sh --next

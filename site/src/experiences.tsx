@@ -567,6 +567,7 @@ function Room({
           mode !== "inline" && (
             <div className="xp-layer" data-docked={active}>
               <Companion
+                demo={!gemma}
                 pageFocus={focus}
                 contextIndicator={
                   <SharedIndicator sharing={sharing} compact detail />
@@ -705,6 +706,7 @@ function SessionRoom({
   return (
     <DemoEditor.Provider value={editor}>
       <CompanionProvider
+        simulateVoice={!gemma}
         {...runtime}
         voice={local && activeRoom ? mic : undefined}
         scope={{ sessionId: "ensaio", workspaceId: scene[0] }}

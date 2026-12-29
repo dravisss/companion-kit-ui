@@ -516,5 +516,28 @@ function Sample({
 export function BotAdmin(props: BotAdminProps): React.JSX.Element;
 export function BotAdmin(props?: BotBaseProps): React.JSX.Element;
 export function BotAdmin(props: BotAdminProps | BotBaseProps = {}) {
-  return "action" in props ? <Panel {...props} /> : <Sample {...props} />;
+  if ("action" in props)
+    return (
+      <Panel
+        {...props}
+        bots={props.bots ?? []}
+        archived={props.archived ?? []}
+      />
+    );
+  return props.demo && !props.bots ? (
+    <Sample {...props} />
+  ) : (
+    <BotBoundary
+      state={props.state}
+      onRetry={props.onRetry}
+      empty
+      copy={{
+        loading: "Carregando equipe…",
+        error: "Não foi possível consultar a equipe.",
+        empty: "Este item não está disponível.",
+      }}
+    >
+      {null}
+    </BotBoundary>
+  );
 }

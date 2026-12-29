@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import {
   BotBoundary,
-  demoBots,
+  botTeam,
   type PersistentBot,
   type BotBaseProps,
 } from "./bot-data";
@@ -65,17 +65,17 @@ const fold = (text: string) =>
     .toLocaleLowerCase("pt-BR");
 
 function useIdentity(props: BotIdentityProps) {
-  const { bots = demoBots, botId, onBotChange, onUpdateBot } = props;
+  const { bots = botTeam(props), botId, onBotChange, onUpdateBot } = props;
   const [selected, choose] = useState<string>();
   const [edits, setEdits] = useState<Record<string, Partial<PersistentBot>>>(
     {},
   );
   const raw = bots.find((item) => item.id === (botId ?? selected)) ?? bots[0];
-  const bot = raw && !onUpdateBot ? { ...raw, ...edits[raw.id] } : raw;
+  const bot = raw && props.demo && !onUpdateBot ? { ...raw, ...edits[raw.id] } : raw;
   function update(patch: Partial<PersistentBot>) {
     if (!bot) return;
     if (onUpdateBot) onUpdateBot({ ...bot, ...patch });
-    else
+    else if (props.demo)
       setEdits((old) => ({ ...old, [bot.id]: { ...old[bot.id], ...patch } }));
   }
   function select(id: string) {
@@ -93,7 +93,12 @@ function Frame({
   kind: string;
   children: ReactNode;
 }) {
-  const { state, onRetry, bots = demoBots, presentation = "full" } = settings;
+  const {
+    state,
+    onRetry,
+    bots = botTeam(settings),
+    presentation = "full",
+  } = settings;
   return (
     <section
       className={"ck-bot ck-bi ck-bi-" + kind}
@@ -411,14 +416,31 @@ function ProfileBody({
       {bot.description && (
         <p className="ck-be-bio">{trUI.sample(bot.description)}</p>
       )}
-      <BotEditor
-        bot={bot}
-        change={update}
-        team={options.bots ?? demoBots}
-        presentation={options.presentation}
-        onTest={options.onTest}
-        models={options.models}
-      />
+      {options.demo || options.onUpdateBot || options.onTest ? (
+        <BotEditor
+          bot={bot}
+          change={update}
+          team={botTeam(options)}
+          presentation={options.presentation}
+          onTest={options.onTest}
+          models={options.models}
+        />
+      ) : (
+        <div className="ck-be-stack">
+          {bot.instructions && <p>{trUI.sample(bot.instructions)}</p>}
+          {bot.soul && (
+            <details>
+              <summary>SOUL.md</summary>
+              <p>{trUI.sample(bot.soul)}</p>
+            </details>
+          )}
+          {!!bot.skills.length && <p>{trUI.sample(bot.skills.join(" · "))}</p>}
+          {!!bot.commands?.length && (
+            <p>{trUI.sample(bot.commands.join(" · "))}</p>
+          )}
+          {bot.model && <small>{trUI.sample(bot.model)}</small>}
+        </div>
+      )}
       <details className="ck-bi-notes" open={focus}>
         <summary>
           <Fingerprint size={15} aria-hidden />
@@ -473,7 +495,7 @@ export function BotProfile(props: BotIdentityProps = {}) {
               )}
               <ProfileBody
                 options={props}
-                key={bot.id}
+                key={JSON.stringify([!!props.demo, bot.id])}
                 bot={bot}
                 update={update}
                 compact
@@ -488,7 +510,7 @@ export function BotProfile(props: BotIdentityProps = {}) {
               )}
               <ProfileBody
                 options={props}
-                key={bot.id + "-" + props.presentation}
+                key={JSON.stringify([!!props.demo, bot.id, props.presentation])}
                 bot={bot}
                 update={update}
                 compact={false}
@@ -641,6 +663,7 @@ export function BotAutonomy(props: BotIdentityProps = {}) {
                 <button
                   key={mode}
                   type="button"
+                  disabled={!props.demo && !props.onUpdateBot}
                   aria-pressed={mode === bot.autonomy}
                   onClick={() => update({ autonomy: mode })}
                 >
@@ -671,6 +694,7 @@ export function BotAutonomy(props: BotIdentityProps = {}) {
                     <input
                       type="radio"
                       name={group}
+                      disabled={!props.demo && !props.onUpdateBot}
                       checked={mode === bot.autonomy}
                       onChange={() => {
                         update({ autonomy: mode });
@@ -694,7 +718,7 @@ export function BotAutonomy(props: BotIdentityProps = {}) {
                 (compact || compare) && policy[bot.autonomy].hint + " ",
               )}
               {trUI.label(
-                props.onUpdateBot
+                props.onUpdateBot || !props.demo
                   ? "As permissões do aplicativo continuam valendo."
                   : "Simulação local. Nenhuma permissão real é alterada.",
               )}

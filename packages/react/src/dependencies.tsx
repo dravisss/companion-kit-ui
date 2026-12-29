@@ -31,6 +31,7 @@ export type DependencyTask = {
 };
 export type DependencyPresentation = "graph" | "list";
 export interface DependencyMapProps {
+  demo?: boolean;
   tasks?: readonly DependencyTask[];
   presentation?: DependencyPresentation;
   defaultPresentation?: DependencyPresentation;
@@ -253,8 +254,8 @@ function Badge({
 export function DependencyMap(props: DependencyMapProps = {}) {
   const trUI = useKitCopy();
   const [demo, setDemo] = useState(sample);
-  const tasks = props.tasks ?? demo;
-  const simulated = props.tasks === undefined;
+  const simulated = props.demo === true && props.tasks === undefined;
+  const tasks = props.tasks ?? (simulated ? demo : []);
   const { byId, states, followers } = analyse(tasks);
   const rows = [...byId.values()];
   const [view, setView] = useState<DependencyPresentation>(

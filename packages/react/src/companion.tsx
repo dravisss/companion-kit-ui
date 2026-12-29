@@ -16,6 +16,7 @@ import {
 import {
   createMockRuntime,
   createSession,
+  empty,
   scopeKey,
   type RuntimeAdapter,
   type Scope,
@@ -57,8 +58,10 @@ import {
 import {
   ProceduralMascot,
   MascotLauncher,
+  MascotArtProvider,
   resolveMascotState,
   type CharacterId,
+  type CustomMascotConfig,
 } from "./characters";
 import {
   AgentComposer,
@@ -93,8 +96,12 @@ export interface CompanionProviderProps {
   directory?: ConversationDirectoryAdapter;
   library?: ArtifactLibraryAdapter;
   voice?: VoiceAdapter;
+  /** Provide simulated voice for a gallery session without a voice adapter. */
+  simulateVoice?: boolean;
   character?: CharacterId;
-  theme?: "organic" | "minimal" | "midnight" | "press";
+  mascot?: CustomMascotConfig;
+  /** Inherit all presentation tokens from the host CSS. */
+  theme?: keyof typeof companionThemes | "inherit";
   children?: ReactNode;
 }
 function useController(p: CompanionProviderProps) {
@@ -134,7 +141,7 @@ function useController(p: CompanionProviderProps) {
   const audio = useSessionAudio(
     scope,
     voice,
-    view.snapshot.capabilities.voice.source === "simulação local",
+    p.simulateVoice === true,
     supports("voice"),
   );
   const history = supports("conversationHistory");
@@ -236,6 +243,9 @@ function useController(p: CompanionProviderProps) {
   const id = scopeKey(scope);
   return {
     view,
+    disconnected: adapter === disconnected,
+    mascotName: p.mascot?.name,
+    hostCharacter: p.character,
     scope,
     select,
     character,
@@ -299,7 +309,9 @@ function Session(p: CompanionProviderProps) {
   const trUI = useKitCopy();
   const value = useController(p);
   return (
-    <Context.Provider value={value}>{trUI.sample(p.children)}</Context.Provider>
+    <MascotArtProvider mascot={p.mascot}>
+      <Context.Provider value={value}>{trUI.sample(p.children)}</Context.Provider>
+    </MascotArtProvider>
   );
 }
 export function CompanionProvider(p: CompanionProviderProps) {
@@ -332,6 +344,7 @@ function Demo({
   return (
     <CompanionProvider
       {...mock}
+      simulateVoice
       theme={appearance}
       character={character}
       scope={{
@@ -345,6 +358,8 @@ function Demo({
 }
 type Mode = "chat" | "tasks" | "voice" | "history" | "files";
 export interface CompanionProps {
+  /** Opt in to the gallery fixtures. Without a provider the default is disconnected. */
+  demo?: boolean;
   floatingRect?: WindowRect;
   onFloatingRectChange?: (rect: WindowRect) => void;
   /** Current host location. The host supplies the same focus to its chat adapter. */
@@ -366,6 +381,8 @@ export interface CompanionProps {
     | "title"
   >;
   emptyContent?: ReactNode;
+  /** Additional host actions in the toolbar below the parked mascot. */
+  mascotActions?: ReactNode;
   sidebarBreakpoint?: number;
 
   composer?: Pick<
@@ -592,12 +609,14 @@ function ComposerSlot({
   return render ? render(props) : <AgentComposer {...props} />;
 }
 function Experience({
+  demo = false,
   floatingRect,
   onFloatingRectChange,
   pageFocus,
   contextIndicator,
   hud,
   emptyContent,
+  mascotActions,
   sidebarBreakpoint,
   composer,
   renderComposer,
@@ -612,6 +631,9 @@ function Experience({
   const trUI = useKitCopy();
   const c = useCompanion(),
     { snapshot: s } = c.view;
+  const themeStyle = c.theme === "inherit"
+    ? undefined
+    : (companionThemes[c.theme] as React.CSSProperties);
   const [local, set] = useState(initialSurface),
     surface = external ?? local;
   const [modes, setModes] = useState(new Map<string, Mode>());
@@ -665,7 +687,6 @@ function Experience({
     height: 550,
   });
   const prior = useRef<Surface>("workspace"),
-    restored = useRef<Surface>("floating"),
     previousSurface = useRef<Surface>(surface);
   const full = useRef<HTMLDialogElement>(null),
     body = useRef<HTMLDivElement>(null);
@@ -721,20 +742,32 @@ function Experience({
     done: s.runs.at(-1)?.status === "completed",
   });
   const hasMounted = useRef(false);
+  const dock = useRef<HTMLDivElement>(null);
+  const hudRoot = useRef<HTMLDivElement>(null);
   function change(next: Surface) {
     if (next === "fullscreen" && surface !== "fullscreen")
       prior.current = surface;
-    if (next === "mascot" && surface !== "mascot") restored.current = surface;
     set(next);
     onSurfaceChange?.(next);
   }
   useEffect(() => {
-    if (surface === "fullscreen" && previousSurface.current !== "fullscreen")
+    const from = previousSurface.current;
+    if (surface === "fullscreen" && from !== "fullscreen")
       prior.current = previousSurface.current;
     previousSurface.current = surface;
     if (surface === "fullscreen") full.current?.showModal();
     const panel = body.current?.closest(".ck-hub");
-    if (hasMounted.current)
+    if (from !== surface && surface === "mascot")
+      dock.current?.querySelector<HTMLButtonElement>(".ck-char-trigger")
+        ?.focus({ preventScroll: true });
+    else if (from === "mascot" && surface === "popover")
+      (layout.current?.querySelector<HTMLElement>("textarea:not(:disabled)") ??
+        layout.current?.querySelector<HTMLElement>(".ck-surface-control"))
+        ?.focus({ preventScroll: true });
+    else if (from === "mascot" && surface === "hud")
+      hudRoot.current?.querySelector<HTMLButtonElement>(".ck-hud-signal")
+        ?.focus({ preventScroll: true });
+    else if (hasMounted.current)
       panel
         ?.querySelector<HTMLButtonElement>(".ck-surface-control")
         ?.focus({ preventScroll: true });
@@ -771,7 +804,6 @@ function Experience({
   }, [mode, key, last?.id, last?.text, s.approvals, s.artifacts, surface]);
   const history = !!c.directory && c.supports("conversationHistory");
   const files = !!c.library && c.supports("artifactIndex");
-  const demo = s.capabilities.chat.source === "simulação local";
   const button = (
     label: string,
     icon: ReactNode,
@@ -796,7 +828,7 @@ function Experience({
   );
   const title =
     c.threads.find((x) => x.scope.sessionId === c.scope.sessionId)?.title ??
-    "Companion";
+    c.mascotName ?? "Companion";
   const [menu, setMenu] = useState<"history" | "views" | null>(null);
   const close = () => setMenu(null);
   const canCreate = !!c.directory && c.supports("createConversation");
@@ -825,10 +857,10 @@ function Experience({
       >
         {trigger}
       </Popover.Trigger>
-      <Popover.Portal container={full.current ?? undefined}>
+      <Popover.Portal container={full.current ?? (c.theme === "inherit" ? layout.current : undefined)}>
         <Popover.Content
           className={"ck-hub-menu ck-menu-" + kind}
-          style={companionThemes[c.theme] as React.CSSProperties}
+          style={themeStyle}
           data-ck-skin={c.theme}
           aria-label={trUI.label(label)}
           align={kind === "history" ? "start" : "end"}
@@ -864,6 +896,7 @@ function Experience({
           attachmentOptions: c.supports("attachments") ? demoAttachments : [],
         }
       : {}),
+    ...(surface === "popover" ? { density: "compact" as const } : {}),
     ...composer,
     voiceDemo:
       (demo || c.voice?.id === "companion-voice-fixture") &&
@@ -927,6 +960,8 @@ function Experience({
     <CompanionHUD
       {...hud}
       pageFocus={pageFocus}
+      simulatedChat={demo}
+      title={hud?.title ?? c.mascotName}
       simulatedVoice={c.voice?.id === "companion-voice-fixture"}
       localMicrophone={localMic}
       subscribeLevel={c.voice?.subscribeLevel}
@@ -958,6 +993,7 @@ function Experience({
           : undefined
       }
       onOpen={() => change("sidebar")}
+      onMinimize={() => change("mascot")}
       onVoice={
         c.audioAllowed && c.voice
           ? async (action) => {
@@ -971,14 +1007,15 @@ function Experience({
       }
     />
   );
-  if (surface === "hud") return <div className="ck-hud-frame">{hudFrame}</div>;
+  if (surface === "hud")
+    return <div ref={hudRoot} className="ck-hud-frame">{hudFrame}</div>;
   const contents = (
     <div
       ref={layout}
       className="ck-hub-layout"
       data-reading-artifact={readingArtifact || undefined}
       data-ck-skin={c.theme}
-      style={companionThemes[c.theme] as React.CSSProperties}
+      style={themeStyle}
       data-theme={c.theme}
     >
       {expanded && left && history && !readingArtifact && (
@@ -1071,7 +1108,9 @@ function Experience({
                       ? "Aguardando aprovação"
                       : active
                         ? "Em andamento"
-                        : demo
+                        : c.disconnected
+                          ? "Indisponível"
+                          : demo
                           ? "Simulação local"
                           : c.view.connection === "online"
                             ? s.capabilities.chat.source === "Gemma local"
@@ -1237,6 +1276,7 @@ function Experience({
             )}
           {mode === "voice" && c.supports("voice") && (demo || c.voice) && (
             <LiveVoicePanel
+              demo={demo || c.voice?.id === "companion-voice-fixture"}
               scope={c.scope}
               adapter={c.voice}
               sessionOwned
@@ -1331,7 +1371,7 @@ function Experience({
               revisionDrafts={c.revisionDrafts}
               onRevisionDraftChange={c.editDraft}
               onResend={resend}
-              character={c.character}
+              character={demo ? c.character : c.hostCharacter}
               messages={s.messages}
               renderMessage={renderMessage}
               resolveLabel={
@@ -1354,7 +1394,7 @@ function Experience({
           {(mode === "tasks" || mode === "chat") &&
             !s.runs.length &&
             !s.messages.length &&
-            (demo || !!emptyContent) &&
+            ((demo && surface !== "popover") || !!emptyContent) &&
             (emptyContent ?? (
               <div className="ck-hub-start">
                 {mode === "tasks" ? (
@@ -1545,20 +1585,26 @@ function Experience({
       character={c.character}
       state={state}
       label={trUI("Abrir Companion")}
+      open={false}
       onClick={() => {
-        if (!firstGate && other.length) c.select(other[0].scope);
-        change(restored.current);
+        tab("chat");
+        change("popover");
       }}
     />
   );
   if (surface === "mascot")
     return (
-      <div className="ck-mini-presence">
+      <div className="ck-mini-presence" ref={dock}>
         {launcher}
-        {c.audioState.status !== "off" && c.voice && (
-          <button type="button" onClick={() => void c.voice?.disconnect()}>
-            {trUI("Desligar áudio")}
-          </button>
+        {(mascotActions || (c.audioState.status !== "off" && c.voice)) && (
+          <div className="ck-mini-actions" role="group" aria-label={trUI("Ações do Companion")}>
+            {c.audioState.status !== "off" && c.voice && (
+              <button type="button" onClick={() => void c.voice?.disconnect()}>
+                {trUI("Desligar áudio")}
+              </button>
+            )}
+            {mascotActions}
+          </div>
         )}
       </div>
     );
@@ -1581,6 +1627,8 @@ function Experience({
       <ResizableWindow
         title={trUI("Companion")}
         host={host}
+        demo={demo}
+        containment={!demo && host == null ? "viewport" : "parent"}
         rect={floatingRect ?? rect}
         onRectChange={(next) => {
           move(next);
@@ -1595,6 +1643,7 @@ function Experience({
     return (
       <DockedSidebar
         breakpoint={sidebarBreakpoint}
+        demo={demo}
         host={host}
         open
         onOpenChange={(v) => {
@@ -1608,9 +1657,13 @@ function Experience({
     return (
       <div
         className="ck-hub-compact"
+        data-empty={mode === "chat" && !s.messages.length && !s.runs.length &&
+          !gate && !other.length && !emptyContent && !c.error || undefined}
         onKeyDown={(e) => {
-          if (e.key === "Escape" && !menu && !e.defaultPrevented)
+          if (e.key === "Escape" && !menu && !e.defaultPrevented && !e.nativeEvent.isComposing) {
+            e.stopPropagation();
             change("mascot");
+          }
         }}
       >
         {contents}
@@ -1618,11 +1671,25 @@ function Experience({
     );
   return contents;
 }
+const disconnected: RuntimeAdapter = {
+  id: "disconnected",
+  getSnapshot: async (scope) => empty(scope),
+  subscribe: () => () => {},
+  dispatch: async () => { throw Error("CompanionProvider ausente"); },
+};
+const disconnectedScope = { sessionId: "disconnected" };
+
 export function Companion(p: CompanionProps = {}) {
   const ctx = useContext(Context);
-  return ctx ? (
-    <Experience {...p} />
-  ) : (
+  if (ctx) return <Experience {...p} />;
+  if (!p.demo)
+    return (
+      <CompanionProvider adapter={disconnected} scope={disconnectedScope}
+        theme={p.appearance} character={p.character}>
+        <Experience {...p} />
+      </CompanionProvider>
+    );
+  return (
     <Demo
       character={p.character}
       appearance={p.appearance}

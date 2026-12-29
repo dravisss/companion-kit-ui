@@ -41,7 +41,7 @@ import type {
 } from "@companion-kit/core";
 import {
   ProceduralMascot,
-  characterNames,
+  useMascotName,
   type CharacterId,
 } from "./characters";
 import "./conversation.css";
@@ -63,18 +63,28 @@ const files: Choice[] = [
   { id: "f2", label: "Levantamento.csv" },
 ];
 export interface AttachmentProps {
+  demo?: boolean;
   items?: Choice[];
   onChange?: (items: Choice[]) => void;
   onPreview?: (item: Choice) => void;
 }
-export function ContextAttachments({
+export function ContextAttachments(props: AttachmentProps = {}) {
+  return (
+    <ContextAttachmentsContent
+      key={props.demo && !props.items ? "demo" : "host"}
+      {...props}
+    />
+  );
+}
+function ContextAttachmentsContent({
+  demo = false,
   items,
   onChange,
   onPreview,
 }: AttachmentProps = {}) {
   const trUI = useKitCopy();
   const [own, set] = useState(files),
-    list = items ?? own;
+    list = items ?? (demo ? own : []);
   const [preview, inspect] = useState("");
   const [removed, remember] = useState<{
     item: Choice;
@@ -108,7 +118,8 @@ export function ContextAttachments({
       group.current.querySelector("button")
     )?.focus();
   }, [key]);
-  const restore = removed?.after === key ? removed : undefined;
+  const restore =
+    (items || demo) && removed?.after === key ? removed : undefined;
   return (
     <div
       ref={group}
@@ -120,7 +131,10 @@ export function ContextAttachments({
           <button
             type="button"
             disabled={o.disabled}
-            title={[o.label, o.description].filter(Boolean).map(trUI.sample).join(" · ")}
+            title={[o.label, o.description]
+              .filter(Boolean)
+              .map(trUI.sample)
+              .join(" · ")}
             aria-label={trUI.label("Visualizar " + o.label)}
             aria-expanded={onPreview ? undefined : selected === o}
             onClick={() =>
@@ -162,7 +176,7 @@ export function ContextAttachments({
           <strong>{trUI.sample(selected.label)}</strong> ·{" "}
           {trUI.sample(
             selected.description ??
-              (files.includes(selected)
+              (demo && files.includes(selected)
                 ? selected.id === "f1"
                   ? "As duas equipes relataram atrasos na revisão."
                   : "Tempo médio de revisão · 4 dias"
@@ -186,7 +200,7 @@ export function ContextAttachments({
         </button>
       )}
       {!list.length && !restore && <small>{trUI("Sem anexos")}</small>}
-      {!list.length && !items && (
+      {demo && !list.length && !items && (
         <button
           type="button"
           onClick={() => {
@@ -212,6 +226,8 @@ export type ComposerInput = ComposerSelection & {
   contextRefs?: string[];
 };
 export interface AgentComposerProps {
+  /** Enables local fixtures and simulated submission in catalog previews. */
+  demo?: boolean;
   /** Accessible names for contextual actions such as a request for review. */
   inputLabel?: string;
   sendLabel?: string;
@@ -241,7 +257,11 @@ export interface AgentComposerProps {
   density?: "compact" | "comfortable";
   autoFocus?: boolean;
 }
-export function AgentComposer({
+export function AgentComposer(props: AgentComposerProps = {}) {
+  return <AgentComposerContent key={props.demo ? "demo" : "host"} {...props} />;
+}
+function AgentComposerContent({
+  demo = false,
   inputLabel = "Instrução",
   sendLabel = "Enviar",
   onDictate,
@@ -304,7 +324,7 @@ export function AgentComposer({
     if (row.bottom > box.bottom) panel.scrollTop += row.bottom - box.bottom + 2;
     else if (row.top < box.top) panel.scrollTop += row.top - box.top - 2;
   }, [attachments, own, local, selection, live]);
-  const demo = !onSend;
+  const canSend = demo || !!onSend;
   const simulate = voiceDemo ?? demo;
 
   const [dictating, record] = useState(false);
@@ -418,7 +438,14 @@ export function AgentComposer({
     };
   }
   async function send() {
-    if (dictating || lock.current || revoked || disabled || !text.trim())
+    if (
+      !canSend ||
+      dictating ||
+      lock.current ||
+      revoked ||
+      disabled ||
+      !text.trim()
+    )
       return;
     lock.current = true;
     wait(true);
@@ -437,7 +464,7 @@ export function AgentComposer({
         say("Envio recusado. Rascunho preservado.");
         return;
       }
-      if (demo)
+      if (demo && !onSend)
         say(
           [
             agent?.label,
@@ -474,9 +501,10 @@ export function AgentComposer({
         focus();
     }
   }
-  if (live)
+  if (live && simulate)
     return (
       <LiveVoicePanel
+        demo
         onText={() => {
           showVoice(false);
           requestAnimationFrame(focus);
@@ -521,6 +549,7 @@ export function AgentComposer({
       >
         {(filesInUse.length > 0 || canUndoFile) && (
           <ContextAttachments
+            demo={demo}
             items={filesInUse}
             onPreview={onPreviewAttachment}
             onChange={
@@ -707,6 +736,7 @@ export function AgentComposer({
           )}
           {!!available.length && (
             <ModelSelector
+              demo={demo}
               {...bind("model")}
               align="start"
               variant="compact"
@@ -744,7 +774,9 @@ export function AgentComposer({
             )}
             aria-busy={busy}
             disabled={
-              busy || disabled || (!offerLive && (!text.trim() || revoked))
+              busy ||
+              disabled ||
+              (!offerLive && (!canSend || !text.trim() || revoked))
             }
             onClick={
               offerLive
@@ -802,26 +834,37 @@ export function AgentComposer({
     </form>
   );
 }
-export function PromptQueue({
-  items,
-  supported = true,
-  onReorder,
-  onEdit,
-  onCancel,
-}: {
+interface PromptQueueProps {
+  demo?: boolean;
   items?: Choice[];
   supported?: boolean;
   onReorder?: (items: Choice[]) => void;
   onEdit?: (id: string, label: string) => void;
   onCancel?: (id: string) => void;
-} = {}) {
+}
+export function PromptQueue(props: PromptQueueProps = {}) {
+  return (
+    <PromptQueueContent
+      key={props.demo && !props.items ? "demo" : "host"}
+      {...props}
+    />
+  );
+}
+function PromptQueueContent({
+  demo = false,
+  items,
+  supported = true,
+  onReorder,
+  onEdit,
+  onCancel,
+}: PromptQueueProps = {}) {
   const trUI = useKitCopy();
   const [own, set] = useState([
       { id: "a", label: "Comparar os relatos" },
       { id: "b", label: "Preparar relatório" },
       { id: "c", label: "Listar próximos passos" },
     ]),
-    list = items ?? own;
+    list = items ?? (demo ? own : []);
   const [edit, editing] = useState<{ id: string; text: string }>();
   const container = useRef<HTMLElement>(null);
   const restoreIndex = useRef<number | undefined>(undefined);
@@ -1006,8 +1049,9 @@ const samples: Message[] = [
   },
 ];
 export function MessageThread({
+  demo = false,
   messages,
-  character = "bot",
+  character = demo && messages === undefined ? "bot" : undefined,
   renderMessage,
   resolveLabel,
   renderActions,
@@ -1018,6 +1062,7 @@ export function MessageThread({
   revisionDrafts,
   onRevisionDraftChange,
 }: {
+  demo?: boolean;
   messages?: Message[];
   onResend?: (
     text: string,
@@ -1037,12 +1082,14 @@ export function MessageThread({
   renderContent?: (m: Message) => ReactNode;
 } = {}) {
   const trUI = useKitCopy();
+  const mascotName = useMascotName(character);
   const [copied, note] = useState("");
   const copyTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
     undefined,
   );
   useEffect(() => () => clearTimeout(copyTimer.current), []);
   const [local, set] = useState(samples);
+  const sample = demo && messages === undefined;
   const describe = (
     type: Parameters<NonNullable<typeof resolveLabel>>[0],
     id?: string,
@@ -1050,6 +1097,7 @@ export function MessageThread({
     if (!id) return;
     if (resolveLabel)
       return resolveLabel(type, id) || "Referência indisponível";
+    if (!sample) return "Referência indisponível";
     return (
       {
         agent: demoAgents,
@@ -1062,7 +1110,7 @@ export function MessageThread({
   };
   return (
     <div className="ck-talk ck-thread" role="log" aria-label={trUI("Conversa")}>
-      {(messages ?? local).map((m) => (
+      {(messages ?? (sample ? local : [])).map((m) => (
         <div key={m.id} data-role={m.role}>
           {renderMessage ? (
             renderMessage(m)
@@ -1081,7 +1129,7 @@ export function MessageThread({
                   {trUI.sample(
                     {
                       user: "Você",
-                      assistant: characterNames[character],
+                      assistant: mascotName ?? trUI("Assistente"),
                       system: "Sistema",
                       tool: "Ferramenta",
                     }[m.role],
@@ -1141,7 +1189,7 @@ export function MessageThread({
                     .join(" · ")}
                 </small>
               )}
-              {m.role === "user" && m.complete && (onResend || !messages) ? (
+              {m.role === "user" && m.complete && (onResend || sample) ? (
                 <MessageRevision
                   presentation="inline"
                   versions={[m]}
@@ -1175,9 +1223,9 @@ export function MessageThread({
           )}
         </div>
       ))}
-      {!messages && (
+      {sample && (
         <AgentComposer
-          voiceDemo
+          demo
           onSend={({ text }) =>
             set((v) => [
               ...v,
@@ -1235,17 +1283,20 @@ function inspectCall(value: unknown): string {
 }
 
 export function ToolCallCard({
+  demo = false,
   call: provided,
   title,
   summary,
   failure,
 }: {
+  demo?: boolean;
   call?: ToolCall;
   title?: string;
   summary?: string;
   failure?: string;
 } = {}) {
   const trUI = useKitCopy();
+  if (!demo && !provided) return null;
   const call: ToolCall = provided ?? {
     id: "tool1",
     runId: "r1",
@@ -1311,15 +1362,8 @@ export type ConversationPath = {
   messages: Message[];
   draft?: string;
 };
-export function ConversationBranch({
-  messages = samples,
-  onBranch,
-  branches,
-  activeId,
-  onNavigate,
-  onDraftChange,
-  onContinue,
-}: {
+interface ConversationBranchProps {
+  demo?: boolean;
   messages?: Message[];
   onBranch?: (history: Message[]) => void;
   branches?: readonly ConversationPath[];
@@ -1330,7 +1374,25 @@ export function ConversationBranch({
     id: string,
     text: string,
   ) => boolean | void | Promise<boolean | void>;
-} = {}) {
+}
+export function ConversationBranch(props: ConversationBranchProps = {}) {
+  return (
+    <ConversationBranchContent
+      key={props.demo && !props.messages && !props.branches ? "demo" : "host"}
+      {...props}
+    />
+  );
+}
+function ConversationBranchContent({
+  demo: preview = false,
+  messages: supplied,
+  onBranch,
+  branches,
+  activeId,
+  onNavigate,
+  onDraftChange,
+  onContinue,
+}: ConversationBranchProps = {}) {
   const trUI = useKitCopy();
   const [paths, update] = useState<ConversationPath[]>([]);
   const [local, choose] = useState("origin");
@@ -1342,7 +1404,8 @@ export function ConversationBranch({
     choose(key);
     onNavigate?.(key);
   };
-  const demo = messages === samples && !branches && !onBranch;
+  const demo = preview && supplied === undefined && !branches && !onBranch;
+  const messages = supplied ?? (demo ? samples : []);
   return (
     <div className="ck-talk ck-branch">
       {!!list.length && (
@@ -1465,13 +1528,15 @@ const threads: ConversationSummary[] = [
   runStatus: i === 0 ? "waiting" : i === 1 ? "failed" : "completed",
 }));
 export interface ConversationListProps {
+  demo?: boolean;
   items?: ConversationSummary[];
   excerpt?: (item: ConversationSummary) => string | undefined;
   activeId?: string;
   onSelect?: (item: ConversationSummary) => void;
 }
 export function ConversationList({
-  items = threads,
+  demo = false,
+  items = demo ? threads : [],
   activeId,
   excerpt,
   onSelect,
@@ -1536,7 +1601,8 @@ export function ConversationList({
   );
 }
 export function ConversationSearch({
-  items = threads,
+  demo = false,
+  items = demo ? threads : [],
   pageSize = 2,
   query: controlled,
   onQueryChange,
@@ -1624,18 +1690,20 @@ export function ConversationSearch({
   );
 }
 export function NewChatAction({
+  demo = false,
   onCreate,
   disabled,
-}: { onCreate?: () => void; disabled?: boolean } = {}) {
+}: { demo?: boolean; onCreate?: () => void; disabled?: boolean } = {}) {
   const trUI = useKitCopy();
   const [count, set] = useState(0);
   const [active, select] = useState(0);
   const [drafts, write] = useState(new Map<number, string>());
+  const sample = demo && !onCreate;
   const title = (n: number) => (n ? "Conversa " + n : threads[0].title);
   return (
     <div className="ck-talk">
-      <div className={onCreate ? undefined : "ck-talk-session"}>
-        {!onCreate && (
+      <div className={sample ? "ck-talk-session" : undefined}>
+        {sample && (
           <div>
             <small>
               {trUI.label(count ? "Simulação local" : "Conversa atual")}
@@ -1644,11 +1712,11 @@ export function NewChatAction({
           </div>
         )}
         <button
-          disabled={disabled}
+          disabled={disabled || (!onCreate && !sample)}
           type="button"
           onClick={() => {
             if (onCreate) onCreate();
-            else {
+            else if (sample) {
               select(count + 1);
               set(count + 1);
             }
@@ -1658,7 +1726,7 @@ export function NewChatAction({
           {trUI("Nova conversa")}
         </button>
       </div>
-      {!onCreate && (
+      {sample && (
         <>
           {count > 0 && (
             <div
@@ -1680,6 +1748,7 @@ export function NewChatAction({
             </div>
           )}
           <AgentComposer
+            demo
             key={active}
             autoFocus={count > 0}
             value={drafts.get(active) ?? ""}

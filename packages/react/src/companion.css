@@ -114,12 +114,17 @@
 }
 .ck-hub-compact {
   margin-left: auto;
-  width: min(370px, 100%);
-  height: min(490px, 72dvh);
+  width: min(326px, calc(100vw - 24px));
+  max-width: 100%;
+  height: min(354px, 72dvh);
   text-align: left;
   border-radius: 18px;
   box-shadow: 0 12px 36px #10151d26, 0 2px 6px #10151d12;
 }
+.ck-hub-compact[data-empty] { height: auto; }
+.ck-hub-compact[data-empty] .ck-hub { container-type: inline-size; height: auto; }
+.ck-hub-compact[data-empty] .ck-hub-body { flex: 0 1 auto; padding: 0; }
+.ck-hub-compact .ck-hub { padding: 9px; gap: 6px; }
 .ck-hub-compact > .ck-hub-layout,
 .ck-hub-compact .ck-hub {
   height: 100%;
@@ -556,3 +561,21 @@
 .ck-pending-nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:500 13px/1.4 var(--ck-font,system-ui);padding-block:6px}
 .ck-pending-nav span{margin-right:auto}
 .ck-pending-nav button{font:inherit;color:inherit;background:var(--ck-soft,#eee);border:none;border-radius:8px;padding:7px 10px;cursor:pointer}
+
+/* Keep a plain reply on one line. Host tools and context retain the full composer. */
+.ck-hub-compact .ck-composer { margin: 0; }
+.ck-hub-compact .ck-composer[data-density="compact"]:has(
+  > .ck-composer-context:empty + textarea + .ck-composer-tools:last-child
+  > .ck-composer-space:first-child + .ck-send:last-child
+) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  padding: 5px;
+}
+.ck-hub-compact .ck-composer[data-density="compact"] > textarea {
+  min-width: 0;
+  min-height: 36px;
+  max-height: min(100px, 20dvh);
+  padding: 7px 9px;
+}

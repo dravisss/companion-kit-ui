@@ -142,28 +142,28 @@ const studies = [
     "Troca de agente",
     "Escolha outro bot e observe como a seleção acompanha o retrato.",
     Users,
-    BotSidebar,
+    () => <BotSidebar demo />,
   ],
   [
     "task-list",
     "Filtros de tarefas",
     "Alterne entre as tarefas em aberto e as que precisam de atenção.",
     CheckCheck,
-    TaskList,
+    () => <TaskList demo />,
   ],
   [
     "undo-action",
     "Desfazer e refazer",
     "Desfaça a alteração e aplique novamente. A direção da seta acompanha a ação.",
     Undo2,
-    UndoAction,
+    () => <UndoAction demo />,
   ],
   [
     "live-voice-panel",
     "Escuta",
     "Simule uma chamada, silencie o microfone e volte a falar.",
     Mic,
-    LiveVoicePanel,
+    () => <LiveVoicePanel demo />,
   ],
 ] as const;
 export default function Gestures() {

@@ -14,6 +14,7 @@ import "./undo.css";
 
 export type UndoOperation = () => void | boolean | Promise<boolean | void>;
 export interface UndoActionProps {
+  demo?: boolean;
   presentation?: "receipt" | "inline";
   /** Identifies this change, not the object being changed. */
   actionId?: string;
@@ -30,9 +31,24 @@ export interface UndoActionProps {
   className?: string;
 }
 export function UndoAction(props: UndoActionProps = {}) {
-  return <Change key={props.actionId} {...props} />;
+  if (
+    !props.demo &&
+    !props.actionId &&
+    !props.label &&
+    props.before == null &&
+    props.after == null &&
+    !props.onUndo &&
+    !props.onRedo &&
+    !props.conflict &&
+    props.undone === undefined
+  )
+    return null;
+  return (
+    <Change key={JSON.stringify([props.actionId, props.demo])} {...props} />
+  );
 }
 function Change({
+  demo: preview = false,
   presentation = "receipt",
   actionId,
   label,
@@ -47,6 +63,7 @@ function Change({
 }: UndoActionProps) {
   const trUI = useKitCopy();
   const demo =
+    preview &&
     !actionId &&
     !label &&
     !onUndo &&
@@ -135,7 +152,9 @@ function Change({
               <span>{trUI.sample(current)}</span>
             </div>
           )}
-          {presentation === "inline" && demo && <strong>{trUI.sample(current)}</strong>}
+          {presentation === "inline" && demo && (
+            <strong>{trUI.sample(current)}</strong>
+          )}
         </div>
         {conflict && onCompare && (
           <button type="button" onClick={onCompare}>

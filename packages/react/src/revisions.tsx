@@ -18,6 +18,7 @@ export interface MessageVersion {
   text: string;
 }
 export interface MessageRevisionProps {
+  demo?: boolean;
   versions?: readonly MessageVersion[];
   presentation?: "panel" | "inline";
   /** When supplied with onDraftChange, undefined closes the editor and an empty string keeps it open. */
@@ -48,10 +49,19 @@ const exampleVersions: MessageVersion[] = [
 ];
 
 export function MessageRevision(props: MessageRevisionProps = {}) {
+  // Never carry a draft from the gallery into the host's resend callback.
+  return (
+    <RevisionView
+      key={props.demo && !props.versions ? "demo" : "host"}
+      {...props}
+    />
+  );
+}
+function RevisionView(props: MessageRevisionProps) {
   const trUI = useKitCopy();
   const {
     presentation = "panel",
-    versions,
+    versions = props.demo ? undefined : [],
     onResend,
     disabled,
     children,
@@ -285,6 +295,7 @@ export type ResponseOption = {
   sources?: readonly ReactNode[];
 };
 export interface ResponseComparisonProps {
+  demo?: boolean;
   responses?: readonly ResponseOption[];
   presentation?: "columns" | "stacked";
   value?: string;
@@ -318,7 +329,7 @@ const alternatives: ResponseOption[] = [
 export function ResponseComparison(props: ResponseComparisonProps = {}) {
   const trUI = useKitCopy();
   const {
-    responses = alternatives,
+    responses = props.demo ? alternatives : [],
     presentation = "columns",
     disabled,
     onChoose,
@@ -340,7 +351,7 @@ export function ResponseComparison(props: ResponseComparisonProps = {}) {
       <div className="ck-rev-head">
         <GitCompareArrows size={18} aria-hidden />
         <strong>{trUI("Comparar respostas")}</strong>
-        {!props.responses && <small>{trUI("Simulação")}</small>}
+        {props.demo && !props.responses && <small>{trUI("Simulação")}</small>}
       </div>
       {!responses.length ? (
         <span>{trUI("Nenhuma resposta disponível.")}</span>

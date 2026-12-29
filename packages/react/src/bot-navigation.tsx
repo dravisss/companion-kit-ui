@@ -44,6 +44,7 @@ import {
 } from "lucide-react";
 import {
   BotBoundary,
+  botTeam,
   demoBots,
   type PersistentBot,
   type BotBaseProps,
@@ -82,14 +83,14 @@ const fold = (x: string) =>
     .toLocaleLowerCase("pt-BR");
 const groupOrder = ["busy", "available", "away"] as const;
 function useNav(props: BotConversationListProps) {
-  const { bots = demoBots, botId, onBotChange } = props;
+  const { bots = botTeam(props), botId, onBotChange } = props;
   const [chosen, set] = useState<string>();
   const bot = bots.find((b) => b.id === (botId ?? chosen)) ?? bots[0];
   function select(id: string) {
     if (botId === undefined) set(id);
     onBotChange?.(id);
   }
-  const sample = bots === demoBots;
+  const sample = !!props.demo && bots === demoBots;
   const previews: Record<string, string> =
     props.previews ??
     (sample
@@ -137,7 +138,7 @@ function Frame({
       <BotBoundary
         state={settings.state}
         onRetry={settings.onRetry}
-        empty={!(settings.bots ?? demoBots).length}
+        empty={!botTeam(settings).length}
       >
         {children}
       </BotBoundary>
@@ -686,6 +687,7 @@ export function BotConnections(props: BotConnectionsProps = {}) {
   );
 }
 function Connections({
+  demo,
   bot,
   presentation,
   connections,
@@ -698,7 +700,7 @@ function Connections({
     [error, fail] = useState(""),
     [review, ask] = useState("");
   const [overrides, change] = useState<Record<string, boolean>>({});
-  const rows = (connections ?? (onConnectionChange ? [] : links)).map(
+  const rows = (connections ?? (demo && !onConnectionChange ? links : [])).map(
     (item) => ({
       ...item,
       connected: onConnectionChange
@@ -732,7 +734,7 @@ function Connections({
           type="button"
           className="bn-action"
           aria-expanded={review === item.id}
-          disabled={!!busy}
+          disabled={!!busy || (!demo && !onConnectionChange)}
           onClick={() => {
             ask(review === item.id ? "" : item.id);
             fail("");
@@ -851,7 +853,7 @@ function Connections({
           {trUI.label(extra ? "Só vinculados" : "Ver outros aplicativos")}
         </button>
       )}
-      {!onConnectionChange && (
+      {demo && !onConnectionChange && (
         <small className="bn-rule">
           <LockKeyhole size={13} />
           {trUI("Simulação local, sem acesso a contas.")}
@@ -875,7 +877,7 @@ export type WorkspaceLayout =
   "groups" | "rail" | "recent" | "agents" | "attention" | "hybrid";
 export interface BotWorkspaceNavProps extends Pick<
   BotBaseProps,
-  "bots" | "presentation" | "state" | "onRetry"
+  "bots" | "demo" | "presentation" | "state" | "onRetry"
 > {
   channels?: {
     id: string;
@@ -1344,14 +1346,16 @@ function put(
 export function BotWorkspaceNav(props: BotWorkspaceNavProps = {}) {
   const trUI = useKitCopy();
   const {
-    bots = demoBots,
+    bots = botTeam(props),
     presentation = "full",
     channelsOnly = false,
   } = props;
-  const sample = bots === demoBots && props.channels === undefined;
+  const sample =
+    !!props.demo && bots === demoBots && props.channels === undefined;
   const channels = props.channels ?? (sample ? sampleRooms : []);
   const { previews, times, count, visit } = useNav({
     bots,
+    demo: sample,
     previews: props.previews ?? (sample ? undefined : {}),
     times: props.times ?? (sample ? undefined : {}),
     unread: props.unread ?? (sample ? undefined : {}),

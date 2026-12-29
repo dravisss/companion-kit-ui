@@ -10,12 +10,13 @@
     "package": "node scripts/package.mjs",
     "prepare-site": "pnpm registry && pnpm package",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
     "test:recipes": "pnpm exec tsc -p recipes/tsconfig.json && npm --prefix recipes/ai-sdk test && npm --prefix recipes/mastra test && npm --prefix recipes/copilotkit test && npm --prefix recipes/livekit test",
     "test:release": "node scripts/verify-release.mjs && node tests/production.mjs && node tests/bilingual.mjs && node tests/catalog-release.mjs && CK_LANG=en node tests/catalog-release.mjs",
     "test:host": "bash scripts/check-host.sh",
     "test:a11y": "node tests/accessibility.mjs",
-    "test:site": "node tests/site.mjs"
+    "test:site": "node tests/site.mjs",
+    "test:isolation": "pnpm registry && bash scripts/check-isolation.sh"
   },
   "devDependencies": {
     "@types/node": "^22",

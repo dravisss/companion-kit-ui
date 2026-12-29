@@ -50,6 +50,7 @@ export type Choice = {
   reason?: string;
 };
 export interface PickerProps {
+  demo?: boolean;
   options?: readonly Choice[];
   value?: string;
   defaultValue?: string;
@@ -850,7 +851,7 @@ export function AgentMention(p: PickerProps = {}) {
   return (
     <ChoicePicker
       organize
-      fallback={demoAgents}
+      fallback={p.demo ? demoAgents : []}
       title={trUI("Agente")}
       glyph={AtSign}
       {...p}
@@ -862,7 +863,7 @@ export function ToolPicker(p: ToolPickerProps = {}) {
   return (
     <ChoicePicker
       organize
-      fallback={demoTools}
+      fallback={p.demo ? demoTools : []}
       title={trUI("Ferramentas")}
       glyph={SlidersHorizontal}
       multiple={p.onSelect === undefined && p.value === undefined}
@@ -875,7 +876,7 @@ export function SkillPicker(p: PickerProps = {}) {
   return (
     <ChoicePicker
       organize
-      fallback={demoSkills}
+      fallback={p.demo ? demoSkills : []}
       title={trUI("Habilidade")}
       glyph={Sparkles}
       {...p}
@@ -887,13 +888,15 @@ export function ModelSelector(p: PickerProps = {}) {
   return (
     <ChoicePicker
       organize
-      fallback={demoModels}
+      fallback={p.demo ? demoModels : []}
       resolvedModel={
-        !p.options || p.options === demoModels ? "Brisa · simulação" : undefined
+        p.demo && (!p.options || p.options === demoModels)
+          ? "Brisa · simulação"
+          : undefined
       }
       title={trUI("Modelo")}
       glyph={Layers3}
-      defaultValue={p.options ? "" : "auto"}
+      defaultValue={p.demo && !p.options ? "auto" : ""}
       {...p}
     />
   );

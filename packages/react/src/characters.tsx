@@ -1,7 +1,7 @@
 "use client";
 import { useKitCopy } from "./locale";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import {
   Activity,
   ChevronRight,
@@ -90,6 +90,7 @@ interface Presence {
   onStateChange?: (value: MascotState) => void;
 }
 export interface ProceduralMascotProps extends Presence {
+  demo?: boolean;
   decorative?: boolean;
   interactive?: boolean;
   followCursor?: boolean;
@@ -228,8 +229,39 @@ function StatusMark({ state, size }: { state: MascotState; size: number }) {
     </g>
   );
 }
+export type MascotArtProps = {
+  id: CharacterId;
+  state: MascotState;
+  size: number;
+  amplitude?: number;
+};
+export type MascotArtRenderer = (props: MascotArtProps) => ReactNode;
+export interface CustomMascotConfig {
+  name?: string;
+  renderArt: MascotArtRenderer;
+}
+const CustomMascotContext = createContext<CustomMascotConfig | null>(null);
+export function useMascotName(character?: CharacterId) {
+  return useContext(CustomMascotContext)?.name ?? (character ? characterNames[character] : undefined);
+}
+export function MascotArtProvider({
+  mascot,
+  children,
+}: {
+  mascot?: CustomMascotConfig;
+  children: ReactNode;
+}) {
+  if (!mascot) return <>{children}</>;
+  return (
+    <CustomMascotContext.Provider value={mascot}>
+      {children}
+    </CustomMascotContext.Provider>
+  );
+}
+
 export function ProceduralMascot(props: ProceduralMascotProps = {}) {
   const trUI = useKitCopy();
+  const customMascot = useContext(CustomMascotContext);
   const {
     character = "sprout",
     size = 148,
@@ -242,7 +274,7 @@ export function ProceduralMascot(props: ProceduralMascotProps = {}) {
     className = "",
   } = props;
   const [state, change] = useExpression(props);
-  const name = characterNames[character];
+  const name = customMascot?.name ?? characterNames[character];
   const proximity = useProximity(followCursor && !paused);
   const label =
     trUI.label(props.label) ?? `${name} · ${trUI(expressions[state][0])}`;
@@ -253,7 +285,7 @@ export function ProceduralMascot(props: ProceduralMascotProps = {}) {
       viewBox="0 0 200 200"
       className={`ck-char-svg ${interactive ? "" : className}`}
       data-state={state}
-      data-character={character}
+      data-character={customMascot ? "custom" : character}
       data-mini={size <= 88 || undefined}
       data-cut={
         size < 30
@@ -271,18 +303,27 @@ export function ProceduralMascot(props: ProceduralMascotProps = {}) {
       ref={proximity}
     >
       <g className="ck-char-turn">
-        <CharacterArt
-          id={character}
-          state={state}
-          size={size}
-          amplitude={props.amplitude}
-        />
+        {customMascot ? (
+          customMascot.renderArt({
+            id: character,
+            state,
+            size,
+            amplitude: props.amplitude,
+          })
+        ) : (
+          <CharacterArt
+            id={character}
+            state={state}
+            size={size}
+            amplitude={props.amplitude}
+          />
+        )}
       </g>
       <StatusMark state={state} size={size} />
     </svg>
   );
   const [frozen, freeze] = useState<MascotState>();
-  if (!Object.keys(props).length)
+  if (props.demo)
     return (
       <div className="ck-proof">
         {frozen && (
@@ -348,11 +389,13 @@ export function MascotAvatar(props: MascotAvatarProps = {}) {
   const {
     character = "sprout",
     size = 52,
-    name = characterNames[character],
+    name: suppliedName,
     className = "",
     decorative = false,
   } = props;
   const [state, change] = useExpression(props);
+  const mascotName = useMascotName(character);
+  const name = suppliedName ?? mascotName;
   const title =
     trUI.label(props.label) ?? `${name} · ${trUI(expressions[state][0])}`;
   const face = (
@@ -407,7 +450,7 @@ export interface MascotLauncherProps extends Presence {
   summary?: string;
   actionLabel?: string;
   paused?: boolean;
-  /** With no props the catalog shows a self-contained local review. */
+  /** Opt into the catalog’s self-contained review. */
   demo?: boolean;
 }
 
@@ -446,10 +489,9 @@ export function MascotLauncher(props: MascotLauncherProps = {}) {
   const panel = useId();
   const description = useId();
   const button = useRef<HTMLButtonElement>(null);
-  const preview =
-    children !== undefined || (open === undefined && !onClick && !onOpenChange);
+  const preview = children != null;
   const [hiddenSummary, hideSummary] = useState<string>();
-  if (props.demo ?? Object.keys(props).length === 0)
+  if (props.demo)
     return <LaunchExample {...props} />;
   const notice = JSON.stringify([state, summary, actionLabel]);
   const quiet =
@@ -477,7 +519,7 @@ export function MascotLauncher(props: MascotLauncherProps = {}) {
     >
       {preview && shown && (
         <span id={panel} className="ck-char-pop">
-          {trUI.sample(children ?? "Como posso ajudar?")}
+          {trUI.sample(children)}
         </span>
       )}
       {!quiet && props.dismissible && (
@@ -502,6 +544,7 @@ export function MascotLauncher(props: MascotLauncherProps = {}) {
         type="button"
         ref={button}
         className="ck-char-button ck-char-trigger"
+        disabled={!preview && !onClick && !onOpenChange}
         aria-label={trUI.label(
           (label ?? (shown ? "Fechar Companion" : "Abrir Companion")) +
             (quiet
@@ -713,9 +756,13 @@ function LaunchExample({
 }
 
 export interface ExpressionControllerProps extends Presence {
+  demo?: boolean;
   showPreview?: boolean;
 }
 export function ExpressionController(props: ExpressionControllerProps = {}) {
+  return <Expressions key={props.demo ? "demo" : "host"} {...props} />;
+}
+function Expressions(props: ExpressionControllerProps) {
   const trUI = useKitCopy();
   const [state, change] = useExpression(props);
   const [sequence, play] = useState<MascotState[]>([]);
@@ -736,7 +783,7 @@ export function ExpressionController(props: ExpressionControllerProps = {}) {
           size={props.size ?? 132}
         />
       )}
-      {props.showPreview !== false && (
+      {props.demo && props.showPreview !== false && (
         <div className="ck-proof">
           {sequence.length ? (
             <button
@@ -801,6 +848,7 @@ export function ExpressionController(props: ExpressionControllerProps = {}) {
 }
 
 interface NoticeProps extends Presence {
+  demo?: boolean;
   children?: ReactNode;
   onDismiss?: () => void;
   open?: boolean;
@@ -818,6 +866,7 @@ function useNotice(props: NoticeProps) {
     if (!value) props.onDismiss?.();
   }
   const restore =
+    props.demo &&
     props.open === undefined &&
     !props.onDismiss &&
     !props.onOpenChange &&
@@ -848,6 +897,7 @@ export function SpeechBubble(props: NoticeProps = {}) {
   const trUI = useKitCopy();
   const { visible, restore, dismiss } = useNotice(props);
   if (!visible) return restore;
+  if (!props.demo && props.children == null) return null;
   return (
     <div className={"ck-char-speech " + (props.className ?? "")}>
       <ProceduralMascot
@@ -867,7 +917,7 @@ export function SpeechBubble(props: NoticeProps = {}) {
               className="ck-char-button ck-char-action"
               onClick={props.onAction}
             >
-              {trUI.sample(props.actionLabel || "Conferir referências")}
+              {trUI.sample(props.actionLabel || (props.demo ? "Conferir referências" : "Ver detalhes"))}
             </button>
           )}
         </div>
@@ -878,6 +928,7 @@ export function SpeechBubble(props: NoticeProps = {}) {
 }
 
 export interface ActivityIndicatorProps extends Presence {
+  demo?: boolean;
   count?: number;
   label?: string;
 }
@@ -894,7 +945,7 @@ export function ActivityIndicator(props: ActivityIndicatorProps = {}) {
     </>
   );
   const style = "ck-char-activity " + className;
-  if (!Object.keys(props).length)
+  if (props.demo)
     return (
       <div className="ck-proof">
         <ActivityIndicator
@@ -954,7 +1005,8 @@ export function MascotNotification(props: NoticeProps = {}) {
     actionLabel,
     onAction,
   } = props;
-  const demo = children === undefined && !onAction;
+  const demo = props.demo && children === undefined && !onAction;
+  if (!demo && children == null && !onAction) return null;
   if (demo && state === "approval" && decision)
     return (
       <div className="ck-proof">
@@ -985,7 +1037,7 @@ export function MascotNotification(props: NoticeProps = {}) {
           <div>
             {trUI.sample(
               children ??
-                (state === "approval"
+                (!demo ? null : state === "approval"
                   ? "Gerar o relatório final?"
                   : "Pesquisa organizacional"),
             )}
@@ -1053,8 +1105,9 @@ export function MascotPlayground(props: MascotPlaygroundProps = {}) {
   const zoom = useRef<HTMLButtonElement>(null);
   const [state, change] = useExpression(props);
   const character = props.character ?? local;
+  const custom = useContext(CustomMascotContext);
   const paused = props.paused ?? stop;
-  const [scale, resize] = useState<number>(props.size ?? 256);
+  const [scale, resize] = useState(256);
   const actual = props.size ?? scale;
   return (
     <div className={"ck-char-lab " + (props.className ?? "")}>
@@ -1066,7 +1119,7 @@ export function MascotPlayground(props: MascotPlaygroundProps = {}) {
           <i />
         </div>
         <div className="ck-char-caption" role="status">
-          <strong>{characterNames[character]}</strong>
+          <strong>{custom?.name ?? (custom ? trUI("Companion") : characterNames[character])}</strong>
           {trUI(expressions[state][0])}
         </div>
         <div className="ck-char-controls">
@@ -1172,6 +1225,7 @@ export function MascotPlayground(props: MascotPlaygroundProps = {}) {
         </div>
       )}
       <div className="ck-char-options">
+        {!custom && (<>
         <div
           className="ck-char-cast"
           role="group"
@@ -1200,6 +1254,7 @@ export function MascotPlayground(props: MascotPlaygroundProps = {}) {
           ))}
         </div>
         <p className="ck-etch-line">{trUI(characterDescriptions[character])}</p>
+        </>)}
         <ExpressionController
           showPreview={false}
           state={state}

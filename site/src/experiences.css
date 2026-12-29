@@ -801,8 +801,8 @@
   .xp-form-canvas .ck-hud[data-expanded="true"] {max-height:min(380px,calc(100% - 20px))}
 }
 .xp-layer > .ck-hub-compact {
-  width: min(374px, calc(100% - 24px));
-  height: min(490px, calc(100% - 24px));
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
   overflow: visible;
 }
 .xp-layer > .ck-mini-presence {

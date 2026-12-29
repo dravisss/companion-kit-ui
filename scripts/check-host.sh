@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
-base="$PWD/site/public/downloads"
+base="${CK_ARCHIVES:-$PWD/site/public/downloads}"
+index="$PWD/site/public/r/registry.json"
 version=$(node -p "require('./packages/core/package.json').version")
 (cd "$base" && shasum -a 256 -c SHA256SUMS)
 tmp="${TMPDIR:-/tmp}/companion-kit-install-check"
@@ -11,7 +12,7 @@ printf '{"private":true,"type":"module"}' > package.json
 install=(npm install --ignore-scripts --no-audit --no-fund --prefer-offline --fetch-retries=1)
 "${install[@]}" "$base"/companion-kit-{core,react}-"$version".tgz react@19 react-dom@19 \
     @types/react@19 @types/react-dom@19 @types/node@22 typescript@5.9.3 vite@7.3.8
-CK_HOST_INDEX="$base/../r/registry.json" node --input-type=module <<'NODE'
+CK_HOST_INDEX="$index" node --input-type=module <<'NODE'
 import * as ui from '@companion-kit/react'
 import {createSession,createMockRuntime} from '@companion-kit/core'
 import {createElement} from 'react'
@@ -31,7 +32,7 @@ assert.equal(session.getSnapshot().snapshot.runs.length,1)
 session.disconnect()
 assert.ok(fs.statSync('node_modules/@companion-kit/react/styles.css').size>1000)
 for(const name of ['BotCreator','BotWorkspaceNav','BotProfile','BotHandoff','BotChannels','BotConversation','ContextMeter','DependencyMap','MessageRevision','ResponseComparison','UndoAction','GoalCard','MissionMap','ClarificationCard','RecoveryCard','CompanionHUD','ApprovalCard','ToolPicker','ModelSelector','AgentWorkspace','FloatingCompanion','ArtifactLibrary','MissionControl','ConversationNavigator','AgentComposer','AgentSwarm','LiveCompanion']){
- const html=renderToString(createElement(ui[name]))
+ const html=renderToString(createElement(ui[name], {demo:true}))
  assert.ok(html.length>50,name)
 }
 const mascot = createElement(ui.MascotPlayground)

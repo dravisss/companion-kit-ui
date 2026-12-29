@@ -6,7 +6,7 @@
 
 ![Companion Kit](site/public/companion-kit.jpg)
 
-**[Try the live beta](https://dravisss.github.io/companion-kit-ui/?lang=en)** · [Explore the demos](https://dravisss.github.io/companion-kit-ui/?lang=en#demos) · [Download 0.1.0-beta.1](https://github.com/dravisss/companion-kit-ui/releases/tag/v0.1.0-beta.1)
+**[Try the live beta](https://dravisss.github.io/companion-kit-ui/?lang=en)** · [Explore the demos](https://dravisss.github.io/companion-kit-ui/?lang=en#demos) · [Download 0.1.0-beta.2](https://github.com/dravisss/companion-kit-ui/releases/tag/v0.1.0-beta.2)
 
 Switch between English and Brazilian Portuguese in the header, or open `/?lang=en#biblioteca`. The URL takes priority over your saved preference. See the [English integration guide](site/public/en/recipes/react.md) for the locale provider.
 
@@ -36,7 +36,7 @@ The coordinated demos use scripted interactions and save work in the browser. Yo
 Install [core](https://www.npmjs.com/package/@companion-kit/core) and [React](https://www.npmjs.com/package/@companion-kit/react) together in a React 19 project. Pin both to the same beta.
 
 ```sh
-npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
+npm install @companion-kit/core@0.1.0-beta.2 @companion-kit/react@0.1.0-beta.2
 ```
 
 For offline installation, follow the [archive instructions](site/public/en/recipes/react.md#install-from-archives).
@@ -81,14 +81,24 @@ export function Assistant({ adapter, scope }: {
 
 Create the adapter on the client. Start with the [runnable mock session](site/public/en/recipes/core.md), then implement `getSnapshot`, `subscribe` and `dispatch`. The `pageFocus` label describes the current view. Your app decides which context is authorized to leave the page.
 
+For a host-styled mascot, set `theme="inherit"` on `CompanionProvider` and use `<Companion initialSurface="mascot" hud={{ variant: "pill" }} />`. Define `--ck-panel`, `--ck-ink`, `--ck-line` and the other presentation tokens on a host ancestor. Pass `mascot={{ name, renderArt }}` to the provider for custom SVG artwork, and supply `mascotActions` only if you want a toolbar. Clicking the mascot opens a compact chat (`popover`). Escape minimizes it without losing the draft. The view menu includes the HUD. If you control `surface`, update it in `onSurfaceChange`.
+
+Without a provider, `Companion` is disconnected. Use `<Companion demo />` to try sample conversations and tools. A host adapter alone never opts into gallery examples.
+
+**Using your own data in beta.2.** Gallery data requires an explicit `demo` prop or a dedicated example export such as `WorkspaceSidebarDemo`. Use `<TaskList tasks={tasks} />` in your app and `<TaskList demo />` for a preview. Missing content may render an empty state or nothing. Supply callbacks for actions that change app data. The [isolation check](scripts/check-isolation.sh) installs the local packages outside the workspace and tests all 138 registry entries.
+
+For an independent window, use `containment="viewport"`, or put the default parent-contained window inside a positioned ancestor with measurable dimensions. A controlled `DockedSidebar` without a `host` renders as a standalone panel controlled by the app.
+
 ## Português
+
+**Seus dados na beta.2.** Os exemplos exigem `demo` ou uma exportação dedicada, como `WorkspaceSidebarDemo`. Use `<TaskList tasks={tarefas} />` no app e `<TaskList demo />` na prévia. Sem conteúdo, o componente pode mostrar um estado vazio ou não renderizar nada. Forneça callbacks para ações que alteram os dados. Rode `pnpm test:isolation` para conferir as 138 entradas fora da galeria.
 
 [Abrir a biblioteca em português](https://dravisss.github.io/companion-kit-ui/?lang=pt-BR)
 
 Em um projeto com React 19, instale os dois pacotes na mesma versão.
 
 ```sh
-npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
+npm install @companion-kit/core@0.1.0-beta.2 @companion-kit/react@0.1.0-beta.2
 ```
 
 Use EN e PT no cabeçalho ou compartilhe `/?lang=pt-BR#biblioteca`. A preferência fica neste navegador. O aplicativo pode definir o idioma por área com `CompanionLocale`.

@@ -4,7 +4,7 @@
 
 ## Get started
 
-Install matching packages in a React 19 app with `npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1`. Import `@companion-kit/react/styles.css` once.
+Install matching packages in a React 19 app with `npm install @companion-kit/core@0.1.0-beta.2 @companion-kit/react@0.1.0-beta.2`. Import `@companion-kit/react/styles.css` once.
 
 - [Agent instructions](/SKILL.md) — choose an integration and verify host boundaries.
 - [React installation](/recipes/react.md) — archives, registry, styles and a controlled example.

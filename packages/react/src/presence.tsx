@@ -26,7 +26,7 @@ export type PresenceDockProps = {
   avoid?: readonly { x: number; y: number; width: number; height: number }[];
   character?: CharacterId;
   state?: MascotState;
-  actions: Action[];
+  actions?: Action[];
   onOpen: () => void;
   position?: DockPoint;
   onPositionChange?: (p: DockPoint) => void;
@@ -40,7 +40,7 @@ export function PresenceDock({
   avoid = [],
   character = "bot",
   state = "idle",
-  actions,
+  actions = [],
   onOpen,
   position,
   onPositionChange,
@@ -80,7 +80,7 @@ export function PresenceDock({
   // Reserve the whole paired footprint. The strip stays on the mascot's
   // centerline, even at an edge and before hover reveals the actions.
   const extent = Math.min(36 * actions.length + 10, (vertical ? h : w) + 70);
-  const thickness = 46;
+  const thickness = actions.length ? 46 : 0;
   const edgeX = vertical
     ? side === "left"
       ? -thickness
@@ -188,7 +188,7 @@ export function PresenceDock({
     undefined,
   );
   useEffect(() => () => clearTimeout(leaveTimer.current), []);
-  const visible = (hover || shown) && !moving;
+  const visible = actions.length > 0 && (hover || shown) && !moving;
   useEffect(() => {
     if (previous.current !== placement) {
       previous.current = placement;
@@ -265,14 +265,14 @@ export function PresenceDock({
           className="ck-dock-pet"
           type="button"
           aria-label={trUI.label(
-            !shown &&
+            actions.length > 0 && !shown &&
               typeof window !== "undefined" &&
               window.matchMedia("(pointer: coarse)").matches
               ? "Mostrar ações do Companion"
               : "Abrir Companion",
           )}
           aria-description="Arraste ou mova com as setas. Enter abre a conversa."
-          aria-expanded={visible}
+          aria-expanded={actions.length ? visible : undefined}
           aria-keyshortcuts={shortcut ? "Alt+I" : undefined}
           onFocus={(e) => {
             if (e.currentTarget.matches(":focus-visible")) reveal(true);
@@ -344,7 +344,7 @@ export function PresenceDock({
             }
             if (
               e.nativeEvent instanceof PointerEvent &&
-              e.nativeEvent.pointerType === "touch" &&
+              actions.length > 0 && e.nativeEvent.pointerType === "touch" &&
               !shown
             ) {
               reveal(true);

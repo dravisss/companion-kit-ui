@@ -45,7 +45,7 @@ export interface ContextControlsProps extends ContextUIProps {
   variant?: "icons" | "labels";
 }
 
-function display({ mode, items, focus }: ContextUIProps) {
+function display({ mode, items = [], focus }: ContextUIProps) {
   if (mode === "paused") return "Pausado";
   if (!items.length) return "Sem contexto";
   const name = focus || items[0].label;
@@ -53,7 +53,7 @@ function display({ mode, items, focus }: ContextUIProps) {
 }
 
 // Keep the same aperture in place as sharing changes. No page content enters the SVG.
-function ContextLens({ mode, items }: ContextUIProps) {
+function ContextLens({ mode, items = [] }: ContextUIProps) {
   const state = mode === "paused" || !items.length ? "closed" : mode;
   return (
     <svg
@@ -88,7 +88,7 @@ function ContextLens({ mode, items }: ContextUIProps) {
 
 export function ContextControls({
   mode,
-  items,
+  items = [],
   onModeChange,
   onRestore,
   disabled,
@@ -153,6 +153,12 @@ export function ContextControls({
         ]
       : []),
   ];
+  const visible = actions.filter(
+    ({ id }) =>
+      id === "restore" ||
+      (!!onModeChange && (id === "resume" || items.length > 0)),
+  );
+  if (!visible.length) return null;
   return (
     <div
       className="ck-cui ck-cui-controls"
@@ -161,7 +167,7 @@ export function ContextControls({
       data-mode={mode}
       data-variant={variant}
     >
-      {actions.map(({ id, label, short, Icon, run, unavailable }) => {
+      {visible.map(({ id, label, short, Icon, run, unavailable }) => {
         const reason = restrictions?.[id as keyof typeof restrictions];
         return (
           <button
@@ -178,7 +184,7 @@ export function ContextControls({
           </button>
         );
       })}
-      {actions.map(({ id }) => {
+      {visible.map(({ id }) => {
         const reason = restrictions?.[id as keyof typeof restrictions];
         return (
           reason && (
@@ -198,7 +204,7 @@ export function ContextInspector({
   ...props
 }: ContextInspectorProps) {
   const trUI = useKitCopy();
-  const { items, mode, disabled, onRemove } = props;
+  const { items = [], mode, disabled, onRemove } = props;
   const text = display(props);
   const title = useId();
   const header = useRef<HTMLHeadingElement>(null);
@@ -248,7 +254,7 @@ export function ContextInspector({
                 type="button"
                 title={trUI.label("Remover " + item.label)}
                 aria-label={trUI.label("Remover " + item.label)}
-                disabled={disabled}
+                disabled={disabled || !onRemove}
                 onClick={() => {
                   header.current?.focus({ preventScroll: true });
                   onRemove(item.id);

@@ -24,6 +24,7 @@ export function CodeStudy(view: ResultPresentation) {
   return (
     <CodePreview
       {...view}
+      language="TypeScript"
       content={code}
       onAskLines={({ start, end, text }) => {
         const key = start + "-" + end;

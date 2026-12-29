@@ -8,7 +8,7 @@ import {
   ProceduralMascot,
   CompanionProvider,
   type CharacterId,
-  type CompanionProviderProps,
+  type CompanionStyle,
 } from "@companion-kit/react";
 import {
   createMockRuntime,
@@ -30,7 +30,7 @@ export function Builder({
 }) {
   const trUI = useKitCopy();
   const [character, pick] = useState<CharacterId>(remembered),
-    [theme, paint] = useState<CompanionProviderProps["theme"]>("minimal"),
+    [theme, paint] = useState<CompanionStyle>("minimal"),
     [surface, move] = useState<Surface>("workspace");
   const [density, densify] = useState<"compact" | "comfortable">("comfortable");
   const [adapter, choose] = useState("Local"),
@@ -63,9 +63,9 @@ export const disabled = ${JSON.stringify(disabled)}
 export function Assistant(runtime: CompanionProviderProps) {`
 }
  return (
-  <CompanionProvider {...runtime} ${adapter === "Local" ? 'scope={{workspaceId:"lab",sessionId:"demo"}}' : ""}
+  <CompanionProvider {...runtime} ${adapter === "Local" ? "simulateVoice" : ""} ${adapter === "Local" ? 'scope={{workspaceId:"lab",sessionId:"demo"}}' : ""}
     character="${character}" theme="${theme}">
-    <Companion initialSurface="${surface}" composer={{density:"${density}"}} />
+    <Companion ${adapter === "Local" ? "demo " : ""}initialSurface="${surface}" composer={{density:"${density}"}} />
   </CompanionProvider>
  )
 }`;
@@ -326,12 +326,14 @@ export function Assistant(runtime: CompanionProviderProps) {`
         <div className="canvas">
           <div className="sample">
             <CompanionProvider
+              simulateVoice
               {...mock}
               scope={{ workspaceId: "lab", sessionId: "demo" }}
               character={character}
               theme={theme}
             >
               <Companion
+                demo
                 composer={{ density }}
                 surface={surface}
                 onSurfaceChange={move}

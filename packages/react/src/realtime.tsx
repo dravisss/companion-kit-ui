@@ -58,6 +58,8 @@ function clamp(value: number) {
 }
 
 export type VoicePresentation = {
+  /** Opt in to simulated voice and sample data in the catalog. */
+  demo?: boolean;
   className?: string;
   variant?: "panel" | "inline";
 };
@@ -296,6 +298,7 @@ export type VoiceOrbProps = VoicePresentation & {
   size?: number;
 };
 export function VoiceOrb({
+  demo: preview = false,
   status,
   level,
   size,
@@ -303,9 +306,10 @@ export function VoiceOrb({
 }: VoiceOrbProps = {}) {
   const trUI = useKitCopy();
   const [sample, set] = useState<Status>("listening");
+  const demo = preview && !status && level == null;
   return (
-    <Frame title={trUI("Voz")} icon={Radio} demo={!status} {...appearance}>
-      {!status && (
+    <Frame title={trUI("Voz")} icon={Radio} demo={demo} {...appearance}>
+      {demo && (
         <ChoicePicker
           title={trUI("Estado da voz")}
           glyph={AudioLines}
@@ -316,12 +320,12 @@ export function VoiceOrb({
       )}
       <div className="ck-rt-scope">
         <Orb
-          status={status ?? sample}
-          level={level ?? (sample === "muted" && !status ? 0 : undefined)}
+          status={status ?? (demo ? sample : "off")}
+          level={level ?? (demo && sample === "muted" ? 0 : undefined)}
           size={size}
         />
       </div>
-      {!status && (
+      {demo && (
         <button
           type="button"
           className="ck-rt-center"
@@ -404,6 +408,7 @@ export type AudioWaveformProps = VoicePresentation & {
   samples?: readonly number[];
 };
 export function AudioWaveform({
+  demo: preview = false,
   level,
   active,
   samples,
@@ -412,10 +417,13 @@ export function AudioWaveform({
 }: AudioWaveformProps = {}) {
   const trUI = useKitCopy();
   const demo =
-    active === undefined && level === undefined && samples === undefined;
+    preview &&
+    active === undefined &&
+    level === undefined &&
+    samples === undefined;
   const [on, setOn] = useState(true),
     [example, setExample] = useState(0.65);
-  const running = demo ? on : (active ?? true);
+  const running = demo ? on : (active ?? (!!samples?.length || level != null));
   const missing = !demo && !samples?.length && level == null;
   const amplitude = running
     ? clamp(demo ? example : (level ?? samples?.at(-1) ?? 0))
@@ -594,6 +602,7 @@ export function MicrophoneControl(props: Controls = {}) {
   const trUI = useKitCopy();
   const [sample, set] = useState<Status>("off");
   const demo =
+    props.demo === true &&
     props.status === undefined &&
     !props.onStart &&
     !props.onEnd &&
@@ -640,6 +649,7 @@ const sampleTranscript: TranscriptSegment[] = [
   { id: "two", text: "Faltou combinar…", speaker: "Agente", final: false },
 ];
 export function LiveTranscript({
+  demo: preview = false,
   segments,
   ...appearance
 }: VoicePresentation & { segments?: readonly TranscriptSegment[] } = {}) {
@@ -650,19 +660,22 @@ export function LiveTranscript({
   const [unread, count] = useState(0);
   const previous = useRef(new Set<string>());
   const rows = new Map<string, TranscriptSegment>();
+  const demo = preview && segments === undefined;
   const items =
     segments ??
-    (done
-      ? [
-          ...sampleTranscript,
-          {
-            id: "two",
-            text: "Faltou combinar a data da revisão.",
-            speaker: "Agente",
-            final: true,
-          },
-        ]
-      : sampleTranscript);
+    (!demo
+      ? []
+      : done
+        ? [
+            ...sampleTranscript,
+            {
+              id: "two",
+              text: "Faltou combinar a data da revisão.",
+              speaker: "Agente",
+              final: true,
+            },
+          ]
+        : sampleTranscript);
   for (const segment of items) {
     if (!rows.get(segment.id)?.final || segment.final)
       rows.set(segment.id, segment);
@@ -684,7 +697,7 @@ export function LiveTranscript({
     <Frame
       title={trUI("Transcrição ao vivo")}
       icon={Captions}
-      demo={!segments}
+      demo={demo}
       {...appearance}
     >
       <div
@@ -717,7 +730,7 @@ export function LiveTranscript({
           {unread}
         </button>
       )}
-      {!segments && (
+      {demo && (
         <button type="button" onClick={() => set(!done)}>
           <Captions size={16} />
           {trUI.label(done ? "Repetir exemplo" : "Finalizar frase")}
@@ -769,17 +782,19 @@ function VoiceStatus({
   );
 }
 export function VoiceActivityIndicator({
+  demo: preview = false,
   status,
   level,
   ...appearance
 }: VoicePresentation & { status?: Status; level?: number } = {}) {
   const trUI = useKitCopy();
   const [sample, set] = useState<Status>("listening");
+  const demo = preview && !status && level == null;
   return (
-    <Frame title={trUI("Atividade de voz")} demo={!status} {...appearance}>
+    <Frame title={trUI("Atividade de voz")} demo={demo} {...appearance}>
       <div className="ck-rt-channel">
-        <VoiceStatus level={level} status={status ?? sample} />
-        {!status && (
+        <VoiceStatus level={level} status={status ?? (demo ? sample : "off")} />
+        {demo && (
           <ChoicePicker
             title={trUI("Simular estado de voz")}
             renderTrigger={() => (
@@ -800,12 +815,13 @@ export function VoiceActivityIndicator({
   );
 }
 export function InterruptionControl({
+  demo: preview = false,
   speaking,
   onInterrupt,
   ...appearance
 }: VoicePresentation & { speaking?: boolean; onInterrupt?: Action } = {}) {
   const trUI = useKitCopy();
-  const demo = speaking === undefined && !onInterrupt;
+  const demo = preview && speaking === undefined && !onInterrupt;
   const [sample, set] = useState(true),
     [busy, pending] = useState(false),
     [error, fail] = useState(false);
@@ -899,6 +915,7 @@ function errorText(error: unknown, hasText: boolean) {
   return "Áudio indisponível. Confira o dispositivo e a conexão.";
 }
 function VoiceSession({
+  demo: preview = false,
   sessionOwned,
   adapter,
   scope,
@@ -912,7 +929,8 @@ function VoiceSession({
   className,
 }: VoicePanelProps) {
   const trUI = useKitCopy();
-  const demo = !adapter || adapter.id === "companion-voice-fixture";
+  const demo =
+    preview && (!adapter || adapter.id === "companion-voice-fixture");
   const local = adapter?.id === "companion-local-microphone";
   const [state, set] = useState<VoiceState>(off);
   const [error, fail] = useState("");
@@ -1004,7 +1022,7 @@ function VoiceSession({
     if (adapter) await adapter.setMuted(muted);
     else set({ status: muted ? "muted" : "listening" });
   };
-  const enabled = !adapter || support === "supported";
+  const enabled = adapter ? support === "supported" : demo;
   const fixture = adapter as
     (VoiceAdapter & { simulateReply?: Action }) | undefined;
   const simulate = async () => {
@@ -1209,7 +1227,7 @@ function VoiceSession({
       {!enabled && (
         <small role="status">
           {trUI.label(
-            support === "unknown"
+            adapter && support === "unknown"
               ? "Verificando disponibilidade…"
               : "Voz não habilitada para a sessão atual.",
           )}
@@ -1217,10 +1235,12 @@ function VoiceSession({
       )}
       {children}
       <div className="ck-rt-privacy">
-        <small>
-          <ShieldCheck size={15} aria-hidden />
-          {trUI.sample(privacy)}
-        </small>
+        {(demo || adapter) && (
+          <small>
+            <ShieldCheck size={15} aria-hidden />
+            {trUI.sample(privacy)}
+          </small>
+        )}
         {!preferText && textAction}
       </div>
     </Frame>
@@ -1230,6 +1250,7 @@ export function LiveVoicePanel(props: VoicePanelProps = {}) {
   return (
     <VoiceSession
       key={JSON.stringify([
+        props.demo === true,
         props.adapter?.id,
         props.scope?.tenantId,
         props.scope?.workspaceId,
@@ -1246,13 +1267,14 @@ type ScreenProps = VoicePresentation & {
   onStream?: (stream: MediaStream | null) => void;
 };
 export function ScreenSharing({
+  demo: preview = false,
   enabled,
   surfaceName,
   onStream,
   ...appearance
 }: ScreenProps = {}) {
   const trUI = useKitCopy();
-  const demo = enabled === undefined && !onStream;
+  const demo = preview && enabled === undefined && !onStream;
   const [active, set] = useState(false),
     [busy, pending] = useState(false),
     [error, fail] = useState("");

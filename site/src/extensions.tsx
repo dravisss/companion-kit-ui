@@ -144,7 +144,7 @@ export function Extension({
             }
           />
         ) : mode === "hud" ? (
-          <CompanionHUD variant={settings.variant} character={remembered()} />
+          <CompanionHUD demo variant={settings.variant} character={remembered()} />
         ) : (
           <div className="xp-compose">
             <div>
@@ -153,7 +153,7 @@ export function Extension({
                 <Minimize2 size={16} />
               </button>
             </div>
-            <AgentComposer voiceDemo value={draft} onChange={write} autoFocus />
+            <AgentComposer demo value={draft} onChange={write} autoFocus />
           </div>
         )}
         {mode !== (slug === "companion-hud" ? "hud" : "pet") && (
@@ -176,7 +176,7 @@ export function extensionExamples(
 import "@companion-kit/react/styles.css"
 
 export function Example() {
-  return <Companion initialSurface="hud"
+  return <Companion demo initialSurface="hud"
     hud={{variant: "${settings.variant}", defaultExpanded: false, title: "Revisão"}} />
 }`,
     "presence-dock": `import { PresenceDock } from "@companion-kit/react"

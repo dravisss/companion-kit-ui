@@ -630,7 +630,13 @@ function fresh(template?: PersistentBot, model?: string): PersistentBot {
     model,
   };
 }
-export function BotCreator({
+export function BotCreator(props: BotCreatorProps = {}) {
+  // Keep edits during ordinary rerenders, never across a change of template or origin.
+  const key = JSON.stringify([!!props.demo, props.state === "empty", props.template?.id]);
+  return <CreatorForm key={key} {...props} />;
+}
+function CreatorForm({
+  demo,
   template,
   bots,
   onCreate,
@@ -650,12 +656,12 @@ export function BotCreator({
   const [created, show] = useState<PersistentBot>();
   const [revision, reset] = useState(0);
   const name = draft.name.trim();
-  const duplicate = (bots ?? (state === "empty" ? [] : demoBots)).some(
+  const duplicate = (bots ?? (demo && state !== "empty" ? demoBots : [])).some(
     (b) =>
       b.name.trim().localeCompare(name, "pt-BR", { sensitivity: "base" }) === 0,
   );
   async function create() {
-    if (saving || !name || duplicate) return;
+    if ((!demo && !onCreate) || saving || !name || duplicate) return;
     const bot = {
       ...draft,
       id:
@@ -790,7 +796,9 @@ export function BotCreator({
                   type="button"
                   className="ck-bi-link"
                   onClick={create}
-                  disabled={saving || !name || duplicate}
+                  disabled={
+                    (!demo && !onCreate) || saving || !name || duplicate
+                  }
                 >
                   {trUI.label(saving ? "Criando…" : "Criar bot")}
                 </button>

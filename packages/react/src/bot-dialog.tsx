@@ -32,6 +32,7 @@ import { ProceduralMascot } from "./characters";
 import { ChoicePicker, type Choice } from "./pickers";
 import {
   BotBoundary,
+  botTeam,
   demoBots,
   type BotBaseProps,
   type PersistentBot,
@@ -1306,8 +1307,9 @@ function BotWritingTools({
 }
 function Room({
   shared = false,
-  channels = demoBotChannels,
-  bots = demoBots,
+  demo,
+  bots = botTeam({ demo }),
+  channels = demo && bots === demoBots ? demoBotChannels : [],
   botId,
   onBotChange,
   channelId,
@@ -1324,16 +1326,18 @@ function Room({
   richComposer = true,
   workingIds = [],
   selectedSource,
-  instructions = [
-    {
-      label: "Conferir fontes",
-      text: "Confira a origem de cada afirmação e marque as dúvidas.",
-    },
-    {
-      label: "Resumir",
-      text: "Resuma a conversa e indique a próxima decisão.",
-    },
-  ],
+  instructions = demo
+    ? [
+        {
+          label: "Conferir fontes",
+          text: "Confira a origem de cada afirmação e marque as dúvidas.",
+        },
+        {
+          label: "Resumir",
+          text: "Resuma a conversa e indique a próxima decisão.",
+        },
+      ]
+    : [],
   hideSwitcher,
   onTaskAction,
   renderArtifact,
@@ -1351,7 +1355,10 @@ function Room({
   const [localRoom, setLocalRoom] = useState("");
   const [mentions, setMentions] = useState<Record<string, string>>({});
   const [history, setHistory] = useState<Dialogs>(() =>
-    bots === demoBots && !onSend && (!shared || channels === demoBotChannels)
+    demo &&
+    bots === demoBots &&
+    !onSend &&
+    (!shared || channels === demoBotChannels)
       ? shared
         ? demoChannelDialogs
         : demoBotDialogs
@@ -1442,7 +1449,7 @@ function Room({
       }),
     }));
   }
-  const localTasks = !messages && !onSend && !onTaskAction;
+  const localTasks = !!demo && !messages && !onSend && !onTaskAction;
   function selectQuote(row?: BotDialogMessage) {
     setQuotes((prev) => ({ ...prev, [id]: row?.id ?? "" }));
     if (row && shared && members.some((b) => b.id === row.authorId))
@@ -1535,7 +1542,7 @@ function Room({
   // file when editing the body down to zero, remove both only after success.
   let accepted = false;
   async function send({ text }: { text: string }) {
-    if (!agent || waiting || invalid) return false;
+    if (!agent || waiting || invalid || (!demo && !onSend)) return false;
     text = joinDraft(text, files);
     const key = ++sequence.current;
     setPendingFor((prev) => ({ ...prev, [id]: agent.name }));
@@ -1563,7 +1570,7 @@ function Room({
           authorId: "user",
           text,
           mentionId: transfer?.id ?? (shared ? agent.id : undefined),
-          ...(transfer && quote && sourceId
+          ...(localTasks && transfer && quote && sourceId
             ? {
                 task: simulateTask("task-" + key, sourceId, {
                   type: "transfer",
@@ -1617,7 +1624,7 @@ function Room({
             c.id,
             (drafts ?? buffers)[c.id]
               ? "Rascunho · " + botMessagePreview((drafts ?? buffers)[c.id])
-              : botMessagePreview(last(c.id)?.text ?? c.description),
+              : botMessagePreview(last(c.id)?.text ?? c.description ?? ""),
           ]),
         )}
         times={Object.fromEntries(
@@ -1682,7 +1689,9 @@ function Room({
           fallback={recipientOptions}
           align="end"
           value={agent?.id}
-          disabled={waiting || !!delegating || !!(messages && !onSend)}
+          disabled={
+            waiting || !!delegating || (!onSend && (!demo || !!messages))
+          }
           onSelect={chooseRecipient}
           onReturnFocus={() =>
             writer.current
@@ -1707,7 +1716,9 @@ function Room({
             key={b.id}
             type="button"
             aria-label={trUI.label("Mencionar " + b.name)}
-            disabled={waiting || !!delegating || !!(messages && !onSend)}
+            disabled={
+              waiting || !!delegating || (!onSend && (!demo || !!messages))
+            }
             title={trUI.label(
               b.name +
                 " · " +
@@ -1899,7 +1910,7 @@ function Room({
                 !delegating &&
                 agent &&
                 !waiting &&
-                ((!messages && !onSend) || onReply)
+                ((demo && !messages && !onSend) || onReply)
                   ? selectQuote
                   : undefined
               }
@@ -1928,7 +1939,7 @@ function Room({
             ) : (
               <>
                 {trUI.sample(beforeComposer)}
-                {agent && (!messages || onSend) ? (
+                {agent && ((demo && !messages) || onSend) ? (
                   <div
                     key={"draft-" + id}
                     ref={writer}
@@ -2170,8 +2181,8 @@ function Room({
   );
 }
 export function BotConversation(props: BotConversationProps = {}) {
-  return <Room {...props} />;
+  return <Room key={props.demo ? "example" : "host"} {...props} />;
 }
 export function BotChannels(props: BotChannelsProps = {}) {
-  return <Room {...props} shared />;
+  return <Room key={props.demo ? "example" : "host"} {...props} shared />;
 }

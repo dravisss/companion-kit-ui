@@ -19,6 +19,7 @@ export type ContextPart = {
   color?: string;
 };
 export interface ContextMeterProps {
+  demo?: boolean;
   onReview?: () => void;
   presentation?: "ring" | "bar" | "compact";
   /** Counts supplied by the application. Pass null explicitly when the provider omits usage. */
@@ -88,9 +89,11 @@ export function ContextMeter(props: ContextMeterProps = {}) {
     className = "",
   } = props;
   // Supplying a usage property, including undefined, opts out of sample data.
-  const sample = !["used", "limit", "parts", "estimated"].some((key) =>
-    Object.hasOwn(props, key),
-  );
+  const sample =
+    props.demo === true &&
+    !["used", "limit", "parts", "estimated"].some((key) =>
+      Object.hasOwn(props, key),
+    );
   const amount = sample ? 51200 : count(used) ? used : null;
   const capacity = sample ? 128000 : count(limit) && limit > 0 ? limit : null;
   const rows = sample ? demoParts : (parts ?? []);

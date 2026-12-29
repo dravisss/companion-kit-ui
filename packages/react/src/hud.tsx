@@ -19,6 +19,7 @@ import {
   GripVertical,
   Mic,
   MicOff,
+  Minus,
   PhoneOff,
   ScanEye,
   ShieldCheck,
@@ -44,6 +45,7 @@ type HUDVoiceAction =
 export interface CompanionHUDProps {
   /** Shape of the parked presence. Expanded variants share the same controls and draft. */
   variant?: "panel" | "pill" | "orb";
+  demo?: boolean;
   snapshot?: Snapshot;
   character?: CharacterId;
   pageFocus?: string;
@@ -62,8 +64,11 @@ export interface CompanionHUDProps {
     decision: "approve" | "reject",
   ) => boolean | void | Promise<boolean | void>;
   onOpen?: () => void;
+  /** Returns to a parked mascot while preserving the host conversation. */
+  onMinimize?: () => void;
   onVoice?: (action: HUDVoiceAction) => void | Promise<void>;
   simulatedVoice?: boolean;
+  simulatedChat?: boolean;
   /** Exposes a dedicated, explicit start button for local microphone measurement. */
   localMicrophone?: boolean;
   /** Stream levels to the meter without re-rendering the host or its draft. */
@@ -416,7 +421,7 @@ export function CompanionHUD(props: CompanionHUDProps = {}) {
     className = "",
     children,
   } = props;
-  const demo = !s && !composer && !onVoice && !onDecision && !renderComposer;
+  const demo = props.demo === true && !s && !composer && !onVoice && !onDecision && !renderComposer;
   const [ownOpen, show] = useState(props.defaultExpanded ?? false);
   const expanded = props.expanded ?? ownOpen;
   const [demoVoice, talk] = useState<VoiceState["status"]>("off");
@@ -713,7 +718,7 @@ export function CompanionHUD(props: CompanionHUDProps = {}) {
     : connected
       ? "mute"
       : "connect";
-  const simulated = demo || s?.capabilities.chat.source === "simulação local";
+  const simulated = demo || props.simulatedChat;
   const micLabel = muted
     ? "Reativar microfone"
     : connected
@@ -812,6 +817,17 @@ export function CompanionHUD(props: CompanionHUDProps = {}) {
               </span>
             </span>
           </button>
+          {props.onMinimize && (
+            <button
+              type="button"
+              className="ck-hud-icon ck-hud-minimize"
+              title={trUI("Voltar ao mascote")}
+              aria-label={trUI("Voltar ao mascote")}
+              onClick={props.onMinimize}
+            >
+              <Minus size={17} />
+            </button>
+          )}
           {expanded && onOpen && (
             <button
               type="button"

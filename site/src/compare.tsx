@@ -199,7 +199,7 @@ import "@companion-kit/react/styles.css"
 
 export function Examples() {
   return <>
-${pick.map((t, i) => '    <Companion appearance="' + t + '" character="' + cast[i] + '" initialSurface="workspace"  />').join("\n")}
+${pick.map((t, i) => '    <Companion demo appearance="' + t + '" character="' + cast[i] + '" initialSurface="workspace"  />').join("\n")}
   </>
 }`}</Code>
       <p>

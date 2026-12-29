@@ -326,6 +326,10 @@ export const english: Readonly<Record<string, string>> = {
   "Ações da mensagem": "Message actions for",
   "Ações da rodada": "Round actions",
   "Ações do Companion": "Companion Actions",
+  "Abrir HUD": "Open HUD",
+  "Voltar ao mascote": "Return to mascot",
+  "A propriedade demo ativa os dados locais deste exemplo.":
+    "The demo prop enables local data in this example.",
   "Ações do personagem": "Character actions",
   "Ações que exigem aprovação": "Actions requiring approval",
   "Baixa": "Low",

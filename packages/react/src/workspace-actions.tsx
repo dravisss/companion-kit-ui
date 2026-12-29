@@ -18,7 +18,7 @@ import { BotBoundary, type BotBaseProps } from "./bot-data";
 import "./workspace-actions.css";
 export interface WorkspaceActionsProps<T extends string = string> extends Pick<
   BotBaseProps,
-  "presentation" | "state" | "onRetry"
+  "demo" | "presentation" | "state" | "onRetry"
 > {
   groups?: readonly (readonly [
     string,
@@ -35,6 +35,7 @@ export interface WorkspaceActionsProps<T extends string = string> extends Pick<
   id?: string;
 }
 export function WorkspaceActions<T extends string = string>({
+  demo,
   groups,
   children,
   active,
@@ -50,9 +51,24 @@ export function WorkspaceActions<T extends string = string>({
   onRetry,
 }: WorkspaceActionsProps<T> = {}) {
   const trUI = useKitCopy();
-  if (!groups)
+  if (!groups && demo && children == null)
     return (
       <Example presentation={presentation} state={state} onRetry={onRetry} />
+    );
+  if (!groups)
+    return (
+      <BotBoundary
+        state={state}
+        onRetry={onRetry}
+        empty={!children}
+        copy={{
+          loading: "Carregando…",
+          error: "A operação falhou.",
+          empty: "Nenhum item nesta sessão.",
+        }}
+      >
+        {children}
+      </BotBoundary>
     );
   const cards = presentation === "full";
   return (
@@ -76,6 +92,7 @@ export function WorkspaceActions<T extends string = string>({
                 key={key}
                 aria-label={trUI.label(label?.(key) ?? key)}
                 aria-pressed={key === active}
+                disabled={!onSelect}
                 onClick={() => onSelect?.(key)}
               >
                 <Icon size={16} />

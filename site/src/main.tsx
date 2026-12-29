@@ -263,6 +263,12 @@ export function Deriva() {
     </details>
   );
 }
+// Only the gallery opts into sample data.
+const standalonePieces = new Set([
+  "Mascot Avatar", "Mascot Playground", "Presence Dock", "Context Indicator",
+  "Context Controls", "Workspace Sidebar", "Artifact Diff", "Bot Decision",
+]);
+const demoPieces = new Set(all.map(item => item.name).filter(name => !standalonePieces.has(name)));
 function renderPiece(
   name: string,
   props: Record<string, string | boolean> = {},
@@ -273,7 +279,7 @@ function renderPiece(
   if (name === "Artifact Diff") return <kit.ArtifactDiffDemo />;
   if (name === "Bot Decision") return <kit.BotDecisionDemo />;
   const C = registry[symbol(name)];
-  return C ? <C {...props} /> : <p>Exemplo em preparação.</p>;
+  return C ? <C {...(demoPieces.has(name) ? { demo: true } : {})} {...props} /> : <p>Exemplo em preparação.</p>;
 }
 const aliases: Record<string, string> = {
   "undo-action": "desfazer ação agente reversão restaurar refazer",
@@ -425,7 +431,7 @@ function Library({
           contextForms[c.slug] ? (
             <ContextPreview slug={c.slug} />
           ) : c.slug === "bloco-floating-companion" ? (
-            <kit.FloatingCompanion
+            <kit.FloatingCompanion demo
               host={<FieldNotes />}
               emptyContent={<FieldPrompt />}
             />
@@ -772,7 +778,7 @@ function BotPiece({
   const Piece = kit[
     symbol(name) as keyof typeof kit
   ] as ComponentType<kit.BotBaseProps>;
-  return <Piece {...options} onRetry={retry} />;
+  return <Piece demo {...options} onRetry={retry} />;
 }
 function galleryReturn() {
   try {
@@ -1179,14 +1185,14 @@ function Detail({ entry: c }: { entry: Entry }) {
                 onSettingsChange={configure}
               />
             ) : c.slug === "dependency-map" ? (
-              <kit.DependencyMap
+              <kit.DependencyMap demo
                 presentation={depView}
                 onPresentationChange={setDep}
               />
             ) : c.slug === "mission-map" ? (
-              <kit.MissionMap view={view} onViewChange={setView} />
+              <kit.MissionMap demo view={view} onViewChange={setView} />
             ) : c.slug === "bloco-floating-companion" ? (
-              <kit.FloatingCompanion
+              <kit.FloatingCompanion demo
                 appearance={
                   theme.toLowerCase() as kit.CompanionProps["appearance"]
                 }
@@ -1234,7 +1240,7 @@ function Detail({ entry: c }: { entry: Entry }) {
             )}{" "}
             <code>mode</code>. Marque um ou mais itens e confirme a seleção.
           </p>
-          <kit.ContextInspector key={n} />
+          <kit.ContextInspector demo key={n} />
         </details>
       )}
       {["bot-workspace-nav", "bot-sidebar"].includes(c.slug) && (
@@ -1364,6 +1370,7 @@ export function Example({ approve }: { approve: () => void }) {
                     id +
                     ' } from "@companion-kit/react"\nimport "@companion-kit/react/styles.css"\n\nexport function Example() {\n  return <' +
                     id +
+                    (demoPieces.has(c.name) ? " demo" : "") +
                     (c.slug === "mission-map"
                       ? ' defaultView="' + view + '"'
                       : attrs) +
@@ -1379,7 +1386,9 @@ export function Example({ approve }: { approve: () => void }) {
                 ? "O aplicativo fornece os dados e aplica as escolhas no envio. Pausar exclui o contexto da página das próximas mensagens e preserva o histórico."
                 : c.slug === "presence-dock"
                   ? "Forneça a ação de abrir a conversa."
-                  : "Sem propriedades, o exemplo usa dados locais.",
+                  : demoPieces.has(c.name)
+                    ? "A propriedade demo ativa os dados locais deste exemplo."
+                    : "O aplicativo fornece os dados e as ações disponíveis.",
         )}{" "}
         {context && (
           <>

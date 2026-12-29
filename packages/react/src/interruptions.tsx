@@ -33,6 +33,7 @@ function useAction() {
   return { state, run, reset: () => set("ready") };
 }
 export interface ClarificationCardProps {
+  demo?: boolean;
   questionId?: string;
   question?: string;
   options?: readonly string[];
@@ -41,23 +42,31 @@ export interface ClarificationCardProps {
 export function ClarificationCard(props: ClarificationCardProps = {}) {
   return (
     <ClarificationBody
-      key={props.questionId ?? JSON.stringify([props.question, props.options])}
+      key={JSON.stringify([
+        !!props.demo,
+        props.questionId,
+        props.question,
+        props.options,
+      ])}
       {...props}
     />
   );
 }
 function ClarificationBody({
-  question = "Quais períodos devo comparar?",
-  options = ["Este mês e o anterior", "Os dois últimos trimestres"],
+  demo = false,
+  question = demo ? "Quais períodos devo comparar?" : undefined,
+  options = demo ? ["Este mês e o anterior", "Os dois últimos trimestres"] : [],
   onAnswer,
 }: ClarificationCardProps = {}) {
   const trUI = useKitCopy();
   const id = useId(),
     [answer, change] = useState(""),
     { state, run, reset } = useAction();
+  if (!question && !options.length) return null;
   const waiting = state === "waiting";
+  const locked = waiting || (!onAnswer && !demo);
   function submit(value: string) {
-    if (!value.trim() || waiting) return;
+    if (!value.trim() || locked) return;
     change(value.trim());
     void run(() => onAnswer?.(value.trim()));
   }
@@ -90,7 +99,7 @@ function ClarificationBody({
             {options.map((label, i) => (
               <button
                 type="button"
-                disabled={waiting}
+                disabled={locked}
                 key={i}
                 onClick={() => submit(label)}
               >
@@ -109,12 +118,12 @@ function ClarificationBody({
               aria-label={trUI("Outra resposta")}
               placeholder={trUI("Escrever outra resposta…")}
               value={answer}
-              disabled={waiting}
+              disabled={locked}
               onChange={(e) => change(e.target.value)}
             />
             <button
               type="submit"
-              disabled={waiting || !answer.trim()}
+              disabled={locked || !answer.trim()}
               aria-label={trUI("Responder")}
             >
               <ArrowUp size={17} />
@@ -134,6 +143,7 @@ function ClarificationBody({
   );
 }
 export interface RecoveryCardProps {
+  demo?: boolean;
   title?: string;
   detail?: string;
   checkpoint?: string;
@@ -145,8 +155,16 @@ export interface RecoveryCardProps {
   onCancel?: () => void;
 }
 export function RecoveryCard(props: RecoveryCardProps = {}) {
+  return (
+    <RecoveryView
+      key={props.demo && !props.onRetry ? "demo" : "host"}
+      {...props}
+    />
+  );
+}
+function RecoveryView(props: RecoveryCardProps) {
   const trUI = useKitCopy();
-  const sample = Object.keys(props).length === 0;
+  const sample = props.demo === true && !props.onRetry;
   const {
     title = sample ? "Consulta às entrevistas" : "Operação interrompida",
     detail = sample ? "A fonte de dados ficou indisponível." : "",
@@ -160,6 +178,16 @@ export function RecoveryCard(props: RecoveryCardProps = {}) {
   } = props;
   const id = useId(),
     { state, run, reset } = useAction();
+  if (
+    !sample &&
+    !props.title &&
+    !detail &&
+    !checkpoint &&
+    !onRetry &&
+    !onCancel &&
+    !props.alternative
+  )
+    return null;
   const ready = state === "done",
     waiting = state === "waiting";
   return (

@@ -31,6 +31,7 @@ import {
 } from "lucide-react";
 import { ProceduralMascot } from "./characters";
 import {
+  botTeam,
   demoBots,
   type PersistentBot,
   type BotBaseProps,
@@ -182,7 +183,7 @@ function Sheet({
       <BotBoundary
         state={base.state === "empty" ? "ready" : base.state}
         onRetry={base.onRetry}
-        empty={!(base.bots ?? demoBots).length}
+        empty={!botTeam(base).length}
       >
         <header className="ck-rel-head">
           {icon}
@@ -242,10 +243,13 @@ const labels = {
   update: "Atualização",
 };
 export function BotInbox(props: BotInboxProps = {}) {
+  return <InboxView key={props.demo ? "demo" : "host"} {...props} />;
+}
+function InboxView(props: BotInboxProps) {
   const trUI = useKitCopy();
   const {
-    bots = demoBots,
-    items = demoBotNotices,
+    bots = botTeam(props),
+    items = props.demo && !props.bots ? demoBotNotices : [],
     onItemsChange,
     onOpen,
     onBotChange,
@@ -266,7 +270,7 @@ export function BotInbox(props: BotInboxProps = {}) {
           {
             ...item,
             bot,
-            decision: onItemsChange
+            decision: onItemsChange || !props.demo
               ? item.decision
               : (decisions[item.id] ?? item.decision),
             read: onItemsChange ? item.read : (changes[item.id] ?? item.read),
@@ -422,7 +426,7 @@ export function BotInbox(props: BotInboxProps = {}) {
             {expanded && (
               <div className="ck-rel-detail">
                 <p>{trUI.sample(row.detail)}</p>
-                {needs(row) && (
+                {needs(row) && (props.demo || onItemsChange) && (
                   <div className="ck-rel-choice">
                     {!onItemsChange && <small>{trUI("Decisão local")}</small>}
                     <button
@@ -492,23 +496,27 @@ export function BotInbox(props: BotInboxProps = {}) {
 }
 export function BotHandoff(props: BotHandoffProps = {}) {
   const trUI = useKitCopy();
-  const { bots = demoBots, botId = bots[0]?.id } = props;
+  const { bots = botTeam(props), botId = bots[0]?.id } = props;
   const from = bots.find((x) => x.id === botId);
   return (
     <Sheet
       base={props}
-      title={trUI.label(props.channel ?? "Revisão da abertura")}
+      title={trUI.label(
+        props.channel ??
+          (props.demo ? "Revisão da abertura" : "Delegar"),
+      )}
       emptyText="Escolha um bot de origem e pelo menos um colega para receber a tarefa."
       icon={<Forward />}
       empty={!from || bots.length < 2}
       actions={
+        props.demo &&
         !props.onHandoff && (
           <span className="ck-rel-caption">{trUI("Simulação local")}</span>
         )
       }
     >
       {from && (
-        <Transfer key={from.id + props.presentation} from={from} {...props} />
+        <Transfer key={JSON.stringify([!!props.demo, from.id, props.presentation])} from={from} {...props} />
       )}
     </Sheet>
   );
@@ -516,7 +524,8 @@ export function BotHandoff(props: BotHandoffProps = {}) {
 
 function Transfer({
   from,
-  bots = demoBots,
+  demo,
+  bots = botTeam({ demo }),
   presentation,
   initialText,
   onHandoff,
@@ -524,7 +533,8 @@ function Transfer({
 }: BotHandoffProps & { from: PersistentBot }) {
   const trUI = useKitCopy();
   const text =
-    initialText ?? "Confira a hora da saída das canoas nas duas entrevistas.";
+    initialText ??
+    (demo ? "Confira a hora da saída das canoas nas duas entrevistas." : "");
   const agents =
     bots === demoBots && !onHandoff
       ? bots.map((b) =>
@@ -534,7 +544,7 @@ function Transfer({
   const [sequence, restart] = useState(0);
   const [task, setTask] = useState<BotDialogTask | undefined>(() => {
     const peer = agents.find((b) => b.id !== from.id && b.status !== "away");
-    return !onHandoff && presentation === "focus" && peer
+    return demo && !onHandoff && presentation === "focus" && peer
       ? {
           id: "sample",
           from: from.id,
@@ -579,11 +589,13 @@ function Transfer({
           <strong>{trUI.sample(from.name)}</strong>
           <p>
             {trUI.label(
-              onHandoff || initialText
-                ? "Vou pedir apoio para concluir a revisão."
-                : presentation === "compact"
-                  ? "Minha parte está pronta. Quem assume a checagem final?"
-                  : "Os relatos não deixam claro a que horas os barcos saíram.",
+              !demo
+                ? text || from.activity
+                : onHandoff || initialText
+                  ? "Vou pedir apoio para concluir a revisão."
+                  : presentation === "compact"
+                    ? "Minha parte está pronta. Quem assume a checagem final?"
+                    : "Os relatos não deixam claro a que horas os barcos saíram.",
             )}
           </p>
         </div>
@@ -597,9 +609,9 @@ function Transfer({
         initialMode={presentation === "compact" ? "transfer" : "consult"}
         showEditor={presentation !== "focus" || !!onHandoff || sequence > 0}
         onAction={act}
-        locked={pending}
+        locked={pending || (!demo && !onHandoff)}
         onDemoResult={
-          !onHandoff && task
+          demo && !onHandoff && task
             ? () =>
                 setTask({
                   ...task,
@@ -639,9 +651,9 @@ function Transfer({
 export function BotRoutines(props: BotRoutinesProps = {}) {
   const trUI = useKitCopy();
   const {
-    bots = demoBots,
+    bots = botTeam(props),
     botId,
-    routines = demoBotRoutines,
+    routines = props.demo && !props.bots ? demoBotRoutines : [],
     onRoutinesChange,
     onRun,
   } = props;
@@ -651,7 +663,7 @@ export function BotRoutines(props: BotRoutinesProps = {}) {
     [failure, fail] = useState<string>();
   const focus = props.presentation === "focus";
   const [ownerId, setOwner] = useState("");
-  const items = onRoutinesChange
+  const items = onRoutinesChange || !props.demo
     ? routines
     : routines.map((x) => ({ ...x, ...changes[x.id] }));
   const eligible = items.filter(
@@ -802,7 +814,7 @@ export function BotRoutines(props: BotRoutinesProps = {}) {
                 <div className="ck-rel-actions">
                   <button
                     type="button"
-                    disabled={!!pending}
+                    disabled={!!pending || (!props.demo && !onRoutinesChange)}
                     onClick={() => {
                       fail(undefined);
                       update(row.id, { paused: !row.paused });
@@ -811,7 +823,7 @@ export function BotRoutines(props: BotRoutinesProps = {}) {
                     {row.paused ? <Play /> : <Pause />}
                     {trUI.label(row.paused ? "Retomar" : "Pausar")}
                   </button>
-                  {!row.paused && (
+                  {!row.paused && (props.demo || onRun) && (
                     <button
                       type="button"
                       className="ck-rel-go"
@@ -871,10 +883,10 @@ const demoDetails: Record<string, BotMemoryDetail> = Object.fromEntries(
 );
 export function BotMemory(props: BotMemoryProps = {}) {
   const trUI = useKitCopy();
-  const { bots = demoBots, botId = bots[0]?.id, onUpdateBot } = props;
+  const { bots = botTeam(props), botId = bots[0]?.id, onUpdateBot } = props;
   const [edits, patch] = useState<Record<string, string[]>>({});
   const bot = bots.find((x) => x.id === botId);
-  const memory = bot && ((!onUpdateBot && edits[bot.id]) || bot.memory);
+  const memory = bot && ((props.demo && !onUpdateBot && edits[bot.id]) || bot.memory);
   const compact = props.presentation === "compact";
   return (
     <Sheet
@@ -894,11 +906,14 @@ export function BotMemory(props: BotMemoryProps = {}) {
     >
       {bot && memory && (
         <Notes
-          key={bot.id}
+          key={JSON.stringify([!!props.demo, bot.id])}
           memory={memory}
+          editable={!!(props.demo || onUpdateBot)}
           compact={compact}
           focus={props.presentation === "focus"}
-          details={props.details ?? demoDetails}
+          details={
+            props.details ?? (props.demo && !props.bots ? demoDetails : {})
+          }
           save={(next) => {
             if (onUpdateBot) onUpdateBot({ ...bot, memory: next });
             else patch((old) => ({ ...old, [bot.id]: next }));
@@ -909,12 +924,14 @@ export function BotMemory(props: BotMemoryProps = {}) {
   );
 }
 function Notes({
+  editable,
   memory,
   compact,
   focus,
   details,
   save,
 }: {
+  editable: boolean;
   memory: string[];
   compact: boolean;
   focus: boolean;
@@ -1049,29 +1066,35 @@ function Notes({
               </small>
             )}
             <div className="ck-rel-note">
-              <button
-                className="ck-rel-note-text"
-                type="button"
-                disabled={!!draft}
-                aria-label={trUI.label("Editar memória · " + text)}
-                onClick={() => edit({ index, text, original: text })}
-              >
-                {trUI.sample(text)}
-                <Pencil />
-              </button>
-              <button
-                type="button"
-                className="ck-rel-remove"
-                title={trUI("Esquecer")}
-                aria-label={trUI.label("Esquecer · " + text)}
-                disabled={!!draft}
-                onClick={() => {
-                  retain({ index, text });
-                  save(memory.filter((_, i) => i !== index));
-                }}
-              >
-                <Trash2 />
-              </button>
+              {!editable ? (
+                <span>{trUI.sample(text)}</span>
+              ) : (
+                <>
+                  <button
+                    className="ck-rel-note-text"
+                    type="button"
+                    disabled={!!draft}
+                    aria-label={trUI.label("Editar memória · " + text)}
+                    onClick={() => edit({ index, text, original: text })}
+                  >
+                    {trUI.sample(text)}
+                    <Pencil />
+                  </button>
+                  <button
+                    type="button"
+                    className="ck-rel-remove"
+                    title={trUI("Esquecer")}
+                    aria-label={trUI.label("Esquecer · " + text)}
+                    disabled={!!draft}
+                    onClick={() => {
+                      retain({ index, text });
+                      save(memory.filter((_, i) => i !== index));
+                    }}
+                  >
+                    <Trash2 />
+                  </button>
+                </>
+              )}
             </div>
             {!compact && (
               <details open={focus}>
@@ -1102,7 +1125,7 @@ function Notes({
         ),
       )}
       <div className="ck-rel-actions">
-        {!draft && (
+        {editable && !draft && (
           <button type="button" onClick={() => edit({ index: -1, text: "" })}>
             <Plus />
             {trUI("Guardar memória")}

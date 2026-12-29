@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import {
   BotBoundary,
+  botTeam,
   demoBots,
   type BotBaseProps,
   type PersistentBot,
@@ -119,11 +120,12 @@ function StatusMark({ item }: { item: BotWorkItem }) {
   );
 }
 function useWork(p: BotWorkProps) {
-  const { bots = demoBots, presentation = "full" } = p;
-  const [local, setLocal] = useState(demoBotWork);
+  const { bots = botTeam(p), presentation = "full" } = p;
+  const [local, setLocal] = useState<BotWorkItem[]>();
   const [chosen, select] = useState("");
   const [expanded, expand] = useState("");
-  const all = p.items ?? (bots === demoBots ? local : []);
+  const all =
+    p.items ?? (p.demo && bots === demoBots ? (local ?? demoBotWork) : []);
   const people = new Map(bots.map((b) => [b.id, b]));
   const rows = all.filter(
     (r) => people.has(r.botId) && (!p.botId || p.botId === r.botId),
@@ -181,7 +183,7 @@ function Pane({
     >
       <BotBoundary
         state={p.state}
-        empty={!(p.bots ?? demoBots).length}
+        empty={!botTeam(p).length}
         onRetry={p.onRetry}
       >
         <div className="ck-bw-panel">

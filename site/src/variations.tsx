@@ -206,7 +206,7 @@ export function Variations({
       </div>
       <div
         className="xp-v-body"
-        style={companionThemes[c.theme] as React.CSSProperties}
+        style={c.theme === "inherit" ? undefined : (companionThemes[c.theme] as React.CSSProperties)}
         data-ck-skin={c.theme}
       >
         {group === "side" ? (
@@ -241,18 +241,18 @@ export function Variations({
           />
         ) : group === "tasks" ? (
           layout ? (
-            <TaskQueue tasks={state ? [] : undefined} />
+            <TaskQueue demo tasks={state ? [] : undefined} />
           ) : (
-            <TaskList tasks={state ? [] : undefined} />
+            <TaskList demo tasks={state ? [] : undefined} />
           )
         ) : group === "revision" ? (
-          <MessageRevision
+          <MessageRevision demo
             presentation={layout ? "inline" : "panel"}
             disabled={state === 2}
             pending={state === 1}
           />
         ) : (
-          <ResponseComparison
+          <ResponseComparison demo
             presentation={layout ? "stacked" : "columns"}
             responses={state ? [] : undefined}
           />

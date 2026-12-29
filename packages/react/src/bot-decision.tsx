@@ -68,6 +68,12 @@ export function ArtifactDiff({
   onChange,
 }: ArtifactDiffProps) {
   const trUI = useKitCopy();
+  if (
+    !previous ||
+    !current ||
+    (!previous.content && !current.content && !previous.name && !current.name)
+  )
+    return null;
   const parts = changes(
     trUI.sample(previous.content),
     trUI.sample(current.content),
@@ -248,7 +254,9 @@ export function BotDecision({
     onDefer?.(value);
   };
   const [saved, setSaved] = useState("");
-  const canApprove = !disabledReason && (!current || !!current.content.trim());
+  const canApprove =
+    !!onAccept && !disabledReason && (!current || !!current.content.trim());
+  if (!title || !primaryLabel) return null;
   const editing = mode === "edit" && !!current && !!onEdit;
   const comparing = mode === "compare" && !!previous && !!current;
   return (

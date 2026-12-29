@@ -177,6 +177,8 @@ function useValue<T>(
 }
 /** Shared layout and loading contract. Only pass actions already authorized by the host. */
 export type ResultPresentation = {
+  /** Explicitly opt into catalog examples when no host data was supplied. */
+  demo?: boolean;
   variant?: "card" | "compact" | "plain";
   className?: string;
   style?: CSSProperties;
@@ -263,8 +265,9 @@ type TextProps = { content?: string };
 const codeExample =
   "const scope = { workspaceId, sessionId }\nconst snapshot = await adapter.getSnapshot(scope)\nreturn snapshot.artifacts";
 export function CodePreview({
-  content = codeExample,
-  language = "TypeScript",
+  demo = false,
+  content = demo ? codeExample : "",
+  language = demo ? "TypeScript" : "",
   showLines,
   wrapLines,
   onWrapLinesChange,
@@ -297,11 +300,17 @@ export function CodePreview({
   const rows = content.split("\n");
   const [lines, toggle] = useValue(showLines, true, onShowLinesChange);
   const [wrap, setWrap] = useValue(wrapLines, true, onWrapLinesChange);
+  if (!content)
+    return (
+      <Tile view={view} kind="CodePreview" label={trUI("Código")}>
+        <Empty>{trUI("Conteúdo indisponível")}</Empty>
+      </Tile>
+    );
   return (
     <Tile view={view} kind="CodePreview" label={trUI("Código")}>
       <Row>
         <Code2 />
-        <strong>{trUI.sample(language)}</strong>
+        <strong>{language ? trUI.sample(language) : trUI("Código")}</strong>
         <button
           type="button"
           aria-pressed={wrap}
@@ -589,7 +598,17 @@ export function MarkdownViewer({
   TextProps & { raw?: boolean; onRawChange?: (raw: boolean) => void } = {}) {
   const trUI = useKitCopy();
   const [source, setSource] = useValue(raw, false, onRawChange);
-  const content = suppliedContent ?? trUI.sample(report);
+  const content = suppliedContent ?? (view.demo ? trUI.sample(report) : "");
+  if (!content)
+    return (
+      <Tile
+        view={view}
+        kind="MarkdownViewer"
+        label={trUI("Documento Markdown")}
+      >
+        <Empty>{trUI("Conteúdo indisponível")}</Empty>
+      </Tile>
+    );
   return (
     <Tile view={view} kind="MarkdownViewer" label={trUI("Documento Markdown")}>
       <Row>
@@ -650,7 +669,7 @@ export function HTMLPreview({
     capture?: ResultArtifact["capture"];
   } = {}) {
   const trUI = useKitCopy();
-  const content = suppliedContent ?? trUI.sample(markup);
+  const content = suppliedContent ?? (view.demo ? trUI.sample(markup) : "");
   const [picture, setPicture] = useState(false);
   const image =
     capture &&
@@ -662,6 +681,12 @@ export function HTMLPreview({
       ? capture
       : undefined;
   const [source, setSource] = useValue(raw, false, onRawChange);
+  if (!content && !image)
+    return (
+      <Tile view={view} kind="HTMLPreview" label={trUI("Prévia de HTML")}>
+        <Empty>{trUI("Conteúdo indisponível")}</Empty>
+      </Tile>
+    );
   return (
     <Tile view={view} kind="HTMLPreview" label={trUI("Prévia de HTML")}>
       <Row>
@@ -761,7 +786,10 @@ export function GenerativeUIRenderer({
   const trUI = useKitCopy();
   const [demo, setDemo] = useState("metric");
   const sample =
-    registry === undefined && component === undefined && input === undefined;
+    view.demo === true &&
+    registry === undefined &&
+    component === undefined &&
+    input === undefined;
   const key = sample ? demo : (component ?? "");
   const allowed = sample ? demoRegistry(trUI) : (registry ?? {});
   const value = sample ? 3 : input;
@@ -822,9 +850,10 @@ const sampleDiff: ResultDiffLine[] = [
   { kind: "add", text: "Espera média de dois dias." },
 ];
 export function DiffViewer({
-  lines = sampleDiff,
-  from = "v1",
-  to = "v2",
+  demo = false,
+  lines = demo ? sampleDiff : [],
+  from = demo ? "v1" : "",
+  to = demo ? "v2" : "",
   onlyChanges,
   onOnlyChangesChange,
   ...view
@@ -846,6 +875,8 @@ export function DiffViewer({
   let oldNo = 0,
     newNo = 0;
   const [expanded, setExpanded] = useState<number[]>([]);
+  if (!lines.length && !from && !to)
+    return <Tile view={view} kind="DiffViewer" label={trUI("Comparação de versões")}><Empty>{trUI("Não há versões para comparar.")}</Empty></Tile>;
   const numbered = lines.map((l) => ({
     ...l,
     oldNo: l.kind === "add" ? undefined : ++oldNo,
@@ -917,7 +948,13 @@ export function DiffViewer({
       <Row>
         <History />
         <strong>
-          {trUI.sample(from)} → {trUI.sample(to)}
+          {from && to ? (
+            <>
+              {trUI.sample(from)} → {trUI.sample(to)}
+            </>
+          ) : (
+            trUI("Comparação de versões")
+          )}
         </strong>
         <button
           type="button"
@@ -969,7 +1006,8 @@ const demoSources: ResultSource[] = [
   { id: "3", title: "Dados restritos", authorized: false },
 ];
 export function SourcesPanel({
-  sources = demoSources,
+  demo = false,
+  sources = demo ? demoSources : [],
   onReturnToClaim,
   onOpen,
   ...view
@@ -1098,15 +1136,26 @@ export type ResultCardProps = ResultPresentation & {
   onExpandedChange?: (open: boolean) => void;
   renderLabel?: (artifact: ResultArtifact) => ReactNode;
 };
-export function ArtifactCard({
-  artifact = example,
+export function ArtifactCard(props: ResultCardProps = {}) {
+  const trUI = useKitCopy();
+  const file = props.artifact ?? (props.demo ? example : undefined);
+  if (!file)
+    return (
+      <Tile view={props} kind="ArtifactCard" label={trUI("Arquivo")}>
+        <Empty>{trUI("Conteúdo indisponível")}</Empty>
+      </Tile>
+    );
+  return <FileCardView {...props} artifact={file} />;
+}
+function FileCardView({
+  artifact,
   onRefresh,
   onOpen,
   expanded,
   onExpandedChange,
   renderLabel,
   ...view
-}: ResultCardProps = {}) {
+}: ResultCardProps & { artifact: ResultArtifact }) {
   const trUI = useKitCopy();
   const [local, show] = useState("");
   const dead = useExpired(artifact);
@@ -1165,6 +1214,7 @@ export function ArtifactCard({
   );
 }
 export type ResultViewerProps = ResultPresentation & {
+  demo?: boolean;
   artifact?: ResultArtifact;
   onRefresh?: (a: ResultArtifact) => void;
   onDownload?: (a: ResultArtifact) => void;
@@ -1215,16 +1265,46 @@ function saveText(a: ResultArtifact) {
   link.click();
   window.setTimeout(() => URL.revokeObjectURL(link.href), 1000);
 }
-export function ArtifactViewer(props: ResultViewerProps = {}) {
+export function ArtifactViewer({
+  demo = false,
+  artifact,
+  ...props
+}: ResultViewerProps = {}) {
+  const trUI = useKitCopy();
+  const sample =
+    demo && artifact === undefined && !props.loading && !props.loadError;
+  const file = artifact ?? (sample ? example : undefined);
+  if (!file)
+    return (
+      <Tile
+        view={props}
+        kind="ArtifactViewer"
+        label={trUI("Visualizador de arquivo")}
+      >
+        {props.onClose && (
+          <button
+            type="button"
+            aria-label={trUI("Fechar prévia")}
+            onClick={props.onClose}
+          >
+            <X />
+          </button>
+        )}
+        <Empty>{trUI("Conteúdo indisponível")}</Empty>
+      </Tile>
+    );
   return (
     <FileReaderView
-      key={props.artifact ? fileKey(props.artifact) : "sample"}
+      key={JSON.stringify([fileKey(file), sample])}
       {...props}
+      artifact={file}
+      demo={sample}
     />
   );
 }
 function FileReaderView({
-  artifact,
+  artifact: a,
+  demo = false,
   onRefresh,
   onDownload,
   onClose,
@@ -1233,10 +1313,9 @@ function FileReaderView({
   onContentChange,
   onDiscuss,
   ...view
-}: ResultViewerProps = {}) {
+}: ResultViewerProps & { artifact: ResultArtifact }) {
   const trUI = useKitCopy();
-  const a = artifact ?? example,
-    stamp = fileKey(a);
+  const stamp = fileKey(a);
   const [blocked, block] = useState(false);
   const [editing, setEditing] = useState(false);
   const [showSource, toggleSource] = useState(false);
@@ -1247,7 +1326,7 @@ function FileReaderView({
     const id = window.setTimeout(() => note(undefined), 2800);
     return () => window.clearTimeout(id);
   }, [notice]);
-  const dead = (!artifact && blocked) || accessExpired,
+  const dead = (demo && blocked) || accessExpired,
     type = mime(a),
     content = sampleFiles.includes(a) ? trUI.sample(a.content) : a.content;
   const stampLabel = notice?.key === stamp ? notice.value : undefined;
@@ -1273,7 +1352,7 @@ function FileReaderView({
             )}
           </small>
         </span>
-        {(onRefresh || !artifact) && (
+        {(onRefresh || demo) && (
           <button
             type="button"
             onClick={() => (onRefresh ? onRefresh(a) : block(false))}
@@ -1317,7 +1396,7 @@ function FileReaderView({
             />
           )}
         </div>
-        {(a.canCopy || a.canDownload || !artifact) && (
+        {(a.canCopy || a.canDownload || demo) && (
           <div className="ck-r-actions">
             {a.canCopy === true && (
               <button
@@ -1350,7 +1429,7 @@ function FileReaderView({
                 {trUI("Baixar")}
               </button>
             )}
-            {!artifact && (
+            {demo && (
               <button
                 type="button"
                 className="ck-r-quiet"
@@ -1470,6 +1549,7 @@ export type ResultLibraryProps = ResultPresentation & {
 };
 function filesIn(p: ResultLibraryProps, all: boolean) {
   const demo =
+    p.demo === true &&
     p.artifacts === undefined &&
     p.workspaceId === undefined &&
     p.sessionId === undefined;
@@ -1505,7 +1585,8 @@ function FileList({
   const [selection, choose] = useState<string>();
   const allow =
     p.allowWorkspace ??
-    (p.artifacts === undefined &&
+    (p.demo === true &&
+      p.artifacts === undefined &&
       p.workspaceId === undefined &&
       p.sessionId === undefined);
   const all = allow && scope === "workspace";
@@ -1856,7 +1937,7 @@ function FileList({
   );
 }
 function scopeKey(p: ResultLibraryProps) {
-  return JSON.stringify([p.workspaceId, p.sessionId]);
+  return JSON.stringify([p.workspaceId, p.sessionId, !!p.demo]);
 }
 export function FileTree(props: ResultLibraryProps = {}) {
   return <FileList tree key={scopeKey(props)} p={props} />;
@@ -1909,6 +1990,7 @@ export function ArtifactPanel({
 }
 
 export type ApprovalCardProps = ResultPresentation & {
+  demo?: boolean;
   empty?: boolean;
   title?: string;
   description?: string;
@@ -1930,6 +2012,7 @@ export type ApprovalCardProps = ResultPresentation & {
   onDecision?: (decision: "approve" | "reject") => void | Promise<unknown>;
 };
 function Decision({
+  demo = false,
   title,
   description,
   status,
@@ -1948,6 +2031,9 @@ function Decision({
 }: ApprovalCardProps) {
   const trUI = useKitCopy();
   const sample =
+    demo &&
+    !view.loading &&
+    !view.loadError &&
     status === undefined &&
     !onDecision &&
     !approvalId &&
@@ -1955,7 +2041,9 @@ function Decision({
     !runId &&
     error === undefined &&
     title === undefined &&
-    description === undefined;
+    description === undefined &&
+    requester === undefined &&
+    details === undefined;
   const [request, setRequest] = useState<"approve" | "reject" | null>(null);
   const [demoResult, setDemo] = useState<"approved" | "rejected">();
   const [demoFailure, setDemoFailure] = useState(false);
@@ -2204,13 +2292,27 @@ function Decision({
 }
 export function ApprovalCard(p: ApprovalCardProps = {}) {
   const trUI = useKitCopy();
-  if (p.empty)
+  const hasRequest =
+    p.approvalId ||
+    p.status ||
+    p.title ||
+    p.description ||
+    p.details ||
+    p.outcome ||
+    p.error ||
+    p.disabledReason;
+  if (p.empty || (!p.demo && !hasRequest))
     return (
       <Tile view={p} kind="ApprovalCard" label={trUI("Aprovação")}>
         <Empty>{trUI("Nenhuma decisão pendente.")}</Empty>
       </Tile>
     );
-  return <Decision key={JSON.stringify([p.runId, p.approvalId])} {...p} />;
+  return (
+    <Decision
+      key={JSON.stringify([p.runId, p.approvalId, p.demo === true])}
+      {...p}
+    />
+  );
 }
 export type ResultPermission = {
   id: string;
@@ -2240,16 +2342,22 @@ const permissions: ResultPermission[] = [
     reason: "O workspace restringe envios externos.",
   },
 ];
-export function PermissionSelector({
-  options = permissions,
-  value,
-  onChange,
-  ...view
-}: ResultPresentation & {
+type PermissionSelectorProps = ResultPresentation & {
   options?: readonly ResultPermission[];
   value?: string;
   onChange?: (v: string) => void;
-} = {}) {
+};
+export function PermissionSelector(props: PermissionSelectorProps = {}) {
+  // Never reuse a gallery choice as the host's permission.
+  return <PermissionOptions key={props.demo && !props.options ? "preview" : "host"} {...props} />;
+}
+function PermissionOptions({
+  demo = false,
+  options = demo ? permissions : [],
+  value,
+  onChange,
+  ...view
+}: PermissionSelectorProps) {
   const trUI = useKitCopy();
   const [chosen, change] = useValue(
     value,
@@ -2362,7 +2470,7 @@ export function HumanInTheLoop({
   const [current, setCurrent] = useState("");
   const requestKey = (o: HumanRequest) =>
     JSON.stringify([o.runId, o.approvalId]);
-  const demo = !requests && !onDecision;
+  const demo = view.demo === true && !requests && !onDecision;
   const list = requests ?? (demo ? items : []);
   const [onlyPending, filter] = useState(false);
   const remaining = list.filter((o) => o.status === "pending");
@@ -2512,6 +2620,7 @@ export function ExecutionBudget({
 } = {}) {
   const trUI = useKitCopy();
   const demo =
+    view.demo === true &&
     limit === undefined &&
     reportedUsed === undefined &&
     !onRequestChange &&
@@ -2712,7 +2821,8 @@ const sampleCosts = [
   { label: "Síntese", amount: null },
 ];
 export function CostTracker({
-  costs = sampleCosts,
+  demo = false,
+  costs = demo ? sampleCosts : [],
   unit = "créditos",
   locale: requestedLocale,
   ...view
@@ -2847,7 +2957,8 @@ const auditEntries: ResultAudit[] = [
 ];
 /** Supply only redacted, user-facing summaries. Raw event payloads are never inspected. */
 export function AuditTimeline({
-  events = auditEntries,
+  demo = false,
+  events = demo ? auditEntries : [],
   ...view
 }: ResultPresentation & { events?: readonly ResultAudit[] } = {}) {
   const trUI = useKitCopy();
@@ -2969,7 +3080,10 @@ export function AgentMemory({
 } = {}) {
   const trUI = useKitCopy();
   const demo =
-    items === undefined && workspaceId === undefined && !onUsageChange;
+    view.demo === true &&
+    items === undefined &&
+    workspaceId === undefined &&
+    !onUsageChange;
   const [sample, setSample] = useState(memories);
   const [localScope, setScope] = useValue(
     workspaceId,
@@ -3171,7 +3285,8 @@ export function ContextInspector(
 }
 
 function InstructionContext({
-  items = contextOptions,
+  demo = false,
+  items = demo ? contextOptions : [],
   selectedIds,
   onSelectionChange,
   onConfirm,

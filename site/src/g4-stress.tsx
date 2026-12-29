@@ -329,7 +329,7 @@ function Fixture({ scenario }: { scenario: string }) {
     case "workspace":
       return (
         <CompanionProvider adapter={adapter} scope={scope} theme="minimal">
-          <AgentWorkspace />
+          <AgentWorkspace demo />
         </CompanionProvider>
       );
     case "composer":

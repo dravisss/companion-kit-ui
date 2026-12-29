@@ -106,7 +106,7 @@ export default function Example() {
 import "@companion-kit/react/styles.css"
 
 export default function Example() {
-  return <${tag}
+  return <${tag} demo
     variant="${variantProps.variant}"${state === "Carregando" ? "\n    loading" : state === "Vazio" ? "\n    options={[]}" : state === "Erro" ? '\n    error="A lista não carregou."' : ""}
     ${isTools ? "multiple defaultValues={" + JSON.stringify(sel.toolIds) + "}" : 'defaultValue="' + sel[key] + '"'}
   />

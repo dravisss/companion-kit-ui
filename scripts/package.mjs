@@ -9,13 +9,15 @@ import ts from "typescript";
 const repo = fileURLToPath(new URL("../", import.meta.url));
 const source = path.join(repo, "packages");
 const prepare = process.argv[2] === "--prepare-release";
-if (process.argv.length > (prepare ? 3 : 2))
-  throw Error("Uso: node scripts/package.mjs [--prepare-release]");
-const output = path.join(
+const isolation = process.argv[2] === "--isolation";
+if (process.argv.length > (prepare || isolation ? 3 : 2))
+  throw Error("Uso: node scripts/package.mjs [--prepare-release|--isolation]");
+// The isolation runner owns this fresh directory and removes it on exit.
+const output = isolation ? path.resolve(process.env.TMPDIR || "/tmp", "companion-kit-isolation-25", "archives") : path.join(
   repo,
   prepare ? "node_modules/.companion-release" : "site/public/downloads",
 );
-const stage = path.join(repo, "node_modules/.companion-distribution");
+const stage = isolation ? path.join(output, "..", "stage") : path.join(repo, "node_modules/.companion-distribution");
 const read = (file) => fs.readFileSync(file, "utf8");
 const json = (file) => JSON.parse(read(file));
 const destination = (name) => path.join(stage, name);

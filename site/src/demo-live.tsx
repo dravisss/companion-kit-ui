@@ -288,6 +288,7 @@ function Run({ kind, character, reset }: Props & { reset: () => void }) {
   return (
     <DemoEditor.Provider value={editor}>
       <CompanionProvider
+        simulateVoice={!gemma}
         {...runtime}
         character={character}
         scope={{ workspaceId: kind, sessionId: "principal" }}
@@ -439,6 +440,7 @@ function Stage({
           {mode !== "app" && (
             <div className="xp-layer" data-docked={mode === "sidebar"}>
               <Companion
+                demo={!gemma}
                 pageFocus={sharing.focus}
                 contextIndicator={<SharedIndicator sharing={sharing} compact />}
                 surface={mode}
