@@ -1,0 +1,110 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "undo-action",
+  "title": "Undo Action",
+  "type": "registry:component",
+  "description": "Desfaça a mudança de horário e refaça o agendamento. Compare o recibo com o aviso em linha.",
+  "categories": [
+    "Conversation"
+  ],
+  "dependencies": [
+    "lucide-react@^0.577.0"
+  ],
+  "files": [
+    {
+      "type": "registry:file",
+      "path": "registry/companion-kit/undo-action.tsx",
+      "target": "@components/companion-kit/undo-action.tsx",
+      "content": "'use client'\n\nexport { UndoAction } from './react/src/undo'\n"
+    },
+    {
+      "type": "registry:file",
+      "path": "registry/companion-kit/react/src/undo.tsx",
+      "target": "@components/companion-kit/react/src/undo.tsx",
+      "content": "\"use client\";\nimport { useKitCopy } from \"./locale\";\nimport { useLayoutEffect, useRef, useState, type ReactNode } from \"react\";\nimport {\n  Check,\n  History,\n  Redo2,\n  Undo2,\n  TriangleAlert,\n  ArrowRight,\n  LoaderCircle,\n} from \"lucide-react\";\nimport \"./undo.css\";\n\nexport type UndoOperation = () => void | boolean | Promise<boolean | void>;\nexport interface UndoActionProps {\n  presentation?: \"receipt\" | \"inline\";\n  /** Identifies this change, not the object being changed. */\n  actionId?: string;\n  label?: string;\n  before?: ReactNode;\n  after?: ReactNode;\n  onUndo?: UndoOperation;\n  onRedo?: UndoOperation;\n  /** Set when a newer host edit prevents a safe reversal. */\n  conflict?: boolean;\n  onCompare?: () => void;\n  /** State of the operation in the host, including after remount. */\n  undone?: boolean;\n  className?: string;\n}\nexport function UndoAction(props: UndoActionProps = {}) {\n  return <Change key={props.actionId} {...props} />;\n}\nfunction Change({\n  presentation = \"receipt\",\n  actionId,\n  label,\n  before,\n  after,\n  onUndo,\n  onRedo,\n  conflict,\n  onCompare,\n  undone: controlled,\n  className = \"\",\n}: UndoActionProps) {\n  const trUI = useKitCopy();\n  const demo =\n    !actionId &&\n    !label &&\n    !onUndo &&\n    !onRedo &&\n    before === undefined &&\n    after === undefined;\n  const [local, undo] = useState(false),\n    [pending, wait] = useState(false),\n    [failed, fail] = useState(false);\n  const lock = useRef(false);\n  const undone = controlled ?? local;\n  const receipt = useRef<HTMLElement>(null);\n  const last = useRef(undone);\n  // The host may reject or defer an undo. Respond to the committed value only.\n  useLayoutEffect(() => {\n    if (last.current !== undone && receipt.current)\n      receipt.current.dataset.changed = \"true\";\n    last.current = undone;\n  }, [undone]);\n  const operation = undone ? onRedo : onUndo;\n  const name = label ?? (demo ? \"Reunião de revisão\" : \"Alteração\");\n  const canAct = !!operation || demo;\n  const current = undone\n    ? demo\n      ? \"Quinta, 14h\"\n      : before\n    : demo\n      ? \"Sexta, 10h\"\n      : after;\n  const previous = undone\n    ? demo\n      ? \"Sexta, 10h\"\n      : after\n    : demo\n      ? \"Quinta, 14h\"\n      : before;\n  const Icon = pending ? LoaderCircle : undone ? Redo2 : Undo2;\n  async function run() {\n    if (lock.current || conflict || !canAct) return;\n    lock.current = true;\n    wait(true);\n    fail(false);\n    try {\n      if ((await operation?.()) === false) fail(true);\n      else if (controlled === undefined) undo(!undone);\n    } catch {\n      fail(true);\n    } finally {\n      wait(false);\n      lock.current = false;\n    }\n  }\n  return (\n    <section\n      ref={receipt}\n      className={\"ck-undo \" + className}\n      data-presentation={presentation}\n      aria-label={trUI.label(name)}\n      data-undone={undone}\n      data-conflict={!!conflict}\n    >\n      <div className=\"ck-undo-line\">\n        <div className=\"ck-undo-content\" role=\"status\">\n          <span className=\"ck-undo-state\">\n            {conflict ? <TriangleAlert /> : undone ? <History /> : <Check />}\n            {trUI.label(\n              conflict\n                ? \"Há uma edição mais recente\"\n                : undone\n                  ? \"Alteração desfeita\"\n                  : presentation === \"inline\"\n                    ? name\n                    : \"Alteração aplicada\",\n            )}\n            {demo && <small>{trUI(\"Simulação\")}</small>}\n          </span>\n          {presentation !== \"inline\" && <strong>{trUI.sample(name)}</strong>}\n          {presentation === \"receipt\" && (\n            <div className=\"ck-undo-delta\">\n              {previous != null && (\n                <>\n                  <del>{trUI.sample(previous)}</del>\n                  <ArrowRight aria-label={trUI(\"para\")} />\n                </>\n              )}\n              <span>{trUI.sample(current)}</span>\n            </div>\n          )}\n          {presentation === \"inline\" && demo && <strong>{trUI.sample(current)}</strong>}\n        </div>\n        {conflict && onCompare && (\n          <button type=\"button\" onClick={onCompare}>\n            {trUI(\"Comparar versões\")}\n          </button>\n        )}\n        {canAct && !conflict && (\n          <button type=\"button\" aria-disabled={pending} onClick={run}>\n            <Icon />\n            {trUI.label(pending ? \"Aguarde\" : undone ? \"Refazer\" : \"Desfazer\")}\n          </button>\n        )}\n      </div>\n      {failed && (\n        <p role=\"alert\">\n          {trUI(\n            \"A operação falhou. Confira o estado atual antes de tentar novamente.\",\n          )}\n        </p>\n      )}\n    </section>\n  );\n}\n"
+    },
+    {
+      "type": "registry:file",
+      "path": "registry/companion-kit/react/src/locale.tsx",
+      "target": "@components/companion-kit/react/src/locale.tsx",
+      "content": "\"use client\";\nimport { createContext, useContext, useMemo, type ReactNode } from \"react\";\n\nexport type KitMessages = Readonly<Record<string, string>>;\nconst prefixes = [\n  \"Selecionar linha\",\n  \"Trecho\",\n  \"Visualizar\",\n  \"Desafixar\",\n  \"Ver mensagem original de\",\n  \"Mencionar\",\n  \"Usar\",\n  \"Opções da seção\",\n  \"Opções de\",\n  \"Ações da mensagem\",\n  \"Responder citando\",\n  \"Mensagem para\",\n  \"Mensagem em\",\n  \"Tarefa atribuída a\",\n  \"Adicionar a\",\n  \"Prévia de\",\n  \"Progresso de\",\n  \"Conteúdo de\",\n  \"Autonomia de\",\n  \"Conversas de\",\n  \"Filtrar por\",\n  \"Ramificar após mensagem\",\n  \"Concluir\",\n  \"Escolher\",\n  \"Favoritar\",\n  \"Mover\",\n  \"Subir\",\n  \"Descer\",\n  \"Editar\",\n  \"Adiantar\",\n  \"Adiar\",\n  \"Retirar\",\n  \"Remover\",\n  \"Fixar\",\n  \"Desfixar\",\n  \"Citar\",\n  \"Canal\",\n  \"Versão\",\n  \"Delegar a\",\n  \"Abrir\",\n  \"Fechar\",\n  \"Ler\",\n];\nfunction createCopy(\n  messages: KitMessages,\n  examples: boolean,\n  language: string,\n) {\n  const passthrough = Object.keys(messages).length === 0;\n  function translate(source: string): string {\n    if (passthrough || !source) return source;\n    if (source.length > 1600) return source;\n    const key = source.trim().replace(/\\s+/g, \" \");\n    if (!key) return source;\n    const value = Object.hasOwn(messages, key) ? messages[key] : undefined;\n    if (value) return source.replace(source.trim(), () => value);\n    if (/[·\\n]/.test(source))\n      return source\n        .split(/([·\\n])/)\n        .map((part) => (part === \"·\" || part === \"\\n\" ? part : translate(part)))\n        .join(\"\");\n    if (language === \"en\") {\n      const selected = key.match(/^(\\d+) de (\\d+) (selecionadas|concluídas)$/);\n      if (selected) return selected[1] + \" of \" + selected[2] + \" \" + translate(selected[3]);\n      const time = key.match(/^(\\d{1,2})h(\\d{2})$/);\n      if (time) return time[1] + \":\" + time[2];\n      const step = key.match(/^(Etapa )?(\\d+) de (\\d+)(.*)$/);\n      if (step)\n        return (\n          (step[1] ? \"Step \" : \"\") +\n          step[2] +\n          \" of \" +\n          step[3] +\n          translate(step[4])\n        );\n      const count = key.match(\n        /^(\\d+) (não lidas?|ferramentas?|créditos disponíveis|selecionadas?|concluídas?|em aberto|em andamento|tarefas?|mensagens?|arquivos?|fontes?|resultados?)$/,\n      );\n      if (count) return count[1] + \" \" + translate(count[2]);\n      const prefix = prefixes.find((item) => key.startsWith(item + \" \"));\n      if (prefix) {\n        const rest = key.slice(prefix.length + 1);\n        const translated = translate(rest);\n        if ([\"Prévia de\", \"Responder citando\", \"Ações da mensagem\", \"Opções de\", \"Ver mensagem original de\"].includes(prefix) || rest !== translated || !rest.includes(\" \"))\n          return source.replace(source.trim(), () => translate(prefix) + \" \" + translated);\n      }\n    }\n    return source;\n  }\n  function label<T>(value: T): T {\n    return typeof value === \"string\" ? (translate(value) as T) : value;\n  }\n  return Object.assign(translate, {\n    label,\n    sample: examples ? label : <T,>(value: T) => value,\n    language,\n  });\n}\nconst empty: KitMessages = {};\nconst defaults = createCopy(empty, false, \"pt-BR\");\nconst CopyContext = createContext(defaults);\n/** Scope interface copy to this subtree. Enable examples only for the built-in catalog. */\nexport function CompanionLocale({\n  messages,\n  language,\n  examples = false,\n  children,\n}: {\n  messages: KitMessages;\n  language: string;\n  examples?: boolean;\n  children: ReactNode;\n}) {\n  const value = useMemo(\n    () => createCopy(messages, examples, language),\n    [messages, examples, language],\n  );\n  return <CopyContext.Provider value={value}>{children}</CopyContext.Provider>;\n}\nexport function useKitCopy() {\n  return useContext(CopyContext);\n}\n"
+    },
+    {
+      "type": "registry:file",
+      "path": "registry/companion-kit/react/src/undo.css",
+      "target": "@components/companion-kit/react/src/undo.css",
+      "content": ".ck-undo {\n  --undo-edge: color-mix(in srgb, currentColor 15%, transparent);\n  font: 14px/1.45 var(--ck-font, system-ui, sans-serif);\n  color: var(--ck-ink, #212222);\n  box-sizing: border-box;\n  container: undobox / inline-size;\n  width: 100%;\n  min-width: 0;\n  background: var(--ck-panel, #fff);\n  padding: clamp(12px, 4%, 20px);\n  border: 1px solid var(--ck-line, #ddd);\n  border-radius: var(--ck-radius, 14px);\n}\n.ck-undo .ck-undo-line,\n.ck-undo .ck-undo-state,\n.ck-undo .ck-undo-delta,\n.ck-undo .ck-undo-line button {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n}\n.ck-undo .ck-undo-line {\n  justify-content: space-between;\n  flex-wrap: wrap;\n  gap: 12px;\n}\n.ck-undo .ck-undo-content {\n  min-width: 0;\n  overflow-wrap: anywhere;\n  display: grid;\n  gap: 4px;\n  flex: 1 1 150px;\n}\n.ck-undo .ck-undo-state {\n  color: var(--ck-muted, #585e58);\n  font-size: 12px;\n  flex-wrap: wrap;\n  gap: 5px;\n}\n.ck-undo .ck-undo-state small {\n  border-inline-start: 1px solid var(--undo-edge);\n  padding-inline-start: 7px;\n  font: inherit;\n}\n.ck-undo .ck-undo-state svg {\n  color: var(--ck-success, #31764f);\n}\n.ck-undo[data-undone=\"true\"] .ck-undo-state svg {\n  color: var(--ck-accent, currentColor);\n}\n.ck-undo[data-conflict=\"true\"] .ck-undo-state svg {\n  color: var(--ck-warning, currentColor);\n}\n.ck-undo .ck-undo-delta > span {\n  font-weight: 550;\n}\n.ck-undo .ck-undo-content strong {\n  font-size: 15px;\n  font-weight: 620;\n  letter-spacing: -0.02em;\n}\n.ck-undo .ck-undo-delta {\n  font-size: 13px;\n  flex-wrap: wrap;\n  font-variant-numeric: tabular-nums;\n}\n.ck-undo .ck-undo-delta del {\n  color: var(--ck-muted, #5f655f);\n}\n.ck-undo .ck-undo-line svg {\n  width: 16px;\n  height: 16px;\n  flex: none;\n}\n.ck-undo .ck-undo-line button {\n  font: 550 13px/1.3 var(--ck-font, system-ui, sans-serif);\n  min-height: 36px;\n  padding: 8px 12px;\n  cursor: pointer;\n  border-radius: var(--ck-control-radius, min(8px, var(--ck-radius, 8px)));\n  border: 1px solid var(--undo-edge);\n  background: none;\n  color: inherit;\n}\n.ck-undo .ck-undo-line button:hover {\n  background: var(--ck-soft, #eee);\n}\n.ck-undo .ck-undo-line button:focus-visible {\n  outline: 2px solid var(--ck-accent, #445dc6);\n  outline-offset: 2px;\n}\n.ck-undo[data-presentation=\"inline\"] {\n  padding: 6px 0;\n  border: 0;\n  background: none;\n  color: inherit;\n}\n.ck-undo[data-presentation=\"inline\"] .ck-undo-line {\n  gap: 5px;\n}\n.ck-undo[data-presentation=\"inline\"] .ck-undo-state {\n  font-size: 13px;\n  color: inherit;\n}\n.ck-undo[data-presentation=\"inline\"] .ck-undo-line button {\n  padding: 7px;\n  border: 0;\n  font-size: 13px;\n  background: var(--ck-soft, #efefef);\n  color: var(--ck-ink, #171a20);\n}\n.ck-undo[data-presentation=\"inline\"] .ck-undo-content {\n  flex-basis: 100px;\n}\n.ck-undo p[role=\"alert\"] {\n  font-size: 13px;\n  margin: 8px 0 0;\n  color: var(--ck-danger, currentColor);\n}\n\n/* A receipt reads left to right in either direction. Only the ink travels back. */\n@media (prefers-reduced-motion: no-preference) {\n  .ck-undo .ck-undo-line button {\n    transition: background-color var(--ck-fast, 120ms);\n  }\n  .ck-undo .ck-undo-line button[aria-disabled=\"true\"] svg {\n    animation: ck-undo-wait .9s linear infinite;\n  }\n  .ck-undo[data-changed] :is(.ck-undo-delta > span, .ck-undo-delta > svg, .ck-undo-state > svg),\n  .ck-undo[data-changed][data-presentation=\"inline\"] .ck-undo-content strong {\n    animation: ck-undo-forward var(--ck-settle, 200ms) var(--ck-ease-out, ease-out);\n  }\n  .ck-undo[data-changed][data-undone=\"true\"] :is(.ck-undo-delta > span, .ck-undo-delta > svg, .ck-undo-state > svg),\n  .ck-undo[data-changed][data-undone=\"true\"][data-presentation=\"inline\"] .ck-undo-content strong {\n    animation-name: ck-undo-back;\n  }\n  .ck-undo[data-changed] .ck-undo-delta > span { animation-delay: 35ms; animation-fill-mode: backwards; }\n  @keyframes ck-undo-back {\n    from { transform: translateX(6px); opacity: .42; }\n  }\n  @keyframes ck-undo-forward {\n    from { transform: translateX(-6px); opacity: .42; }\n  }\n  @keyframes ck-undo-wait { to { transform: rotate(1turn); } }\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0-beta.1",
+    "license": "0BSD",
+    "export": "UndoAction",
+    "descriptionEn": "Review the agent's last change and return to the previous state.",
+    "props": [
+      {
+        "name": "presentation",
+        "type": "\"inline\" | \"receipt\"",
+        "required": false
+      },
+      {
+        "name": "actionId",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "label",
+        "type": "string",
+        "required": false
+      },
+      {
+        "name": "before",
+        "type": "ReactNode",
+        "required": false
+      },
+      {
+        "name": "after",
+        "type": "ReactNode",
+        "required": false
+      },
+      {
+        "name": "onUndo",
+        "type": "UndoOperation",
+        "required": false
+      },
+      {
+        "name": "onRedo",
+        "type": "UndoOperation",
+        "required": false
+      },
+      {
+        "name": "conflict",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "onCompare",
+        "type": "() => void",
+        "required": false
+      },
+      {
+        "name": "undone",
+        "type": "boolean",
+        "required": false
+      },
+      {
+        "name": "className",
+        "type": "string",
+        "required": false
+      }
+    ],
+    "source": "packages/react/src/undo.tsx",
+    "spec": "recipes/controls.md",
+    "sha256": {
+      "registry/companion-kit/undo-action.tsx": "66b08c92f634eacf4969d8fc628c6e56cc445792f1651edb6296f28e9b401fac",
+      "registry/companion-kit/react/src/undo.tsx": "72c6e5b55316d0ee8125aaa9e53a901cdb61d462fbc32cd83747b83260637c0b",
+      "registry/companion-kit/react/src/locale.tsx": "b4de8bbc24cb72872659781e59e4290948b1b6ffbf4c981b336e4c11a0f872f4",
+      "registry/companion-kit/react/src/undo.css": "171116761258d5c7617e41c6da01d3cc038378ee3caff925e5050e475e24c255"
+    }
+  }
+}

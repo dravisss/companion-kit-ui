@@ -1,0 +1,588 @@
+# Companion Kit
+
+> React 19 interfaces for in-app companions and persistent bot teams. The host supplies data, authorization and a runtime. This beta ships as downloadable archives and a shadcn registry. Original code is under 0BSD. Third-party terms apply separately. English and Brazilian Portuguese are available. Use ?lang=en or ?lang=pt-BR before the route fragment.
+
+## Get started
+
+- [Agent instructions](/companion-kit-ui/SKILL.md) — choose an integration and verify host boundaries.
+- [React installation](/companion-kit-ui/recipes/react.md) — archives, registry, styles and a controlled example.
+- [Catalog](/companion-kit-ui/r/registry.json) — current components and blocks. Read /companion-kit-ui/r/{name}.json for the item source and meta.export.
+- [Runtime](/companion-kit-ui/recipes/core.md) — run a mock session, reconnect and approve a simulated action.
+- [Adapters](/companion-kit-ui/recipes/adapters.md) — AI SDK, Mastra, CopilotKit and optional voice.
+- [Full reference](/companion-kit-ui/llms-full.txt) — guides and component index.
+
+## Build a workflow
+
+- [Characters, voice and HUD](/companion-kit-ui/recipes/presence.md) — keep the session across surfaces.
+- [Page context](/companion-kit-ui/recipes/context.md) — indicate focus and support pinned or paused context.
+- [Sidebars](/companion-kit-ui/recipes/sidebars.md) — navigate history, projects, priorities and bots.
+- [Persistent bots](/companion-kit-ui/recipes/bots.md) — channels, direct conversations, tasks and delegation.
+- [Missions](/companion-kit-ui/recipes/missions.md) — goals, dependencies, approvals and recovery.
+- [Controls](/companion-kit-ui/recipes/controls.md) — undo, compare responses and show context usage.
+
+## Release
+
+- [Checksums](/companion-kit-ui/downloads/SHA256SUMS) — verify both archives before installation.
+- [Notices](/companion-kit-ui/THIRD_PARTY_NOTICES.txt) — dependency and font notices.
+- [Changelog](/companion-kit-ui/CHANGELOG.md) — beta scope and upgrade notes.
+- [License](/companion-kit-ui/LICENSE.txt) — 0BSD for original code.
+- [Privacy](/companion-kit-ui/privacy.md) — local storage and demo behavior.
+
+# Usar o Companion Kit com React 19
+
+Selecione um caminho para o seu aplicativo. Instale os pacotes para atualizar por versão ou copie o código pelo registry para adaptá-lo. O código original usa a licença 0BSD.
+
+## Idioma por área
+
+O idioma padrão é o português brasileiro. Envolva os componentes em `<CompanionLocale language="en" messages={english}>` para usar inglês. Importe `CompanionLocale` e `english` de `@companion-kit/react`. Mantenha o provedor montado para preservar o estado e alterne para `language="pt-BR"` com `messages={{}}`. O catálogo usa `examples` para traduzir também seus exemplos. [Guia em inglês](en/recipes/react.md).
+
+## Pacotes locais
+
+Use React 19, React DOM 19 e um bundler com suporte a módulos ESM e CSS. Esta prévia usa os arquivos da versão 0.1.0-beta.1. Os dois pacotes precisam estar na mesma instalação para o npm resolver a dependência do núcleo.
+
+Abra o terminal no projeto que receberá o kit. Defina CK_ORIGIN com a origem do catálogo, com protocolo, porta quando necessária e caminho do projeto, sem barra final. O comando usa curl e shasum.
+
+```sh
+: "${CK_ORIGIN:=https://dravisss.github.io/companion-kit-ui}"
+mkdir -p vendor/companion-kit
+(
+  cd vendor/companion-kit || exit 1
+  for item in companion-kit-core-0.1.0-beta.1.tgz companion-kit-react-0.1.0-beta.1.tgz SHA256SUMS
+  do
+    curl -fsSLO "$CK_ORIGIN/downloads/$item" || exit 1
+  done
+  shasum -a 256 -c SHA256SUMS
+) && npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz ./vendor/companion-kit/companion-kit-react-0.1.0-beta.1.tgz
+```
+
+Também é possível executar `pnpm package` no repositório e copiar os arquivos de `site/public/downloads` para `vendor/companion-kit` no aplicativo. Mantenha os arquivos junto ao projeto para reinstalações com o lockfile.
+
+## Primeiro componente
+
+Importe o CSS uma vez no ponto de entrada, antes dos estilos do aplicativo. O exemplo a seguir usa dois estados controlados para mostrar que minimizar e reabrir preserva o rascunho.
+
+```tsx
+'use client'
+import { useState } from 'react'
+import { MascotLauncher } from '@companion-kit/react'
+import '@companion-kit/react/styles.css'
+
+export function Assistente() {
+  const [open, setOpen] = useState(false)
+  const [draft, setDraft] = useState('')
+  return (
+    <section aria-label="Assistente">
+      <MascotLauncher character="sprout" state="idle"
+        open={open} onOpenChange={setOpen} controls="ck-editor" />
+      <div hidden={!open} id="ck-editor">
+        <label>Instrução
+          <textarea value={draft} onChange={e => setDraft(e.target.value)} />
+        </label>
+      </div>
+    </section>
+  )
+}
+```
+
+Se usar apenas o personagem, troque os dois imports do kit por `@companion-kit/react/characters` para o componente e `@companion-kit/react/characters.css` para o estilo. Evite carregar as duas folhas de estilo na mesma página.
+
+Para experimentar a composição completa, importe FloatingCompanion da mesma biblioteca e renderize `<FloatingCompanion />` na página do aplicativo. Confirme quais recursos usam dados locais antes de conectar um runtime. Para testar o personagem isolado, use `<MascotPlayground />`.
+
+## Copiar código com shadcn
+
+Requer um host TypeScript com shadcn configurado, React 19 e suporte a importações de CSS. Confira a lista de arquivos no JSON antes de aceitar cópias. O destino @components corresponde ao alias configurado em components.json. Use a CLI do projeto que aceite esse destino.
+
+```sh
+: "${CK_ORIGIN:=https://dravisss.github.io/companion-kit-ui}"
+pnpm dlx shadcn add "$CK_ORIGIN/r/mascot-playground.json"
+```
+
+Com o alias convencional, importe `{ MascotPlayground }` de `@/components/companion-kit/mascot-playground`. As fontes copiadas incluem o CSS necessário. Para uma janela completa use `/companion-kit-ui/r/bloco-floating-companion.json`. Arquivos compartilhados podem já existir no host. Compare versões antes de substituir customizações.
+
+## Aparência e acessibilidade
+
+Ajuste os tokens dentro do contêiner que recebe o Companion. Verifique os elementos em portal, que podem estar fora da árvore visual desse contêiner.
+
+```css
+.meu-assistente {
+  --ck-ink: #263d34;
+  --ck-panel: #fffefa;
+  --ck-line: #cbd6cb;
+  --ck-soft: #edf2e6;
+  --ck-accent: #375e43;
+}
+```
+
+Teste o lançamento e retorno com teclado. Verifique o estado textual de aprovação, o foco e o rascunho após minimizar. A 320 px, o texto e os controles precisam permanecer legíveis. Ative movimento reduzido no sistema para conferir a versão estática.
+
+## Leitura, contexto e decisões
+
+Passe a `ArtifactLibrary` apenas arquivos autorizados pelo serviço. Uma versão é identificada por workspace, conversa, arquivo e versão. Com `groupVersions`, envie as versões da mais recente para a mais antiga. A biblioteca exibe uma entrada por documento e a primeira versão correspondente à busca. Use `onSelect` e `onClearSelection` juntos quando controlar a seleção. Para edição, `onContentChange(arquivo, texto)` recebe cada alteração. Atualize o conteúdo controlado e aplique a persistência no host. `onDiscuss(arquivo)` identifica a versão que deve entrar na conversa. A demonstração Deriva guarda rascunhos e mensagens no navegador.
+
+`HTMLPreview` recompõe uma versão estática com tipografia própria. A aba Fonte exibe o original como texto. A prévia não executa scripts, carrega imagens externas ou reproduz o CSS do documento. Para arquivos expirados, renove a autorização na origem.
+
+Use `selectedRunId` com `value` para distinguir agentes de mesmo ID. Em `ScheduledTasks`, implemente `onPauseChange(id, paused)` e devolva o estado confirmado em `scheduled`. Em `AgentMemory`, `onUsageChange(item, enabled)` solicita uma mudança. O serviço aplica a exclusão do contexto e retorna `disabled`. Desativar uma memória preserva o conteúdo. Informe o objeto e o efeito da decisão em `ApprovalCard`. A ausência de informação bloqueia a aprovação. A autorização continua sob responsabilidade do servidor.
+
+# Executar uma missão com o núcleo
+
+O pacote ESM @companion-kit/core separa o estado da sessão da interface. Baixe `companion-kit-core-0.1.0-beta.1.tgz` em `/companion-kit-ui/downloads/` no catálogo ou gere os arquivos com `pnpm package` no repositório. O código original usa a licença 0BSD. O exemplo abaixo roda em Node 22 com relógio manual, sem um provedor. A aprovação automática só serve para este ensaio com dados fictícios.
+
+Na pasta do aplicativo, coloque o arquivo em `vendor/companion-kit` e instale o núcleo. Se já instalou os dois pacotes pelo guia React, pule esta etapa.
+
+```sh
+npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz
+```
+
+Salve o exemplo em `mission.mjs` e rode `node mission.mjs`. A execução deve imprimir o título de um artefato.
+
+```js
+import assert from 'node:assert/strict'
+import { createMockRuntime, createSession } from '@companion-kit/core'
+
+const workspace = { workspaceId: 'oficina' }
+const scope = { ...workspace, sessionId: 'pesquisa' }
+const runtime = createMockRuntime(workspace, { manual: true })
+const session = createSession(runtime.adapter, scope)
+const read = () => session.getSnapshot().snapshot
+try {
+  await session.connect()
+  const prompt = { type: 'sendMessage', text: 'Consolide as referências' }
+  const first = await session.dispatch(prompt, 'envio-1')
+  assert.ok(first.accepted)
+  assert.deepEqual(await session.dispatch(prompt, 'envio-1'), first)
+  session.disconnect()
+  runtime.advance(scope)
+  runtime.advance(scope)
+  await session.connect()
+  const approval = read().approvals.find(a => a.status === 'pending')
+  assert.ok(approval)
+  assert.equal(read().artifacts.length, 0)
+  const answer = await session.dispatch({
+    type: 'respondApproval', approvalId: approval.id, decision: 'approve'
+  }, 'decisao-1')
+  assert.ok(answer.accepted)
+  runtime.advance(scope)
+  assert.equal(read().runs[0].status, 'completed')
+  assert.equal(read().artifacts.length, 2)
+  const file = await runtime.library.get(scope, read().artifacts[0].id)
+  console.log(file.artifact.title)
+} finally {
+  session.disconnect()
+  runtime.adapter.dispose?.()
+}
+```
+
+## Ligar ao aplicativo
+
+Crie uma sessão estável por combinação de tenant, workspace e conversa. Em React, use `useSyncExternalStore(session.subscribe, session.getSnapshot)` em uma superfície cliente. Se houver renderização no servidor, forneça um terceiro argumento com snapshot inicial estável e idêntico na hidratação. Conecte na abertura da sessão e desconecte quando seu dono sair. Mantenha a assinatura viva durante trocas entre janela e sidebar.
+
+Use o mesmo commandId ao repetir uma tentativa sem confirmação. Uma nova instrução precisa de outro ID. Exiba sucesso após o evento ou snapshot autoritativo. Desabilite ações quando a capacidade for desconhecida ou indisponível. Só o servidor pode decidir autorização. Quando houver uma lacuna no fluxo, recupere o estado antes de reenviar.
+
+A simulação está em memória. O host decide política de retenção, autorização e persistência. Use o escopo original para ler um artefato. Uma entrada no índice, sozinha, não concede acesso ao arquivo.
+
+# Escolher uma integração
+
+Comece pelo [núcleo](/companion-kit-ui/recipes/core.md). Confira as [três integrações locais com resposta fixa](/companion-kit-ui/r/examples/G3.md), o [adaptador compartilhado](/companion-kit-ui/r/examples/shared/bridge.ts) e a [receita opcional de voz](/companion-kit-ui/r/examples/livekit/README.md). Um ensaio com dados gravados não comprova autenticação, reconexão ou execução em um serviço real.
+
+## Vercel AI SDK
+
+Use a instância de Chat que o aplicativo já mantém. Converta as partes de texto e de ferramenta em atualizações com IDs estáveis. Se o host usa useChat, preserve o mesmo dono da conversa. Mapeie uma instrução para um envio. Verifique que montar duas superfícies não repete o comando. Exercite streaming, erro e saída de ferramenta no [contrato de useChat](https://ai-sdk.dev/docs/reference/ai-sdk-ui/use-chat).
+
+## Mastra via AI SDK
+
+Reaproveite a projeção de mensagens do caso anterior. No backend, escolha a [integração oficial de Mastra](https://mastra.ai/integrations/agentic-ui/ai-sdk-ui) compatível com o SDK instalado. Preserve o ID de workflow em uma suspensão e retomada. Compare snapshots antes e depois de um pedido de aprovação. Exiba subagentes apenas quando o evento trouxer a identidade correspondente.
+
+## CopilotKit e AG-UI
+
+Use o agente existente do [cliente headless](https://docs.copilotkit.ai/mastra/custom-look-and-feel/headless-ui). Normalize o início, o fim, a falha e o resultado de ferramenta, conservando runId e threadId. Desconecte após um evento e reproduza-o na volta. Confira a deduplicação. Instale essa receita separadamente quando a versão de AI SDK do runtime diferir da versão do aplicativo.
+
+## Contrato mínimo de verificação
+
+Implemente RuntimeAdapter do core com getSnapshot, subscribe e dispatch. Preserve os IDs da origem e vincule cada autorização ao escopo e à ação corretos. Verifique um envio aceito, um rejeitado, desconexão, retomada, perda de permissão e leitura de artefato em sessão alheia. Não inclua tokens de serviço no cliente. Separe o ciclo de vida de mídia do ciclo da missão. Captura local com medidor de nível não comprova transcrição ou síntese de voz.
+
+## Conectar o composer a um chat existente
+
+O próprio aplicativo pode cuidar do histórico e da resposta. Injete uma função que aceite o pedido e devolva uma confirmação. O exemplo usa apenas texto e deixa os seletores sem opções de demonstração.
+
+```tsx
+'use client'
+import { useState } from 'react'
+import { AgentComposer } from '@companion-kit/react'
+import '@companion-kit/react/styles.css'
+
+export function Escrever({ send }: { send: (text: string) => Promise<boolean> }) {
+  const [draft, write] = useState('')
+  return <AgentComposer
+    value={draft} onChange={write}
+    agents={[]} models={[]} tools={[]} skills={[]} attachmentOptions={[]}
+    onSend={({ text }) => send(text)}
+  />
+}
+```
+
+Teste com uma função que retorne `false` e confirme que o pedido continua no campo. Em seguida, aceite o envio. O composer limpa o texto após a confirmação. Se o app habilitar ferramentas, encaminhe os identificadores autorizados de `ComposerInput` e valide o acesso novamente no serviço.
+
+# Do personagem à conversa
+
+Importe o CSS uma vez. O contêiner delimita a área em que a pessoa pode arrastar o personagem. A sessão fica montada enquanto a superfície muda.
+
+```tsx
+'use client'
+import { useState } from 'react'
+import { Companion, PresenceDock } from '@companion-kit/react'
+import type { Surface } from '@companion-kit/core'
+import '@companion-kit/react/styles.css'
+
+export function Pesquisa() {
+  const [surface, set] = useState<Surface>('mascot')
+  return <section style={{ position: 'relative', minHeight: 460 }}>
+    {surface === 'mascot' && <PresenceDock character="bot"
+      actions={[{ id: 'chat', icon: '↗', label: 'Abrir conversa',
+        onPress: () => set('workspace') }]}
+      onOpen={() => set('hud')} />}
+    <div hidden={surface === 'mascot'}>
+      <Companion character="bot" appearance="minimal"
+        surface={surface} onSurfaceChange={set} />
+    </div>
+  </section>
+}
+```
+
+A demonstração usa memória local. Para ligar ao aplicativo, mantenha um CompanionProvider acima de Pesquisa e passe a ele adapter, scope, character e theme. O provedor também recebe directory, library e voice quando disponíveis. Ele governa personagem e tema enquanto estiver montado. Conserve a instância de voz ao trocar de vista e encerre a conexão ao terminar a sessão. A simulação não abre o microfone.
+
+No workspace, o título abre o histórico e a criação de conversa. Em telas largas, use Fixar histórico para comparar conversas. O botão de opções reúne missões e arquivos. O microfone dita para o rascunho. Com o campo vazio, o botão de ondas abre o modo ao vivo. Ao escrever, ele vira Enviar. Uma aprovação aparece na conversa e pode ser decidida pelo HUD expandido.
+
+Escolha panel, pill ou orb em hud.variant. A barra do PresenceDock recebe placement com auto, top, bottom, left ou right. Indique em avoid as áreas do aplicativo que o visor deve preservar.
+
+O AgentComposer aceita onDictate(signal) para obter uma transcrição e onLiveMode para abrir a conversa de voz. O aplicativo deve liberar o microfone ao concluir ou receber o sinal de cancelamento. No Companion, forneça onDictate em composer e um adaptador de voz no provedor para o modo ao vivo. O exemplo voiceDemo gera texto fictício, sem enviar a mensagem nem abrir o microfone.
+
+No HUD, o cabeçalho e o campo de escrita ficam fora da rolagem das mensagens. Se fornecer renderComposer, limite a altura do conteúdo adicional e permita que o texto longo role no próprio campo. O ícone de seta no cabeçalho abre a conversa completa quando o aplicativo fornece onOpen.
+
+# Contexto da página
+
+Use `ContextIndicator` perto do nome do companion. A apresentação `inline` cabe em uma segunda linha de texto. `chip` destaca o contexto em uma barra e `icon` conserva a ação em espaços estreitos. O indicador abre um inspetor. Para deixar os dados à vista, coloque `ContextInspector` no painel com `list` ou `detail`. A variante `detail` abre os trechos por padrão. `ContextControls` reúne as ações com texto em `labels` e só ícones em `icons`.
+
+No indicador, configure a abertura da lista com `inspectorVariant`. No indicador e no inspetor, `controlsVariant` escolhe o formato das ações.
+
+O aplicativo fornece `focus` e `items`. Cada item tem um identificador estável, um nome e o conteúdo disponível para a próxima mensagem. Passe ao indicador apenas referências autorizadas. Quem remove um trecho deve poder conferir o resultado na lista e no próximo pedido.
+
+- Em `live`, atualize os dados ao trocar de arquivo, ficha ou seleção.
+- Em `pinned`, preserve uma cópia dos dados no instante da fixação. Revise permissões novamente antes de enviá-los.
+- Em `paused`, forneça uma lista vazia e omita o contexto da página do pedido. Mensagens anteriores e texto digitado continuam presentes.
+- Em `onRemove`, exclua o item do conjunto efetivo e de representações redundantes quando necessário. Se for possível recuperar as referências omitidas, forneça `onRestore`.
+
+Mantenha as escolhas no aplicativo, isoladas por usuário e espaço de trabalho. Invalide dados fixados se o acesso mudar. Os componentes exibem as propriedades recebidas e comunicam ações. Captura, persistência e integração com o modelo ficam a cargo do aplicativo.
+
+O contrato anterior de `ContextInspector`, sem `mode`, continua disponível para confirmar uma seleção manual de referências permitidas.
+
+# Sidebars
+
+Escolha a organização em layout e a densidade em presentation. As duas decisões são independentes. No catálogo, use “Comparar as 3” para abrir as alternativas interativas. Clique no título de uma delas para usá-la sozinha. Nos exemplos de aplicativo, abra Variações e use os três botões logo acima da barra.
+
+| Componente | Primeira opção | Segunda opção | Terceira opção |
+| --- | --- | --- | --- |
+| BotSidebar | team escolhe um bot pelo retrato | channels abre o diretório de canais | inbox intercala conversas de toda a equipe |
+| HistorySidebar | periods agrupa por período | timeline alinha horários e autores | favorites destaca as conversas fixadas |
+| ProjectSidebar | folders abre pastas | portfolio compara progresso | matrix cruza projeto e estado |
+| PrioritySidebar | stages separa estados | queue promove itens para o início | focus percorre uma conversa por vez |
+
+```tsx
+import { BotSidebar } from "@companion-kit/react"
+import "@companion-kit/react/styles.css"
+
+export function Equipe() {
+  return <BotSidebar layout="channels" presentation="detail" />
+}
+```
+
+Passe a mesma lista de SidebarItem em items, na ordem de exibição. Com NavigationSidebar, troque view entre history, projects, priorities e bots sem remontar o componente. Use presentation="detail" para incluir prévias ou use "compact" para omiti-las. O aplicativo fornece períodos, horários, estados e a ordem cronológica.
+
+Controle a conversa ativa com value e onSelect. Forneça onCreate para iniciar uma sessão e onPin para salvar as escolhas. A busca opera sobre os itens fornecidos. Use state para simular empty, loading ou error e onRetry para atualizar a fonte.
+
+A promoção de itens na fila é local e também altera a ordem de Foco. No modo de comparação, cada coluna tem seu próprio estado de interação. Em Experiências, as conversas, canais e o progresso usam dados de demonstração.
+
+# Bots persistentes
+
+Use o mesmo identificador em BotDirectory, BotProfile, BotPresence, BotMemory e BotAutonomy. O app guarda instruções, permissões e memórias por agente. Passe bots, botId, onBotChange e onUpdateBot. Cada peça aceita presentation (full, compact ou focus), state (ready, loading, empty ou error) e onRetry.
+
+Em BotConversation e BotChannels, separe os mapas de mensagens e rascunhos por conversa e canal, usando identificadores distintos. O host implementa onSend(id, texto, botId), acrescenta as duas mensagens ao histórico e sinaliza pending por destino. Retornar false preserva o rascunho. Passe somente conteúdo público ao modelo em um canal.
+
+BotHandoff envia texto explicitamente revisado. BotRoutines pede uma execução ao app e BotInbox permite abrir a conversa de origem. O app valida permissões no servidor, implementa persistência e agendamento e decide quais eventos são privados. A biblioteca não agenda processos ou envia mensagens externas.
+
+Veja a integração em site/src/team-demo.tsx. As demos usam dados do navegador e inferência local quando disponível.
+
+## Trabalho contínuo
+
+BotConversationList recebe previews, unread e times indexados por bot. Atualize a leitura só quando a conversa correspondente estiver visível. BotConversation e BotChannels aceitam replyTo, assignedTo, event e artifact nas mensagens. Em modo controlado, trate onReply separadamente para manter a referência citada.
+
+BotAssignment, BotWorkQueue, BotActivityStream, BotBriefing e BotDeliverables compartilham BotWorkItem. Passe items com tarefas e resultados reais. Use onItemsChange para gravar alterações e onOpen para voltar à origem. Separe o identificador da conversa do identificador do responsável.
+
+BotTakeover recebe preview e onReturn. O aplicativo deve realizar a ação humana fora da conversa e validar a devolução de controle. BotResumeStack recebe tasks e onResume. Em uma reatribuição, encaminhe apenas os dados necessários. BotTemplatePicker permite o uso de modelos via onChoose. Os exemplos não criam contas nem dão acesso a sistemas externos.
+
+## Canal controlado pela aplicação
+
+Este exemplo recebe a lista de bots autorizados e uma função de envio do aplicativo. O servidor devolve as mensagens confirmadas, com identificadores únicos e a referência da citação quando houver. Devolva uma lista vazia se o pedido não puder ser aceito. O exemplo mantém o histórico no componente enquanto ele estiver montado.
+
+```tsx
+'use client'
+import { useState } from 'react'
+import { BotChannels, type BotDialogMessage, type PersistentBot } from '@companion-kit/react'
+import '@companion-kit/react/styles.css'
+
+type Send = (channelId: string, text: string, botId: string, replyTo?: string) =>
+  Promise<BotDialogMessage[]>
+
+export function Canal({ bots, send }: { bots: PersistentBot[], send: Send }) {
+  const [history, setHistory] = useState<BotDialogMessage[]>([])
+  const [draft, setDraft] = useState('')
+  const channel = {
+    id: 'editorial', name: 'editorial', description: 'Revisão coletiva',
+    memberIds: bots.map(bot => bot.id)
+  }
+  const post = async (...args: Parameters<Send>) => {
+    const receipts = await send(...args)
+    if (!receipts.length) return false
+    setHistory(previous => [...previous, ...receipts])
+    return true
+  }
+  return <BotChannels
+    bots={bots} channels={[channel]} channelId={channel.id}
+    messages={{ [channel.id]: history }}
+    drafts={{ [channel.id]: draft }}
+    onDraftChange={(_, value) => setDraft(value)}
+    onSend={post} onReply={post}
+  />
+}
+```
+
+Em um aplicativo com vários canais, indexe histórico e rascunho por canal. Se o servidor transmitir as mesmas mensagens ao vivo, reconcilie por ID antes de exibi-las. Mantenha instruções privadas e memória sensível fora do conjunto entregue ao navegador.
+
+## Delegar uma resposta
+
+Em uma resposta citada, `onDelegateReply(thread, text, to, replyTo, from)` recebe o canal, o texto, o destinatário, a mensagem original e o bot de origem. O retorno é síncrono. Devolva `false` para preservar o rascunho ou `true` quando o aplicativo aceitar o pedido na fila local. Registre o pedido com status pendente e reconcilie com a resposta do servidor. Uma entrada na fila, por si só, ainda não indica entrega ao bot.
+
+O canal deve mostrar quem assumiu o trabalho e permitir retomar a mensagem original. Em conversas privadas, envie apenas a citação e o pedido autorizados. Para mudanças posteriores de responsável ou pausa, trate `onTaskAction` e atualize a tarefa associada à mensagem.
+
+No catálogo, abra `#demos/lancamento/coordenar`. Sem citação, envie `@Relé investigue as falhas` para iniciar o roteiro. Para delegar uma mensagem específica, clique em Responder e mencione outro bot. No Deriva, abra `#demos/redacao/coordenar` e escolha Preparar matéria nas anotações do cais. As ações de início desses roteiros pertencem às demos.
+
+# Objetivo, tarefas e retomada
+
+Use GoalCard para um resumo e MissionMap para explorar o trabalho. As três vistas preservam a seleção. Ao integrar dados, passe o mesmo runId no objetivo, nas tarefas e nos agentes. Um parentAgentId representa uma delegação explícita. A ordem de chegada dos eventos não informa quem delegou a tarefa.
+
+```tsx
+import { MissionMap, type MissionMapProps } from '@companion-kit/react'
+import '@companion-kit/react/styles.css'
+
+export function Plano({ tasks, agents, onMove }: MissionMapProps) {
+  return <MissionMap
+    goal={{ id: 'piloto', runId: 'r1', title: 'Escolher uma equipe para o piloto',
+      criteria: ['Conferir a capacidade por turno', 'Fixar a data de revisão'] }}
+    tasks={tasks} agents={agents} defaultView="board" onMove={onMove} />
+}
+```
+
+Na amostra, o botão Concluir muda o estado local. Com dados externos, o aplicativo fornece onMove e atualiza a lista a partir do resultado do runtime. Omita onMove para consulta.
+
+Use ClarificationCard para pedir uma informação em falta. Uma resposta à pergunta não autoriza uma ação. Use ApprovalCard para aprovações. Em RecoveryCard, só ofereça onRetry se o serviço puder repetir a operação com segurança. Informe o último ponto confirmado em checkpoint. Se a operação já puder ter sido aplicada, consulte o resultado antes de repeti-la.
+
+# Controle durante a execução
+
+Cada peça abre com dados fictícios na ausência de propriedades. Para ligar ao aplicativo, passe os dados do runtime. Importe o CSS uma vez no ponto de entrada.
+
+## Desfazer e refazer
+
+Em UndoAction, forneça um actionId por mudança e mude esse ID ao substituir a operação. Guarde os valores anteriores das propriedades alteradas e compare a versão atual com a esperada antes de gravar. Marque conflict quando houver uma alteração posterior incompatível. onUndo e onRedo devem devolver false ou rejeitar a promessa se a mudança falhar. O botão só confirma a ação após o retorno. No Estúdio, desfazer restaura paleta e geometria, mantendo o título digitado depois. No Documento, a abertura volta ao texto anterior.
+
+## Pré-requisitos
+
+DependencyMap recebe tasks com id, title, status e uma lista de IDs em dependsOn. Use dependencyState(tasks, id) para consultar ready, blockedBy, issue e unlocks. O host deve validar a transição no serviço, atualizar a lista após confirmação e impedir mudanças incompatíveis por outros caminhos. O quadro de Projetos e o plano de Código usam a mesma regra. A demonstração do plano não executa testes reais.
+
+## Mensagens e alternativas
+
+MessageRevision recebe versions em ordem cronológica. onResend(text, source) deve acrescentar uma mensagem e pode recusar o envio com false. No HUD e na conversa, o histórico conserva o original. A revisão não sobrescreve o rascunho da próxima instrução. ResponseComparison aceita responses com id, label e text. Use value e onChoose para controlar a escolha. O Documento separa escolha e aplicação. Conhecimento usa a pergunta escolhida na próxima instrução.
+
+## Janela de contexto
+
+```tsx
+import { ContextMeter } from '@companion-kit/react'
+import '@companion-kit/react/styles.css'
+
+export function Uso({ used, limit }: { used: number | null; limit: number | null }) {
+  return <ContextMeter presentation="compact" used={used} limit={limit} />
+}
+```
+
+Passe null para métricas desconhecidas. parts é uma decomposição opcional por categoria. Use estimated para aproximações. As experiências calculam uma estimativa do texto da conversa e do rascunho, dividindo o tamanho UTF-8 de cada mensagem por três e arredondando para cima. A janela de 4.096 tokens é ilustrativa. A contagem não inclui arquivos, ferramentas ou instruções invisíveis. Para limites reais, use a medição do provedor.
+
+# Componentes e blocos
+
+## Characters
+
+- [Procedural Mascot](/companion-kit-ui/r/procedural-mascot.json) · `ProceduralMascot` — Conferir seis anatomias nos nove estados, inclusive sem movimento.
+- [Mascot Avatar](/companion-kit-ui/r/mascot-avatar.json) · `MascotAvatar` — Identificar autor pelo nome acessível mesmo sem imagem.
+- [Mascot Launcher](/companion-kit-ui/r/mascot-launcher.json) · `MascotLauncher` — Reabrir o último painel por teclado ao receber um alerta.
+- [Expression Controller](/companion-kit-ui/r/expression-controller.json) · `ExpressionController` — Com voz e trabalho simultâneos, manter visível a aprovação pendente.
+- [Speech Bubble](/companion-kit-ui/r/speech-bubble.json) · `SpeechBubble` — Dispensar a fala sem cobrir o controle do aplicativo.
+- [Activity Indicator](/companion-kit-ui/r/activity-indicator.json) · `ActivityIndicator` — Distinguir processamento de espera com rótulo textual.
+- [Mascot Notification](/companion-kit-ui/r/mascot-notification.json) · `MascotNotification` — Abrir a conversa correta ao escolher um alerta em segundo plano.
+- [Mascot Playground](/companion-kit-ui/r/mascot-playground.json) · `MascotPlayground` — Trocar personagem e estado e reproduzir a combinação pelo trecho gerado.
+
+## Surfaces
+
+- [Floating Window](/companion-kit-ui/r/floating-window.json) · `FloatingWindow` — Arrastar pelo cabeçalho sem capturar cliques nos botões.
+- [Resizable Window](/companion-kit-ui/r/resizable-window.json) · `ResizableWindow` — Reduzir a viewport após resize mantendo a alça acessível.
+- [Docked Sidebar](/companion-kit-ui/r/docked-sidebar.json) · `DockedSidebar` — Reservar espaço à direita e só sobrepor o host quando não couber.
+- [Expandable Panel](/companion-kit-ui/r/expandable-panel.json) · `ExpandablePanel` — Expandir e recolher preservando o foco e o rascunho.
+- [Fullscreen Workspace](/companion-kit-ui/r/fullscreen-workspace.json) · `FullscreenWorkspace` — Ocupar a viewport, conter foco e voltar à superfície anterior com Escape.
+- [Mini Player](/companion-kit-ui/r/mini-player.json) · `MiniPlayer` — Minimizar a sessão de voz e manter o controle de silenciar acessível.
+- [Command Palette](/companion-kit-ui/r/command-palette.json) · `CommandPalette` — Filtrar ações, usar setas e disparar só a opção habilitada.
+- [Contextual Popover](/companion-kit-ui/r/contextual-popover.json) · `ContextualPopover` — Verificar a seleção do host antes de enviá-la e voltar ao ponto de origem.
+- [Compact Companion Popover](/companion-kit-ui/r/compact-companion-popover.json) · `CompactCompanionPopover` — Testar ancoragem nas bordas e Escape com rascunho preenchido.
+- [Companion HUD](/companion-kit-ui/r/companion-hud.json) · `CompanionHUD` — Arraste o visor, use as setas para ajustar a posição e expanda para decidir sem interromper o trabalho.
+- [Presence Dock](/companion-kit-ui/r/presence-dock.json) · `PresenceDock` — Mova o personagem, revele os atalhos por foco ou toque e abra uma pergunta sobre o item selecionado.
+
+## Conversation
+
+- [Agent Composer](/companion-kit-ui/r/agent-composer.json) · `AgentComposer` — Enviar uma vez com Enter e usar quebra de linha sem disparar.
+- [Agent Mention](/companion-kit-ui/r/agent-mention.json) · `AgentMention` — Selecionar uma menção por teclado e conferir o ID do agente enviado.
+- [Skill Picker](/companion-kit-ui/r/skill-picker.json) · `SkillPicker` — Remover uma habilidade revogada antes do envio.
+- [Tool Picker](/companion-kit-ui/r/tool-picker.json) · `ToolPicker` — Excluir ferramentas fora do escopo da sessão.
+- [Model Selector](/companion-kit-ui/r/model-selector.json) · `ModelSelector` — Trocar apenas entre modelos autorizados sem perder a instrução.
+- [Context Attachments](/companion-kit-ui/r/context-attachments.json) · `ContextAttachments` — Remover o anexo e confirmar que sua referência não segue no comando.
+- [Prompt Queue](/companion-kit-ui/r/prompt-queue.json) · `PromptQueue` — Confirmar a ordem da fila no host e desabilitar sem suporte.
+- [Message Thread](/companion-kit-ui/r/message-thread.json) · `MessageThread` — Reabrir o chat durante streaming sem duplicar mensagens.
+- [Tool Call Card](/companion-kit-ui/r/tool-call-card.json) · `ToolCallCard` — Conciliar chamada e resultado pelo ID mesmo em ordem inversa.
+- [Conversation Branch](/companion-kit-ui/r/conversation-branch.json) · `ConversationBranch` — Abrir uma ramificação preservando o histórico de origem.
+- [Conversation List](/companion-kit-ui/r/conversation-list.json) · `ConversationList` — Retomar a conversa mais recente e verificar estado e número de arquivos.
+- [Conversation Search](/companion-kit-ui/r/conversation-search.json) · `ConversationSearch` — Paginar a busca sem revelar trechos de outra conta.
+- [New Chat Action](/companion-kit-ui/r/new-chat-action.json) · `NewChatAction` — Abrir uma sessão vazia com ID novo enquanto a anterior aguarda aprovação.
+- [Clarification Card](/companion-kit-ui/r/clarification-card.json) · `ClarificationCard` — Escolha uma resposta sugerida ou escreva a sua. Refaça a escolha para comparar os caminhos.
+- [Recovery Card](/companion-kit-ui/r/recovery-card.json) · `RecoveryCard` — Simule uma nova tentativa e observe a confirmação da retomada.
+- [Undo Action](/companion-kit-ui/r/undo-action.json) · `UndoAction` — Desfaça a mudança de horário e refaça o agendamento. Compare o recibo com o aviso em linha.
+- [Message Revision](/companion-kit-ui/r/message-revision.json) · `MessageRevision` — Edite a pergunta e reenvie. Use as setas para conferir a versão anterior.
+- [Response Comparison](/companion-kit-ui/r/response-comparison.json) · `ResponseComparison` — Alterne entre colunas e pilha. Escolha uma resposta e experimente mudar de ideia.
+
+## Realtime
+
+- [Live Voice Panel](/companion-kit-ui/r/live-voice-panel.json) · `LiveVoicePanel` — Negar o microfone e continuar por texto.
+- [Voice Orb](/companion-kit-ui/r/voice-orb.json) · `VoiceOrb` — Alternar escuta e fala com rótulos legíveis sem animação.
+- [Audio Waveform](/companion-kit-ui/r/audio-waveform.json) · `AudioWaveform` — Desligar a entrada e interromper a leitura de amplitude.
+- [Microphone Control](/companion-kit-ui/r/microphone-control.json) · `MicrophoneControl` — Testar mute, reativação e encerramento com liberação da captura.
+- [Live Transcript](/companion-kit-ui/r/live-transcript.json) · `LiveTranscript` — Substituir a hipótese parcial pela transcrição final sem repetir frases.
+- [Screen Sharing](/companion-kit-ui/r/screen-sharing.json) · `ScreenSharing` — Revogar o compartilhamento e liberar a trilha de vídeo.
+- [Voice Activity Indicator](/companion-kit-ui/r/voice-activity-indicator.json) · `VoiceActivityIndicator` — Informar a atividade da entrada separadamente da execução.
+- [Interruption Control](/companion-kit-ui/r/interruption-control.json) · `InterruptionControl` — Interromper a fala sem cancelar a missão.
+
+## Orchestration
+
+- [Agent Selector](/companion-kit-ui/r/agent-selector.json) · `AgentSelector` — Restaurar o agente escolhido ao reabrir a conversa.
+- [Agent Roster](/companion-kit-ui/r/agent-roster.json) · `AgentRoster` — Mostrar apenas agentes publicados pelo runtime para o escopo.
+- [Subagent Card](/companion-kit-ui/r/subagent-card.json) · `SubagentCard` — Associar um erro ao subagente e à execução corretos.
+- [Subagent List](/companion-kit-ui/r/subagent-list.json) · `SubagentList` — Atualizar a lista sem duplicar um agente após reconexão.
+- [Agent Swarm](/companion-kit-ui/r/agent-swarm.json) · `AgentSwarm` — Comparar duas delegações paralelas com falha em apenas uma.
+- [Delegation Tree](/companion-kit-ui/r/delegation-tree.json) · `DelegationTree` — Representar relações pelo ID do pai sem inventar uma hierarquia.
+- [Agent Timeline](/companion-kit-ui/r/agent-timeline.json) · `AgentTimeline` — Reconciliar a ordem por stream e exibir lacunas sem datas fabricadas.
+- [Agent Communication](/companion-kit-ui/r/agent-communication.json) · `AgentCommunication` — Exibir somente mensagens compartilháveis publicadas pelo runtime.
+- [Parallel Execution](/companion-kit-ui/r/parallel-execution.json) · `ParallelExecution` — Encerrar um ramo e verificar que o outro continua ativo.
+- [Mission Map](/companion-kit-ui/r/mission-map.json) · `MissionMap` — Alterne entre árvore, quadro e lista. Abra uma tarefa, mude seu estado e confira o progresso do objetivo.
+
+## Missions
+
+- [Mission Card](/companion-kit-ui/r/mission-card.json) · `MissionCard` — Conferir objetivo, estado e saída de uma execução concluída.
+- [Task List](/companion-kit-ui/r/task-list.json) · `TaskList` — Distinguir bloqueio, falha e conclusão em itens irmãos.
+- [Execution Plan](/companion-kit-ui/r/execution-plan.json) · `ExecutionPlan` — Atualizar o plano sem perder as etapas já concluídas.
+- [Task Queue](/companion-kit-ui/r/task-queue.json) · `TaskQueue` — Sem fila real, retirar controles de reordenação.
+- [Progress Tracker](/companion-kit-ui/r/progress-tracker.json) · `ProgressTracker` — Omitir porcentagem se o backend não fornecer progresso válido.
+- [Mission Board](/companion-kit-ui/r/mission-board.json) · `MissionBoard` — Mover a tarefa de coluna apenas após confirmação do runtime.
+- [Checkpoint](/companion-kit-ui/r/checkpoint.json) · `Checkpoint` — Retomar pelo identificador autorizado sem repetir a ação anterior.
+- [Execution Timeline](/companion-kit-ui/r/execution-timeline.json) · `ExecutionTimeline` — Reaplicar eventos duplicados sem criar etapas extras.
+- [Background Jobs](/companion-kit-ui/r/background-jobs.json) · `BackgroundJobs` — Alternar chats e alertar sobre execução anterior apenas com suporte.
+- [Scheduled Tasks](/companion-kit-ui/r/scheduled-tasks.json) · `ScheduledTasks` — Validar horário e fuso com confirmação do agendador do host.
+- [Goal Card](/companion-kit-ui/r/goal-card.json) · `GoalCard` — Abra os critérios de conclusão e confira as tarefas que aguardam uma decisão.
+- [Dependency Map](/companion-kit-ui/r/dependency-map.json) · `DependencyMap` — Selecione a etapa bloqueada. Siga a ligação até a tarefa anterior e conclua o que falta.
+
+## Artifacts
+
+- [Artifact Card](/companion-kit-ui/r/artifact-card.json) · `ArtifactCard` — Abrir a versão indicada pelo cartão sem mudar o chat.
+- [Artifact Panel](/companion-kit-ui/r/artifact-panel.json) · `ArtifactPanel` — Reabrir o painel preservando arquivo e rolagem.
+- [File Tree](/companion-kit-ui/r/file-tree.json) · `FileTree` — Diferenciar nomes iguais por origem e versão.
+- [Code Preview](/companion-kit-ui/r/code-preview.json) · `CodePreview` — Exibir tags como texto, sem executar o código mostrado.
+- [Markdown Viewer](/companion-kit-ui/r/markdown-viewer.json) · `MarkdownViewer` — Sanitizar links e rejeitar conteúdo ativo.
+- [HTML Preview](/companion-kit-ui/r/html-preview.json) · `HTMLPreview` — Isolar HTML em iframe com sandbox e política de conteúdo restrita.
+- [Generative UI Renderer](/companion-kit-ui/r/generative-ui-renderer.json) · `GenerativeUIRenderer` — Recusar componentes ausentes do registro permitido pelo host.
+- [Diff Viewer](/companion-kit-ui/r/diff-viewer.json) · `DiffViewer` — Comparar as versões indicadas e distinguir adições sem depender de cor.
+- [Sources Panel](/companion-kit-ui/r/sources-panel.json) · `SourcesPanel` — Verificar origem e autorização antes de abrir cada referência.
+- [Artifact Library](/companion-kit-ui/r/artifact-library.json) · `ArtifactLibrary` — Alternar chat e workspace sem expor arquivos não autorizados.
+- [Artifact Viewer](/companion-kit-ui/r/artifact-viewer.json) · `ArtifactViewer` — Simular URL expirada e exigir nova autorização para baixar.
+
+## Governance
+
+- [Approval Card](/companion-kit-ui/r/approval-card.json) · `ApprovalCard` — Recusar a ação e aguardar evento autoritativo antes de mudar o estado.
+- [Permission Selector](/companion-kit-ui/r/permission-selector.json) · `PermissionSelector` — Testar permissão revogada depois de abrir o seletor.
+- [Human-in-the-loop](/companion-kit-ui/r/human-in-the-loop.json) · `HumanInTheLoop` — Retomar só o trabalho correspondente à decisão confirmada.
+- [Execution Budget](/companion-kit-ui/r/execution-budget.json) · `ExecutionBudget` — Bloquear alterações de orçamento sem autorização do servidor.
+- [Cost Tracker](/companion-kit-ui/r/cost-tracker.json) · `CostTracker` — Distinguir custo ausente de custo zero e mostrar unidade.
+- [Audit Timeline](/companion-kit-ui/r/audit-timeline.json) · `AuditTimeline` — Associar comando, recibo e confirmação sem expor segredos.
+- [Agent Memory](/companion-kit-ui/r/agent-memory.json) · `AgentMemory` — Trocar workspace e verificar que memórias antigas não aparecem.
+- [Context Inspector](/companion-kit-ui/r/context-inspector.json) · `ContextInspector` — Abra o trecho selecionado, remova-o e confira o que resta. Restaure o trecho e compare as duas páginas.
+- [Context Indicator](/companion-kit-ui/r/context-indicator.json) · `ContextIndicator` — Troque a página do caderno. Abra o indicador para conferir o título e o trecho em foco.
+- [Context Controls](/companion-kit-ui/r/context-controls.json) · `ContextControls` — Fixe o contexto, troque a página e confira qual título permanece. Volte a acompanhar a página e teste a pausa.
+- [Context Meter](/companion-kit-ui/r/context-meter.json) · `ContextMeter` — Abra a composição do uso e compare as apresentações em barra, anel e indicador compacto.
+
+## Blocks
+
+- [Floating Companion](/companion-kit-ui/r/bloco-floating-companion.json) · `FloatingCompanion` — Abra a janela, converse, minimize e retome.
+- [Live Companion](/companion-kit-ui/r/bloco-live-companion.json) · `LiveCompanion` — Controle voz e transcrição durante o trabalho.
+- [Mission Control](/companion-kit-ui/r/bloco-mission-control.json) · `MissionControl` — Acompanhe o progresso e inspecione os pedidos de aprovação.
+- [Agent Workspace](/companion-kit-ui/r/bloco-agent-workspace.json) · `AgentWorkspace` — Reúna conversa, arquivos e missões.
+- [Agent Composer](/companion-kit-ui/r/bloco-agent-composer.json) · `AgentComposer` — Combine instruções e contexto com um destinatário.
+- [Agent Swarm](/companion-kit-ui/r/bloco-agent-swarm.json) · `AgentSwarm` — Acompanhe agentes paralelos.
+- [Conversation Navigator](/companion-kit-ui/r/bloco-conversation-navigator.json) · `ConversationNavigator` — Crie uma conversa e retome outra.
+- [Artifact Library](/companion-kit-ui/r/bloco-artifact-library.json) · `ArtifactLibrary` — Filtre arquivos por conversa e abra a prévia.
+
+## Sidebars
+
+- [History Sidebar](/companion-kit-ui/r/history-sidebar.json) · `HistorySidebar` — Fixe uma conversa de ontem. Encontre o horário na cronologia e abra a conversa em Fixadas.
+- [Project Sidebar](/companion-kit-ui/r/project-sidebar.json) · `ProjectSidebar` — Abra uma pasta, confira o portfólio e selecione uma célula na matriz para ver as conversas correspondentes.
+- [Priority Sidebar](/companion-kit-ui/r/priority-sidebar.json) · `PrioritySidebar` — Na fila, leve uma conversa ao topo e abra Foco para começar por ela.
+- [Bot Sidebar](/companion-kit-ui/r/bot-sidebar.json) · `BotSidebar` — Em Equipe, escolha Lume. Em Canais, abra campo para ver quem participa. Em Entrada, procure a mesma conversa.
+- [Workspace Sidebar](/companion-kit-ui/r/workspace-sidebar.json) · `WorkspaceSidebar` — Crie uma seção, fixe um bot e arraste uma conversa. Compare as seis organizações.
+
+## Bots
+
+- [Bot Directory](/companion-kit-ui/r/bot-directory.json) · `BotDirectory` — Busque uma habilidade e escolha quem pode ajudar.
+- [Bot Creator](/companion-kit-ui/r/bot-creator.json) · `BotCreator` — Crie um agente, defina instruções e confira a prévia antes de salvar.
+- [Bot Workspace Nav](/companion-kit-ui/r/bot-workspace-nav.json) · `BotWorkspaceNav` — Alterne entre salas e privados. Filtre as conversas e recolha a navegação.
+- [Bot Profile](/companion-kit-ui/r/bot-profile.json) · `BotProfile` — Edite as instruções, consulte uma memória e troque de bot.
+- [Bot Presence](/companion-kit-ui/r/bot-presence.json) · `BotPresence` — Compare as atividades e selecione outro agente.
+- [Bot Conversation](/companion-kit-ui/r/bot-conversation.json) · `BotConversation` — Deixe um rascunho, troque de bot e volte ao primeiro.
+- [Bot Channels](/companion-kit-ui/r/bot-channels.json) · `BotChannels` — Escolha um canal, mencione um membro e confira a autoria da resposta.
+- [Bot Inbox](/companion-kit-ui/r/bot-inbox.json) · `BotInbox` — Leia um aviso, altere seu estado e filtre as pendências.
+- [Bot Handoff](/companion-kit-ui/r/bot-handoff.json) · `BotHandoff` — Consulte um colega ou transfira a tarefa sem sair da mensagem.
+- [Bot Routines](/companion-kit-ui/r/bot-routines.json) · `BotRoutines` — Pause uma rotina, retome e execute uma vez.
+- [Bot Memory](/companion-kit-ui/r/bot-memory.json) · `BotMemory` — Encontre uma preferência e altere a memória deste agente.
+- [Bot Autonomy](/companion-kit-ui/r/bot-autonomy.json) · `BotAutonomy` — Compare os limites de ação e mude a política de um bot.
+- [Bot Rail](/companion-kit-ui/r/bot-rail.json) · `BotRail` — Escolha outro bot e compare o estado ativo.
+- [Bot Switcher](/companion-kit-ui/r/bot-switcher.json) · `BotSwitcher` — Busque pelo nome ou escolha um atalho.
+- [Bot Conversation List](/companion-kit-ui/r/bot-conversation-list.json) · `BotConversationList` — Compare as prioridades e abra uma conversa.
+- [Bot Identity Card](/companion-kit-ui/r/bot-identity-card.json) · `BotIdentityCard` — Consulte o perfil antes de iniciar a conversa.
+- [Bot Connections](/companion-kit-ui/r/bot-connections.json) · `BotConnections` — Compare as conexões e seus níveis de acesso.
+- [Bot Assignment](/companion-kit-ui/r/bot-assignment.json) · `BotAssignment` — Escolha uma tarefa e mude o responsável.
+- [Bot Activity Stream](/companion-kit-ui/r/bot-activity-stream.json) · `BotActivityStream` — Inspecione o resultado de uma atividade.
+- [Bot Work Queue](/companion-kit-ui/r/bot-work-queue.json) · `BotWorkQueue` — Explore o trabalho de cada bot e altere uma etapa.
+- [Bot Briefing](/companion-kit-ui/r/bot-briefing.json) · `BotBriefing` — Abra a pendência mais importante.
+- [Bot Deliverables](/companion-kit-ui/r/bot-deliverables.json) · `BotDeliverables` — Abra um documento e compare as entregas.
+- [Bot Collaboration](/companion-kit-ui/r/bot-collaboration.json) · `BotCollaboration` — Explore a participação de cada agente.
+- [Bot Memory Capture](/companion-kit-ui/r/bot-memory-capture.json) · `BotMemoryCapture` — Confira a origem e decida se o bot deve lembrar.
+- [Bot Permission Matrix](/companion-kit-ui/r/bot-permission-matrix.json) · `BotPermissionMatrix` — Mude uma permissão e confira o efeito na matriz.
+- [Bot Routine Timeline](/companion-kit-ui/r/bot-routine-timeline.json) · `BotRoutineTimeline` — Abra um resultado anterior e localize o próximo evento.
+- [Bot Intervention](/companion-kit-ui/r/bot-intervention.json) · `BotIntervention` — Pause, revise a instrução e retome.
+- [Bot Takeover](/companion-kit-ui/r/bot-takeover.json) · `BotTakeover` — Confira o trecho da autorização e devolva a tarefa ao bot.
+- [Bot Template Picker](/companion-kit-ui/r/bot-template-picker.json) · `BotTemplatePicker` — Busque uma habilidade e confira as instruções do modelo.
+- [Bot Resume Stack](/companion-kit-ui/r/bot-resume-stack.json) · `BotResumeStack` — Compare os pontos de parada e encaminhe a tarefa a um colega.
+- [Bot Admin](/companion-kit-ui/r/bot-admin.json) · `BotAdmin` — Edite os participantes do canal, duplique um perfil e restaure uma conversa arquivada.
+- [Bot Coordination](/companion-kit-ui/r/bot-coordination.json) · `BotCoordination` — Escolha a liderança e acompanhe uma revisão até a aprovação.
+- [Bot Decision](/companion-kit-ui/r/bot-decision.json) · `BotDecision` — Confira a versão, altere o texto e aprove ou adie a decisão.
+- [Artifact Diff](/companion-kit-ui/r/artifact-diff.json) · `ArtifactDiff` — Compare as redações, abra Editar e ajuste o trecho.
+- [Workspace Panel](/companion-kit-ui/r/workspace-panel.json) · `WorkspacePanel` — Abra uma matéria, compare as versões e edite a proposta sem sair do painel.
+- [Workspace Actions](/companion-kit-ui/r/workspace-actions.json) · `WorkspaceActions` — Alterne entre menu e painel. Escolha uma ação para conferir o destino selecionado.
