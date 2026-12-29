@@ -1,0 +1,5 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noEmit": true, "types": ["node", "vite/client"] },
+  "include": ["./ai-sdk/*.ts", "./mastra/*.ts", "./copilotkit/*.ts", "./shared/*.ts", "./shared/*.tsx"]
+}

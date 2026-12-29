@@ -1,0 +1,57 @@
+.ck-bot {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  container-type: inline-size;
+  color: var(--ck-ink, #202120);
+  font: 14px/1.5 var(--ck-font, system-ui, sans-serif);
+  overflow-wrap: anywhere;
+}
+.ck-bot *,
+.ck-bot *::before,
+.ck-bot *::after {
+  box-sizing: border-box;
+}
+.ck-bot :where(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ck-accent, #2f54bf);
+  outline-offset: 1px;
+}
+.ck-bot :where(button, summary) {
+  cursor: pointer;
+}
+.ck-bot button:disabled {
+  cursor: default;
+}
+.ck-bot-fallback {
+  background: var(--ck-panel, white);
+  display: grid;
+  justify-items: center;
+  place-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 36px 14px;
+  min-height: 210px;
+  border-radius: var(--ck-radius, 12px);
+}
+.ck-bot-fallback > svg {
+  color: var(--ck-muted, #62645f);
+}
+.ck-bot-fallback button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  background: var(--ck-soft, #eeefea);
+  border-radius: var(--ck-control-radius, 8px);
+  padding: 8px 12px;
+  color: inherit;
+  font: inherit;
+}
+.ck-bot-lines {
+  width: 128px;
+  height: 28px;
+  background:
+    linear-gradient(var(--ck-line, #ddd) 0 0) 0 2px/100% 8px,
+    linear-gradient(var(--ck-soft, #eee) 0 0) 0 18px/65% 8px;
+  background-repeat: no-repeat;
+}

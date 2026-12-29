@@ -1,0 +1,117 @@
+.team-pop,
+.team-cards {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ck-ink);
+  padding: 6px;
+}
+.team-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 30;
+  width: min(254px, 100%);
+  max-height: min(600px, calc(100dvh - 215px));
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  background: var(--ck-panel);
+  border: 1px solid var(--ck-line);
+  border-radius: 14px;
+  box-shadow:
+    0 10px 38px #0002,
+    0 2px 6px #0001;
+}
+.ck-workspace-actions button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  background: none;
+  color: inherit;
+  text-align: left;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+.ck-workspace-actions button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: var(--ck-soft);
+}
+.team-action-section strong {
+  font-size: 12px;
+  display: block;
+  padding: 8px 10px 4px;
+  color: var(--ck-muted);
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.team-action-section + .team-action-section,
+.team-prefs {
+  margin-top: 5px;
+  border-top: 1px solid var(--ck-line);
+  padding-top: 4px;
+}
+.team-prefs,
+.team-action-section svg {
+  color: var(--ck-muted);
+}
+.team-cards {
+  padding: 14px;
+  background: color-mix(in srgb, var(--ck-soft) 35%, var(--ck-panel));
+  min-height: 100%;
+}
+.team-cards .team-action-section {
+  border: 1px solid var(--ck-line);
+  padding: 6px;
+  margin: 0 0 12px;
+  background: var(--ck-panel);
+  border-radius: 14px;
+}
+.team-cards span {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 550;
+}
+.team-cards small {
+  display: block;
+  color: var(--ck-muted);
+  font-size: 12px;
+  font-weight: 400;
+  margin-top: 3px;
+}
+
+.ck-workspace-actions-example .team-pop {
+  position: static;
+  margin: auto;
+  max-height: none;
+}
+.ck-workspace-actions-example .team-cards {
+  border-radius: 14px;
+}
+.ck-workspace-actions-example > p {
+  color: var(--ck-muted);
+  font-size: 13px;
+  text-align: center;
+}
+.ck-workspace-toolbar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.ck-workspace-toolbar > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+}
+.ck-workspace-toolbar > button:hover {
+  background: var(--ck-soft);
+}

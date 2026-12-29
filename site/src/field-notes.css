@@ -1,0 +1,152 @@
+.ck-s-stage:has(> .field-notes) {
+  container: field / inline-size;
+  background: #efeada;
+  height: clamp(630px, 70dvh, 710px);
+}
+.field-notes {
+  height: 100%;
+  padding: 28px 30px 30px 500px;
+  background: linear-gradient(110deg, #d7daca, #f6f2e6 58%);
+  overflow: auto;
+  color: #333d32;
+  scrollbar-width: thin;
+}
+.field-notes header,
+.field-notes section > div,
+.field-prompt > span,
+.field-notes button,
+.field-prompt button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.field-notes header {
+  font-weight: 600;
+  padding: 0 0 12px;
+  border-bottom: 1px solid #26352340;
+}
+.field-notes header span,
+.field-notes time {
+  margin-left: auto;
+  font:
+    12px ui-monospace,
+    monospace;
+  color: #566454;
+}
+.field-notes svg[viewBox="0 0 340 86"] {
+  width: 100%;
+  display: block;
+  margin-block: 17px;
+  color: #335746;
+}
+.field-notes .field-copy h2 {
+  font:
+    normal clamp(32px, 4.3cqw, 53px)/1.03 Georgia,
+    serif;
+  letter-spacing: -0.05em;
+  margin: 12px 0 24px;
+}
+.field-notes section {
+  border-top: 1px solid #26352330;
+  padding-block: 14px;
+}
+.field-notes blockquote {
+  margin: 8px 0;
+  font:
+    17px/1.4 Georgia,
+    serif;
+}
+.field-notes button,
+.field-prompt button {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  border: 0;
+  background: none;
+  padding: 6px 0;
+  color: #335746;
+}
+.field-notes button span {
+  display: none;
+}
+.field-notes button:enabled:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.field-notes button:disabled,
+.field-prompt button:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.field-prompt {
+  margin: auto;
+  width: min(100%, 328px);
+  text-align: left;
+}
+.field-prompt > span {
+  color: var(--ck-muted);
+  font-size: 12px;
+  font-weight: 550;
+}
+.field-prompt strong {
+  display: block;
+  font-size: clamp(22px, 6.6cqi, 30px);
+  letter-spacing: -0.045em;
+  line-height: 1.12;
+  margin: 13px 0 9px;
+}
+.field-prompt p {
+  margin: 0 0 18px;
+  line-height: 1.55;
+  color: var(--ck-muted);
+}
+.field-prompt button {
+  padding: 10px 15px;
+  color: #fff;
+  background: var(--ck-dark);
+  border-radius: min(12px, var(--ck-radius));
+}
+.field-prompt button:enabled:hover {
+  filter: brightness(1.2);
+}
+.field-prompt button:disabled {
+  background: var(--ck-soft);
+  color: var(--ck-muted);
+}
+@container (max-width:749px) {
+  .ck-s-stage:has(> .field-notes) {
+    height: 840px;
+  }
+}
+@container field (max-width:749px) {
+  .field-notes {
+    padding: 569px 12px 12px;
+  }
+  .field-notes header {
+    font-size: 12px;
+    padding-bottom: 4px;
+  }
+  .field-notes :is(.field-copy h2, .field-copy > svg, section > div) {
+    display: none;
+  }
+  .field-notes section {
+    padding: 3px 0;
+    border: none;
+  }
+  .field-notes button {
+    font-size: 12px;
+    padding: 4px 0;
+    gap: 4px;
+  }
+  .field-notes button span {
+    display: inline;
+  }
+  .field-notes blockquote {
+    font-size: 15px;
+    margin: 5px 0;
+  }
+  .field-notes section + section {
+    border-top: 1px solid #26352330;
+  }
+}
+*:has(> .ck-s-stage > .field-notes) { container-type:inline-size }

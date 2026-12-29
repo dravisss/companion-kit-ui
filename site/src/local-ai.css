@@ -1,0 +1,88 @@
+.xp .ai-engine {
+  position: relative;
+  display: block;
+  flex: none;
+  font: 500 13px/1.4 var(--body);
+  color: #292c29;
+}
+.xp .ai-engine > button,
+.xp .ai-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: transparent;
+  padding: 7px;
+  border: 0;
+  border-radius: 8px;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.xp .ai-engine > button:hover,
+.xp .ai-engine > button[aria-expanded="true"] {
+  background: #eaeae3;
+}
+.ai-engine i {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #84857b;
+}
+.ai-engine i[data-on="true"] {
+  background: #288356;
+}
+.ai-engine i[data-on="false"] {
+  background: #be4516;
+}
+.xp .ai-engine > div {
+  position: absolute;
+  z-index: 80;
+  top: 100%;
+  left: 0;
+  width: min(245px, 83vw);
+  display: block;
+  background: #fffefa;
+  color: #24261f;
+  border: 1px solid #d8d8d2;
+  border-radius: 13px;
+  padding: 16px;
+  box-shadow: 0 10px 30px #272c231c;
+}
+.xp .ai-engine > div strong,
+.xp .ai-engine > div small {
+  display: block;
+}
+.xp .ai-engine > div p {
+  margin: 6px 0 12px;
+}
+.xp main > header .ai-engine a,
+.xp .ai-engine > div a {
+  margin: 0;
+  color: #224d3a;
+  display: inline-block;
+  text-decoration: underline;
+  font-weight: 650;
+}
+.xp .ai-engine > div small {
+  margin-top: 6px;
+  color: #565a50;
+  font-size: 12px;
+}
+.xp main > header {
+  flex-wrap: wrap;
+}
+.xp .ai-stop {
+  color: #ac3418;
+}
+@media (max-width: 720px) {
+  .xp main > header .ai-engine {
+    order: 1;
+  }
+  .xp main > header .ai-engine > div {
+    left: 0;
+  }
+  .xp .play-tools .ai-engine > div {
+    left: 0;
+  }
+}

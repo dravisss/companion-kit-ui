@@ -1,0 +1,29 @@
+# Companion Kit
+
+> React 19 interfaces for in-app companions and persistent bot teams. The host supplies data, authorization and a runtime. Install the beta from downloadable archives or copy components from the shadcn registry. Original code is under 0BSD. Third-party terms apply separately. English and Brazilian Portuguese are available. Use ?lang=en or ?lang=pt-BR before the route fragment.
+
+## Get started
+
+- [Agent instructions](/SKILL.md) — choose an integration and verify host boundaries.
+- [React installation](/en/recipes/react.md) — archives, registry, styles and a controlled example.
+- [Catalog](/r/registry.json) — current components and blocks. Read /r/{name}.json for the item source and meta.export.
+- [Runtime](/en/recipes/core.md) — run a mock session, reconnect and approve a simulated action.
+- [Adapters](/en/recipes/adapters.md) — AI SDK, Mastra, CopilotKit and optional voice.
+- [Full reference](/en/llms-full.txt) — guides and component index.
+
+## Build a workflow
+
+- [Characters, voice and HUD](/en/recipes/presence.md) — keep the session across surfaces.
+- [Page context](/en/recipes/context.md) — show what the assistant can see, pin a snapshot or pause tracking.
+- [Sidebars](/en/recipes/sidebars.md) — navigate history, projects, priorities and bots.
+- [Persistent bots](/en/recipes/bots.md) — channels, direct conversations, tasks and delegation.
+- [Missions](/en/recipes/missions.md) — goals, dependencies, approvals and recovery.
+- [Controls](/en/recipes/controls.md) — undo, compare responses and show context usage.
+
+## Release
+
+- [Checksums](/downloads/SHA256SUMS) — verify both archives before installation.
+- [Notices](/THIRD_PARTY_NOTICES.txt) — dependency and font notices.
+- [Changelog](/en/CHANGELOG.md) — beta features and upgrade notes.
+- [License](/LICENSE.txt) — 0BSD for original code.
+- [Privacy](/en/privacy.md) — local storage and demo behavior.

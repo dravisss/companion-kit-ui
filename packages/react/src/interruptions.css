@@ -1,0 +1,171 @@
+.ck-pause {
+  box-sizing: border-box;
+  max-width: 100%;
+  width: min(100%, 460px);
+  min-width: 0;
+  padding: clamp(12px, 4%, 20px);
+  font: 14px/1.52 var(--ck-font, system-ui, sans-serif);
+  color: var(--ck-ink, #202120);
+  border: 1px solid var(--ck-line, #ddd);
+  border-radius: var(--ck-radius, 13px);
+  background: var(--ck-panel, white);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+.ck-pause h3,
+.ck-pause p {
+  margin: 0;
+  text-align: left;
+}
+.ck-pause h3 {
+  font-size: 18px;
+  font-weight: 620;
+  text-wrap: pretty;
+  line-height: 1.28;
+  letter-spacing: -0.025em;
+}
+.ck-pause
+  :is(
+    .ck-pause-meta,
+    .ck-pause-saved,
+    .ck-pause-answer,
+    button,
+    form,
+    .ck-pause-actions
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ck-pause svg {
+  flex: none;
+}
+.ck-pause :is(.ck-pause-meta, .ck-pause-saved, small) {
+  font-size: 12px;
+  color: var(--ck-muted, #575e5a);
+}
+.ck-pause .ck-pause-meta {
+  font-weight: 550;
+  color: var(--ck-accent, #475a51);
+}
+.ck-pause[data-recovery="ready"] .ck-pause-meta {
+  color: var(--ck-warning, currentColor);
+}
+.ck-pause .ck-pause-saved svg,
+.ck-pause .ck-pause-answer > svg,
+.ck-pause[data-recovery="done"] .ck-pause-meta {
+  color: var(--ck-success, currentColor);
+}
+.ck-pause[data-recovery="error"] .ck-pause-meta,
+.ck-pause [role="alert"] {
+  color: var(--ck-danger, currentColor);
+}
+.ck-pause button,
+.ck-pause input {
+  box-sizing: border-box;
+  border: 0;
+  border-radius: var(--ck-control-radius, min(8px, var(--ck-radius, 8px)));
+  min-width: 0;
+  font: inherit;
+  background: none;
+  color: inherit;
+  padding: 8px;
+  text-align: left;
+}
+.ck-pause button {
+  cursor: pointer;
+  font-weight: 520;
+  font-size: 13px;
+}
+.ck-pause button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.ck-pause button:not(:disabled):hover {
+  background: var(--ck-soft, #eff1ef);
+}
+.ck-pause :focus-visible {
+  outline: 2px solid var(--ck-accent, #35548e);
+  outline-offset: -2px;
+}
+.ck-pause-choices button {
+  width: 100%;
+  padding-block: 10px;
+  min-height: 40px;
+}
+.ck-pause-choices button + button {
+  position: relative;
+}
+.ck-pause-choices button + button::before {
+  content: "";
+  position: absolute;
+  inset: 0 8px auto 32px;
+  border-top: 1px solid var(--ck-line, #ddd);
+}
+.ck-pause-choices svg {
+  color: var(--ck-muted, #575e5a);
+}
+.ck-pause form {
+  padding: 4px;
+  border-radius: calc(var(--ck-control-radius, min(8px, var(--ck-radius, 8px))) + 4px);
+  border: 1px solid var(--ck-line, #ddd);
+}
+.ck-pause form:has(input:focus-visible) {
+  border-color: var(--ck-accent, currentColor);
+  box-shadow: 0 0 0 2px var(--ck-soft, #eff1ef);
+}
+.ck-pause form input:focus-visible {
+  outline: none;
+}
+.ck-pause input {
+  flex: 1;
+  font-size: 13px;
+}
+.ck-pause input::placeholder {
+  color: var(--ck-muted, #575e5a);
+}
+.ck-pause form button,
+.ck-pause .ck-pause-primary,
+.ck-pause :is(form button, .ck-pause-primary):not(:disabled):hover {
+  background: var(--ck-dark, #222);
+  color: white;
+}
+.ck-pause-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.ck-pause .ck-pause-primary {
+  min-height: 36px;
+  padding-inline: 12px;
+}
+.ck-pause-answer button {
+  margin-left: auto;
+}
+.ck-pause-answer {
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ck-pause :is(button,form) {
+    transition: background-color var(--ck-fast, 120ms), border-color var(--ck-fast, 120ms);
+  }
+  .ck-pause-choices button > svg {
+    transition: transform var(--ck-settle, 200ms) var(--ck-ease-out, ease-out), color var(--ck-fast, 120ms);
+  }
+  .ck-pause-choices button:enabled:is(:hover, :focus-visible) > svg {
+    color: var(--ck-accent, currentColor);
+    transform: translateX(3px);
+  }
+  .ck-pause[data-recovery="waiting"] .ck-pause-primary svg {
+    animation: ck-pause-trying 800ms linear infinite;
+  }
+  .ck-pause-answer > .lucide-check path,
+  .ck-pause[data-recovery="done"] .ck-pause-meta .lucide-check path {
+    stroke-dasharray: 24;
+    animation: ck-pause-sign var(--ck-settle, 200ms) var(--ck-ease-out, ease-out);
+  }
+  @keyframes ck-pause-sign { from {stroke-dashoffset: -24;} to {stroke-dashoffset: 0;} }
+  @keyframes ck-pause-trying { to {transform: rotate(1turn);} }
+}

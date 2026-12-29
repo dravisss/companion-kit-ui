@@ -1,0 +1,106 @@
+# Companion Kit
+
+**React components for assistants that stay with you as you work.** Start with a message composer, put a companion next to a document, or build a shared workspace where specialists review one another’s work.
+
+[Português](#português) · [React guide](site/public/en/recipes/react.md) · [Runtime](site/public/en/recipes/core.md) · [Agent instructions](site/public/SKILL.md) · [Changes](site/public/en/CHANGELOG.md)
+
+![Companion Kit](site/public/companion-kit.jpg)
+
+**[Try the live beta](https://dravisss.github.io/companion-kit-ui/?lang=en)** · [Explore the demos](https://dravisss.github.io/companion-kit-ui/?lang=en#demos) · [Download 0.1.0-beta.1](https://github.com/dravisss/companion-kit-ui/releases/tag/v0.1.0-beta.1)
+
+Switch between English and Brazilian Portuguese in the header, or open `/?lang=en#biblioteca`. The URL takes priority over your saved preference. See the [English integration guide](site/public/en/recipes/react.md) for the locale provider.
+
+## Try it locally
+
+Use Node.js 22.13+ and pnpm 11. From the repository root, run
+
+```sh
+pnpm install --frozen-lockfile
+pnpm dev
+```
+
+Open the URL printed by Vite. Append one of these routes to try a complete workflow.
+
+| Route | What to try |
+| --- | --- |
+| `#biblioteca` | Preview components, switch states and inspect their TypeScript props. |
+| `#demos/ide` | Select a file, change lines and watch the assistant follow your focus. |
+| `#demos/lancamento/coordenar` | Open the failed tests, ask the team to investigate, then review the release decision. |
+| `#demos/redacao/coordenar` | Ask a specialist to prepare an article and decide what can be shared. |
+| `#guia` | Choose versioned packages or source files from the shadcn registry. |
+
+The coordinated demos use scripted interactions and save work in the browser. You can try them without an AI account. Use sample data when exploring.
+
+## Add a companion to React 19
+
+Run `pnpm package` in this repository. Copy the two archives and `SHA256SUMS` from `site/public/downloads/` into `vendor/companion-kit/` in your React 19 app. In that app, install both archives together.
+
+```sh
+(cd vendor/companion-kit && shasum -a 256 -c SHA256SUMS) &&
+npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz ./vendor/companion-kit/companion-kit-react-0.1.0-beta.1.tgz
+```
+
+Render this client component and import the stylesheet once. Write a draft, minimize the companion and reopen it to check continuity.
+
+```tsx
+'use client'
+import { CompanionLocale, FloatingCompanion, english } from '@companion-kit/react'
+import '@companion-kit/react/styles.css'
+
+export default function App() {
+  return (
+    <CompanionLocale language="en" messages={english}>
+      <FloatingCompanion character="orb" appearance="midnight" />
+    </CompanionLocale>
+  )
+}
+```
+
+This example uses a built-in simulation. For real data, pass your adapter to a stable provider. The host owns authentication, permissions, storage and model calls. The kit renders state and forwards user actions.
+
+```tsx
+'use client'
+import { CompanionLocale, CompanionProvider, FloatingCompanion, english } from '@companion-kit/react'
+import type { RuntimeAdapter, Scope } from '@companion-kit/core'
+import '@companion-kit/react/styles.css'
+
+export function Assistant({ adapter, scope }: {
+  adapter: RuntimeAdapter
+  scope: Scope
+}) {
+  return (
+    <CompanionLocale language="en" messages={english}>
+      <CompanionProvider adapter={adapter} scope={scope} theme="midnight" character="orb">
+        <FloatingCompanion pageFocus="Release notes" />
+      </CompanionProvider>
+    </CompanionLocale>
+  )
+}
+```
+
+Create the adapter on the client. Start with the [runnable mock session](site/public/en/recipes/core.md), then implement `getSnapshot`, `subscribe` and `dispatch`. The `pageFocus` label describes the current view. Your app decides which context is authorized to leave the page.
+
+## Português
+
+[Abrir a biblioteca em português](https://dravisss.github.io/companion-kit-ui/?lang=pt-BR)
+
+Use EN e PT no cabeçalho ou compartilhe `/?lang=pt-BR#biblioteca`. A preferência fica neste navegador. O aplicativo pode definir o idioma por área com `CompanionLocale`.
+
+**Interfaces React para assistentes dentro do aplicativo e equipes de bots persistentes.** Rode os comandos de instalação acima e abra o endereço indicado pelo Vite. Em `#demos`, experimente o Atlas ou o Deriva. No canal principal, peça `@Relé investigue as falhas` ou `@Nadir prepare a matéria`, respectivamente. São simulações com dados salvos no navegador.
+
+| Quero… | Por onde começar |
+| --- | --- |
+| Usar uma peça no meu app | [Pacotes, registry e estilos](site/public/recipes/react.md) |
+| Alternar entre personagem, HUD e conversa | [Presença e voz](site/public/recipes/presence.md) |
+| Mostrar o que o assistente sabe da página | [Contexto e permissões](site/public/recipes/context.md) |
+| Organizar conversas e delegar trabalho | [Sidebars](site/public/recipes/sidebars.md) e [bots persistentes](site/public/recipes/bots.md) |
+| Acompanhar uma tarefa e pedir aprovação | [Missões](site/public/recipes/missions.md) e [controles](site/public/recipes/controls.md) |
+| Integrar meu agente | [Sessão de exemplo](site/public/recipes/core.md) e [adaptadores](site/public/recipes/adapters.md) |
+
+## Verification
+
+Run `pnpm typecheck`, `pnpm test` and `pnpm build`. With the development site and Chrome available, run `pnpm test:site` and `pnpm test:a11y` to check the catalog.
+
+## License · Licença
+
+The original code, including the mascot code, is licensed under [0BSD](LICENSE). The license does not grant trademark rights. O código original, incluindo o dos mascotes, usa a licença [0BSD](LICENSE). A marca fica fora dessa concessão. [Third-party notices · Créditos de terceiros](site/public/THIRD_PARTY_NOTICES.txt).

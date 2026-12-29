@@ -1,0 +1,28 @@
+{
+  "name": "@companion-kit/core",
+  "version": "0.1.0-beta.1",
+  "private": true,
+  "license": "0BSD",
+  "description": "Typed sessions, events and runtime contracts for AI companions and agent interfaces.",
+  "keywords": [
+    "agents",
+    "ai",
+    "typescript",
+    "runtime",
+    "sessions"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dravisss/companion-kit-ui.git",
+    "directory": "packages/core"
+  },
+  "homepage": "https://github.com/dravisss/companion-kit-ui#readme",
+  "bugs": {
+    "url": "https://github.com/dravisss/companion-kit-ui/issues"
+  },
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "zod": "^4.1.8"
+  }
+}

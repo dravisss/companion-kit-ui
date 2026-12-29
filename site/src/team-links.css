@@ -1,0 +1,129 @@
+.team-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+  margin: 18px 0 28px;
+  border-block: 1px solid var(--line);
+  gap: 0 24px;
+}
+.team-links a {
+  display: flex;
+  align-items: center;
+  padding: 14px 4px;
+  gap: 12px;
+  font: 13px/1.45 var(--body);
+  text-decoration: none;
+  color: #55564d;
+}
+.team-links a:hover strong {
+  color: #a33218;
+}
+.team-links strong {
+  display: block;
+  font: 650 18px/1.4 var(--title);
+  letter-spacing: -0.025em;
+  color: var(--coal);
+}
+.team-links svg {
+  flex: none;
+}
+.team-links a > svg:last-child {
+  margin-left: auto;
+  color: #97371d;
+}
+.site .live-box .sample[data-group="Bots"] {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  width: min(100%, 590px);
+}
+.site .live-box .sample[data-group="Bots"][data-compare] {
+  width: 100%;
+  max-width: 1180px;
+  container-type: inline-size;
+}
+.site .live-box .sample[data-group="Bots"] .kit-arrangement {
+  min-width: 0;
+  width: 100%;
+  align-self: start;
+}
+.team-paths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 13px;
+  padding: 0 4px 14px;
+}
+.team-links .team-paths a {
+  font-weight: 550;
+  gap: 5px;
+  padding: 5px 0;
+  color: var(--coal);
+  font-size: 12px;
+}
+.team-links .team-paths a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.team-app .team-top a.team-lab-entry {
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 550;
+  border: 0;
+  margin: 0;
+  padding: 6px 9px;
+  border-radius: 8px;
+  min-height: 32px;
+}
+.team-app .team-top a.team-lab-entry:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.team-links .team-lab-links {
+  display: flex;
+  gap: 12px;
+  padding: 0 4px 15px;
+}
+.team-links .team-lab-links a {
+  padding: 7px 10px;
+  gap: 6px;
+  background: #e9e8df;
+  color: #332f28;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 7px;
+}
+.team-links .team-lab-links a:hover {
+  background: #dfddd1;
+}
+@media (max-width: 820px) {
+  .team-top .team-lab-entry span {
+    display: none;
+  }
+  .team-app .team-top a.team-lab-entry {
+    padding: 6px;
+  }
+}
+.team-links .team-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  color: inherit;
+  padding: 0 4px 12px;
+  font-size: 12px;
+}
+.team-links .team-sizes span {
+  opacity: 0.8;
+}
+.team-links .team-sizes a {
+  color: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 3px;
+  padding: 6px 0;
+}
+.team-links .team-sizes a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dm-directory .team-links > div:nth-child(2) .team-sizes svg {
+  color: #bcccf2;
+}

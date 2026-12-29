@@ -1,0 +1,145 @@
+.ck-undo {
+  --undo-edge: color-mix(in srgb, currentColor 15%, transparent);
+  font: 14px/1.45 var(--ck-font, system-ui, sans-serif);
+  color: var(--ck-ink, #212222);
+  box-sizing: border-box;
+  container: undobox / inline-size;
+  width: 100%;
+  min-width: 0;
+  background: var(--ck-panel, #fff);
+  padding: clamp(12px, 4%, 20px);
+  border: 1px solid var(--ck-line, #ddd);
+  border-radius: var(--ck-radius, 14px);
+}
+.ck-undo .ck-undo-line,
+.ck-undo .ck-undo-state,
+.ck-undo .ck-undo-delta,
+.ck-undo .ck-undo-line button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ck-undo .ck-undo-line {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ck-undo .ck-undo-content {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  display: grid;
+  gap: 4px;
+  flex: 1 1 150px;
+}
+.ck-undo .ck-undo-state {
+  color: var(--ck-muted, #585e58);
+  font-size: 12px;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.ck-undo .ck-undo-state small {
+  border-inline-start: 1px solid var(--undo-edge);
+  padding-inline-start: 7px;
+  font: inherit;
+}
+.ck-undo .ck-undo-state svg {
+  color: var(--ck-success, #31764f);
+}
+.ck-undo[data-undone="true"] .ck-undo-state svg {
+  color: var(--ck-accent, currentColor);
+}
+.ck-undo[data-conflict="true"] .ck-undo-state svg {
+  color: var(--ck-warning, currentColor);
+}
+.ck-undo .ck-undo-delta > span {
+  font-weight: 550;
+}
+.ck-undo .ck-undo-content strong {
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.ck-undo .ck-undo-delta {
+  font-size: 13px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.ck-undo .ck-undo-delta del {
+  color: var(--ck-muted, #5f655f);
+}
+.ck-undo .ck-undo-line svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.ck-undo .ck-undo-line button {
+  font: 550 13px/1.3 var(--ck-font, system-ui, sans-serif);
+  min-height: 36px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: var(--ck-control-radius, min(8px, var(--ck-radius, 8px)));
+  border: 1px solid var(--undo-edge);
+  background: none;
+  color: inherit;
+}
+.ck-undo .ck-undo-line button:hover {
+  background: var(--ck-soft, #eee);
+}
+.ck-undo .ck-undo-line button:focus-visible {
+  outline: 2px solid var(--ck-accent, #445dc6);
+  outline-offset: 2px;
+}
+.ck-undo[data-presentation="inline"] {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.ck-undo[data-presentation="inline"] .ck-undo-line {
+  gap: 5px;
+}
+.ck-undo[data-presentation="inline"] .ck-undo-state {
+  font-size: 13px;
+  color: inherit;
+}
+.ck-undo[data-presentation="inline"] .ck-undo-line button {
+  padding: 7px;
+  border: 0;
+  font-size: 13px;
+  background: var(--ck-soft, #efefef);
+  color: var(--ck-ink, #171a20);
+}
+.ck-undo[data-presentation="inline"] .ck-undo-content {
+  flex-basis: 100px;
+}
+.ck-undo p[role="alert"] {
+  font-size: 13px;
+  margin: 8px 0 0;
+  color: var(--ck-danger, currentColor);
+}
+
+/* A receipt reads left to right in either direction. Only the ink travels back. */
+@media (prefers-reduced-motion: no-preference) {
+  .ck-undo .ck-undo-line button {
+    transition: background-color var(--ck-fast, 120ms);
+  }
+  .ck-undo .ck-undo-line button[aria-disabled="true"] svg {
+    animation: ck-undo-wait .9s linear infinite;
+  }
+  .ck-undo[data-changed] :is(.ck-undo-delta > span, .ck-undo-delta > svg, .ck-undo-state > svg),
+  .ck-undo[data-changed][data-presentation="inline"] .ck-undo-content strong {
+    animation: ck-undo-forward var(--ck-settle, 200ms) var(--ck-ease-out, ease-out);
+  }
+  .ck-undo[data-changed][data-undone="true"] :is(.ck-undo-delta > span, .ck-undo-delta > svg, .ck-undo-state > svg),
+  .ck-undo[data-changed][data-undone="true"][data-presentation="inline"] .ck-undo-content strong {
+    animation-name: ck-undo-back;
+  }
+  .ck-undo[data-changed] .ck-undo-delta > span { animation-delay: 35ms; animation-fill-mode: backwards; }
+  @keyframes ck-undo-back {
+    from { transform: translateX(6px); opacity: .42; }
+  }
+  @keyframes ck-undo-forward {
+    from { transform: translateX(-6px); opacity: .42; }
+  }
+  @keyframes ck-undo-wait { to { transform: rotate(1turn); } }
+}

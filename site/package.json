@@ -1,0 +1,14 @@
+{
+  "name": "@companion-kit/site",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@companion-kit/core": "workspace:*",
+    "@companion-kit/react": "workspace:*",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.0",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "lucide-react": "^0.577.0",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  }
+}

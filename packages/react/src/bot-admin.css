@@ -1,0 +1,288 @@
+.ck-adm {
+  --ad-paper: var(--ck-panel, #fff);
+  --ad-muted: var(--ck-muted, #636961);
+  --ad-line: var(--ck-line, #dde0dc);
+  --ad-soft: color-mix(in srgb, currentColor 5%, transparent);
+  --ad-corner: var(--ck-control-radius, 8px);
+  --ad-pad: clamp(12px, 4cqi, 22px);
+  background: var(--ad-paper);
+  text-align: left;
+  max-width: 640px;
+  margin-inline: auto;
+}
+.ck-adm
+  :is(
+    header,
+    footer,
+    .ck-adm-subject,
+    .ck-adm-filter,
+    .ck-adm-members label,
+    .ck-adm-rows li,
+    .ck-adm-blocked
+  ) {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.ck-adm > header {
+  justify-content: space-between;
+  padding: 12px var(--ad-pad);
+  border-bottom: 1px solid var(--ad-line);
+}
+.ck-adm h2,
+.ck-adm p,
+.ck-adm fieldset,
+.ck-adm ul {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  border: 0;
+}
+.ck-adm h2 {
+  color: inherit;
+  font: inherit;
+  font-weight: 650;
+  font-size: 16px;
+  letter-spacing: -0.025em;
+}
+.ck-adm button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: inherit;
+  font-weight: 550;
+  font-size: 13px;
+  border-radius: var(--ad-corner);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 8px;
+  min-height: 34px;
+  min-width: 34px;
+  overflow-wrap: normal;
+  line-height: 1.35;
+}
+.ck-adm button:not([type="submit"]):hover {
+  background: var(--ad-soft);
+}
+.ck-adm svg {
+  flex: none;
+}
+.ck-adm-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: var(--ad-pad);
+}
+.ck-adm-body p {
+  line-height: 1.55;
+}
+.ck-adm small,
+.ck-adm p.ck-adm-impact,
+.ck-adm-empty,
+.ck-adm legend span {
+  color: var(--ad-muted);
+  font-size: 13px;
+}
+.ck-adm .ck-adm-empty {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  text-align: center;
+  padding: 32px var(--ad-pad);
+}
+.ck-adm-subject strong {
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.ck-adm .ck-adm-field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.ck-adm .ck-adm-field,
+.ck-adm legend {
+  font-weight: 550;
+  font-size: 13px;
+}
+.ck-adm .ck-adm-field small:empty {
+  display: none;
+}
+.ck-adm .ck-adm-field :is(input, textarea),
+.ck-adm .ck-adm-filter {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  border-radius: var(--ad-corner);
+  background: transparent;
+  border: 1px solid var(--ad-line);
+  color: inherit;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+.ck-adm .ck-adm-field textarea {
+  resize: vertical;
+  min-height: 64px;
+}
+.ck-adm .ck-adm-filter {
+  background: var(--ad-soft);
+  border-color: transparent;
+  color: var(--ad-muted);
+  font-size: 13px;
+}
+.ck-adm .ck-adm-filter input {
+  min-width: 0;
+  flex: 1;
+  color: var(--ck-ink, #202120);
+  font: inherit;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+}
+.ck-adm .ck-adm-filter input::placeholder {
+  color: var(--ad-muted);
+}
+.ck-adm .ck-adm-field :is(input, textarea):focus,
+.ck-adm .ck-adm-filter:focus-within {
+  border-color: var(--ck-accent, #355eb3);
+  box-shadow: 0 0 0 2px
+    color-mix(in srgb, var(--ck-accent, #355eb3) 15%, transparent);
+}
+.ck-adm .ck-adm-field :is(input, textarea):focus,
+.ck-adm .ck-adm-filter input:focus {
+  outline: none;
+}
+.ck-adm legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+.ck-adm legend span {
+  font-weight: 400;
+  margin-left: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.ck-adm-members,
+.ck-adm-rows {
+  max-height: min(360px, 43dvh);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ck-adm .ck-adm-members label,
+.ck-adm .ck-adm-rows li {
+  padding: 9px 5px;
+  gap: 8px;
+}
+.ck-adm .ck-adm-members label {
+  cursor: pointer;
+  border-radius: var(--ad-corner);
+}
+.ck-adm .ck-adm-members label:hover,
+.ck-adm .ck-adm-members label:focus-within {
+  background: var(--ad-soft);
+}
+.ck-adm .ck-adm-rows li + li {
+  border-top: 1px solid var(--ad-line);
+}
+.ck-adm .ck-adm-members label > span:nth-last-child(2),
+.ck-adm .ck-adm-rows li > span {
+  flex: 1;
+  min-width: 0;
+}
+.ck-adm .ck-adm-members small,
+.ck-adm .ck-adm-rows small {
+  display: block;
+  font-size: 12px;
+}
+.ck-adm .ck-adm-members input {
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  border: 1px solid color-mix(in srgb, var(--ad-muted) 64%, transparent);
+  background: transparent;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  margin: 5px;
+  cursor: pointer;
+}
+.ck-adm .ck-adm-members input:checked {
+  border-color: transparent;
+  background: var(--ck-ink, #202120);
+}
+.ck-adm .ck-adm-members input:checked::before {
+  content: "";
+  width: 8px;
+  height: 4px;
+  border-left: 1.7px solid var(--ad-paper);
+  border-bottom: 1.7px solid var(--ad-paper);
+  transform: translateY(-1px) rotate(-45deg);
+}
+@media (forced-colors: active) {
+  .ck-adm .ck-adm-members input {
+    appearance: auto;
+  }
+  .ck-adm .ck-adm-members input:checked::before {
+    content: none;
+  }
+}
+.ck-adm footer {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px var(--ad-pad);
+  border-top: 1px solid var(--ad-line);
+}
+.ck-adm footer button {
+  padding: 9px 13px;
+}
+.ck-adm button[type="submit"] {
+  color: var(--ad-paper);
+  background: var(--ck-ink, #202120);
+}
+.ck-adm button[type="submit"][data-danger="true"] {
+  background: #ac342a;
+  color: white;
+}
+.ck-adm button[type="submit"]:not(:disabled):hover {
+  filter: brightness(1.12);
+}
+.ck-adm .ck-adm-remove:hover,
+.ck-adm p.ck-adm-blocked {
+  background: color-mix(in srgb, #d95238 11%, transparent);
+}
+.ck-adm p.ck-adm-blocked {
+  padding: 12px;
+  border-radius: var(--ad-corner);
+  align-items: flex-start;
+  font-size: 13px;
+}
+.ck-adm p.ck-adm-blocked svg {
+  margin-top: 2px;
+}
+.ck-adm button:disabled {
+  opacity: 0.48;
+}
+@container (max-width: 345px) {
+  .ck-adm .ck-adm-rows button span {
+    display: none;
+  }
+  .ck-adm footer button {
+    padding-inline: 9px;
+  }
+}
+@container (max-width: 265px) {
+  .ck-adm footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  .ck-adm .ck-adm-rows li {
+    gap: 4px;
+  }
+}

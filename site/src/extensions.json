@@ -1,0 +1,326 @@
+[
+  {
+    "name": "Companion HUD",
+    "family": "Surfaces",
+    "slug": "companion-hud",
+    "test": "Arraste o visor, use as setas para ajustar a posição e expanda para decidir sem interromper o trabalho."
+  },
+  {
+    "name": "Presence Dock",
+    "family": "Surfaces",
+    "slug": "presence-dock",
+    "test": "Mova o personagem, revele os atalhos por foco ou toque e abra uma pergunta sobre o item selecionado."
+  },
+  {
+    "name": "Mission Map",
+    "family": "Orchestration",
+    "slug": "mission-map",
+    "test": "Alterne entre árvore, quadro e lista. Abra uma tarefa, mude seu estado e confira o progresso do objetivo."
+  },
+  {
+    "name": "Goal Card",
+    "family": "Missions",
+    "slug": "goal-card",
+    "test": "Abra os critérios de conclusão e confira as tarefas que aguardam uma decisão."
+  },
+  {
+    "name": "Clarification Card",
+    "family": "Conversation",
+    "slug": "clarification-card",
+    "test": "Escolha uma resposta sugerida ou escreva a sua. Refaça a escolha para comparar os caminhos."
+  },
+  {
+    "name": "Recovery Card",
+    "family": "Conversation",
+    "slug": "recovery-card",
+    "test": "Simule uma nova tentativa e observe a confirmação da retomada."
+  },
+  {
+    "name": "Undo Action",
+    "slug": "undo-action",
+    "family": "Conversation",
+    "test": "Desfaça a mudança de horário e refaça o agendamento. Compare o recibo com o aviso em linha."
+  },
+  {
+    "name": "Dependency Map",
+    "slug": "dependency-map",
+    "family": "Missions",
+    "test": "Selecione a etapa bloqueada. Siga a ligação até a tarefa anterior e conclua o que falta."
+  },
+  {
+    "name": "Message Revision",
+    "slug": "message-revision",
+    "family": "Conversation",
+    "test": "Edite a pergunta e reenvie. Use as setas para conferir a versão anterior."
+  },
+  {
+    "name": "Response Comparison",
+    "slug": "response-comparison",
+    "family": "Conversation",
+    "test": "Alterne entre colunas e pilha. Escolha uma resposta e experimente mudar de ideia."
+  },
+  {
+    "name": "Context Indicator",
+    "slug": "context-indicator",
+    "family": "Governance",
+    "test": "Troque a página do caderno. Abra o indicador para conferir o título e o trecho em foco."
+  },
+  {
+    "name": "Context Controls",
+    "slug": "context-controls",
+    "family": "Governance",
+    "test": "Fixe o contexto, troque a página e confira qual título permanece. Volte a acompanhar a página e teste a pausa."
+  },
+  {
+    "name": "Context Meter",
+    "slug": "context-meter",
+    "family": "Governance",
+    "test": "Abra a composição do uso e compare as apresentações em barra, anel e indicador compacto."
+  },
+  {
+    "name": "History Sidebar",
+    "family": "Sidebars",
+    "slug": "history-sidebar",
+    "test": "Fixe uma conversa de ontem. Encontre o horário na cronologia e abra a conversa em Fixadas."
+  },
+  {
+    "name": "Project Sidebar",
+    "family": "Sidebars",
+    "slug": "project-sidebar",
+    "test": "Abra uma pasta, confira o portfólio e selecione uma célula na matriz para ver as conversas correspondentes."
+  },
+  {
+    "name": "Priority Sidebar",
+    "family": "Sidebars",
+    "slug": "priority-sidebar",
+    "test": "Na fila, leve uma conversa ao topo e abra Foco para começar por ela."
+  },
+  {
+    "name": "Bot Sidebar",
+    "family": "Sidebars",
+    "slug": "bot-sidebar",
+    "test": "Em Equipe, escolha Lume. Em Canais, abra campo para ver quem participa. Em Entrada, procure a mesma conversa."
+  },
+  {
+    "name": "Bot Directory",
+    "family": "Bots",
+    "slug": "bot-directory",
+    "test": "Busque uma habilidade e escolha quem pode ajudar."
+  },
+  {
+    "name": "Bot Creator",
+    "family": "Bots",
+    "slug": "bot-creator",
+    "test": "Crie um agente, defina instruções e confira a prévia antes de salvar."
+  },
+  {
+    "name": "Bot Workspace Nav",
+    "family": "Bots",
+    "slug": "bot-workspace-nav",
+    "test": "Alterne entre salas e privados. Filtre as conversas e recolha a navegação."
+  },
+  {
+    "name": "Bot Profile",
+    "family": "Bots",
+    "slug": "bot-profile",
+    "test": "Edite as instruções, consulte uma memória e troque de bot."
+  },
+  {
+    "name": "Bot Presence",
+    "family": "Bots",
+    "slug": "bot-presence",
+    "test": "Compare as atividades e selecione outro agente."
+  },
+  {
+    "name": "Bot Conversation",
+    "family": "Bots",
+    "slug": "bot-conversation",
+    "test": "Deixe um rascunho, troque de bot e volte ao primeiro."
+  },
+  {
+    "name": "Bot Channels",
+    "family": "Bots",
+    "slug": "bot-channels",
+    "test": "Escolha um canal, mencione um membro e confira a autoria da resposta."
+  },
+  {
+    "name": "Bot Inbox",
+    "family": "Bots",
+    "slug": "bot-inbox",
+    "test": "Leia um aviso, altere seu estado e filtre as pendências."
+  },
+  {
+    "name": "Bot Handoff",
+    "family": "Bots",
+    "slug": "bot-handoff",
+    "test": "Consulte um colega ou transfira a tarefa sem sair da mensagem."
+  },
+  {
+    "name": "Bot Routines",
+    "family": "Bots",
+    "slug": "bot-routines",
+    "test": "Pause uma rotina, retome e execute uma vez."
+  },
+  {
+    "name": "Bot Memory",
+    "family": "Bots",
+    "slug": "bot-memory",
+    "test": "Encontre uma preferência e altere a memória deste agente."
+  },
+  {
+    "name": "Bot Autonomy",
+    "family": "Bots",
+    "slug": "bot-autonomy",
+    "test": "Compare os limites de ação e mude a política de um bot."
+  },
+  {
+    "name": "Bot Rail",
+    "family": "Bots",
+    "slug": "bot-rail",
+    "test": "Escolha outro bot e compare o estado ativo."
+  },
+  {
+    "name": "Bot Switcher",
+    "family": "Bots",
+    "slug": "bot-switcher",
+    "test": "Busque pelo nome ou escolha um atalho."
+  },
+  {
+    "name": "Bot Conversation List",
+    "family": "Bots",
+    "slug": "bot-conversation-list",
+    "test": "Compare as prioridades e abra uma conversa."
+  },
+  {
+    "name": "Bot Identity Card",
+    "family": "Bots",
+    "slug": "bot-identity-card",
+    "test": "Consulte o perfil antes de iniciar a conversa."
+  },
+  {
+    "name": "Bot Connections",
+    "family": "Bots",
+    "slug": "bot-connections",
+    "test": "Compare as conexões e seus níveis de acesso."
+  },
+  {
+    "name": "Bot Assignment",
+    "family": "Bots",
+    "slug": "bot-assignment",
+    "test": "Escolha uma tarefa e mude o responsável."
+  },
+  {
+    "name": "Bot Activity Stream",
+    "family": "Bots",
+    "slug": "bot-activity-stream",
+    "test": "Inspecione o resultado de uma atividade."
+  },
+  {
+    "name": "Bot Work Queue",
+    "family": "Bots",
+    "slug": "bot-work-queue",
+    "test": "Explore o trabalho de cada bot e altere uma etapa."
+  },
+  {
+    "name": "Bot Briefing",
+    "family": "Bots",
+    "slug": "bot-briefing",
+    "test": "Abra a pendência mais importante."
+  },
+  {
+    "name": "Bot Deliverables",
+    "family": "Bots",
+    "slug": "bot-deliverables",
+    "test": "Abra um documento e compare as entregas."
+  },
+  {
+    "name": "Bot Collaboration",
+    "family": "Bots",
+    "slug": "bot-collaboration",
+    "test": "Explore a participação de cada agente."
+  },
+  {
+    "name": "Bot Memory Capture",
+    "family": "Bots",
+    "slug": "bot-memory-capture",
+    "test": "Confira a origem e decida se o bot deve lembrar."
+  },
+  {
+    "name": "Bot Permission Matrix",
+    "family": "Bots",
+    "slug": "bot-permission-matrix",
+    "test": "Mude uma permissão e confira o efeito na matriz."
+  },
+  {
+    "name": "Bot Routine Timeline",
+    "family": "Bots",
+    "slug": "bot-routine-timeline",
+    "test": "Abra um resultado anterior e localize o próximo evento."
+  },
+  {
+    "name": "Bot Intervention",
+    "family": "Bots",
+    "slug": "bot-intervention",
+    "test": "Pause, revise a instrução e retome."
+  },
+  {
+    "name": "Bot Takeover",
+    "family": "Bots",
+    "slug": "bot-takeover",
+    "test": "Confira o trecho da autorização e devolva a tarefa ao bot."
+  },
+  {
+    "name": "Bot Template Picker",
+    "family": "Bots",
+    "slug": "bot-template-picker",
+    "test": "Busque uma habilidade e confira as instruções do modelo."
+  },
+  {
+    "name": "Bot Resume Stack",
+    "family": "Bots",
+    "slug": "bot-resume-stack",
+    "test": "Compare os pontos de parada e encaminhe a tarefa a um colega."
+  },
+  {
+    "name": "Bot Admin",
+    "family": "Bots",
+    "slug": "bot-admin",
+    "test": "Edite os participantes do canal, duplique um perfil e restaure uma conversa arquivada."
+  },
+  {
+    "name": "Bot Coordination",
+    "family": "Bots",
+    "slug": "bot-coordination",
+    "test": "Escolha a liderança e acompanhe uma revisão até a aprovação."
+  },
+  {
+    "name": "Workspace Sidebar",
+    "family": "Sidebars",
+    "slug": "workspace-sidebar",
+    "test": "Crie uma seção, fixe um bot e arraste uma conversa. Compare as seis organizações."
+  },
+  {
+    "name": "Bot Decision",
+    "family": "Bots",
+    "slug": "bot-decision",
+    "test": "Confira a versão, altere o texto e aprove ou adie a decisão."
+  },
+  {
+    "name": "Artifact Diff",
+    "family": "Bots",
+    "slug": "artifact-diff",
+    "test": "Compare as redações, abra Editar e ajuste o trecho."
+  },
+  {
+    "name": "Workspace Panel",
+    "family": "Bots",
+    "slug": "workspace-panel",
+    "test": "Abra uma matéria, compare as versões e edite a proposta sem sair do painel."
+  },
+  {
+    "name": "Workspace Actions",
+    "family": "Bots",
+    "slug": "workspace-actions",
+    "test": "Alterne entre menu e painel. Escolha uma ação para conferir o destino selecionado."
+  }
+]

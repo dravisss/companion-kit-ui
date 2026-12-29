@@ -1,0 +1,274 @@
+.dm main.dm-open:has(.play-demo) {
+  max-width: 1550px;
+  width: 95%;
+  padding: 14px 0 20px;
+}
+.dm-open:has(.play-demo) > h1 {
+  font-size: clamp(25px, 3vw, 38px);
+  margin: 8px 0 15px;
+}
+.play-demo {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fffefa;
+}
+.play-demo .xp-scene {
+  height: clamp(520px, calc(100dvh - 285px), 1000px);
+  background: #eeeee8;
+}
+.play-tools,
+.play-next,
+.play-tools > div:not(.shared-focus),
+.play-demo :is(.play-next, .play-tools) button:not(.ck-cui-trigger) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.play-tools,
+.play-next {
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.play-tools strong {
+  margin-right: 6px;
+}
+.play-tools > span,
+.play-next span {
+  font-size: 13px;
+  color: #55594e;
+  margin-right: auto;
+}
+.play-next span {
+  max-width: min(320px, 100%);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.play-demo :is(.play-next, .play-tools) button:not(.ck-cui-trigger) {
+  font: 550 13px var(--body);
+  color: #393931;
+  border: 0;
+  background: transparent;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.play-demo :is(.play-next, .play-tools) button:not(.ck-cui-trigger):hover,
+.play-tools button[aria-pressed="true"] {
+  background: #ecebe5;
+}
+.play-tools svg,
+.play-next svg {
+  width: 16px;
+  height: 16px;
+}
+.play-next {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.play-demo .xp-scene[data-host="mobile"] {
+  max-width: none;
+}
+.play-demo .xp-scene[data-host="mobile"] .gh-mobile {
+  max-width: 390px;
+  margin: auto;
+}
+@media (min-width: 970px) {
+  .play-demo .xp-scene[data-host="mobile"][data-presence="sidebar"] .xp-host {
+    margin-right: 410px;
+  }
+}
+@media (max-width: 600px) {
+  .play-tools {
+    padding: 6px;
+    gap: 3px;
+  }
+  .play-tools strong {
+    display: none;
+  }
+  .play-tools > span {
+    padding-left: 6px;
+  }
+  .play-tools > div {
+    gap: 1px;
+  }
+  .play-demo .play-tools button:not(.ck-cui-trigger) {
+    font-size: 12px;
+    gap: 4px;
+    padding: 7px 5px;
+  }
+  .play-demo .xp-scene {
+    height: max(475px, calc(100dvh - 244px));
+  }
+  .play-next span {
+    flex-basis: 100%;
+  }
+}
+.play-demo .ck-s-side > .ck-s-bar {
+  display: none;
+}
+.play-demo .xp-scene[data-presence="sidebar"] .xp-layer {
+  border-left: 1px solid var(--line);
+}
+.play-demo .xp-scene[data-presence="sidebar"] .ck-s-side {
+  box-shadow: none;
+}
+.play-demo .play-tools button[aria-pressed="true"] {
+  background: #e9e8e1;
+}
+.play-demo .xp-scene[data-presence="workspace"] .xp-layer {
+  pointer-events: auto;
+}
+@media (max-width: 600px) {
+  .play-demo .xp-scene[data-presence="sidebar"] {
+    height: max(565px, calc(100dvh - 248px));
+  }
+  .play-demo .xp-scene[data-presence="sidebar"] .xp-layer {
+    border-left: none;
+  }
+}
+@media (min-width: 970px) {
+  .play-demo
+    .xp-scene[data-host="canvas"]:has(.ck-hud[data-expanded="true"])
+    .gh-scrollmap {
+    padding-inline-end: 405px;
+  }
+}
+.play-demo .xp-scene[data-host="ide"] .ck-r-question p {
+  white-space: pre-wrap;
+  font:
+    12px/1.45 ui-monospace,
+    monospace;
+}
+.dm .dm-open:has(.play-session) > h1 {
+  margin-bottom: 7px;
+}
+.play-goal {
+  margin: 0 0 14px;
+  font-size: 16px;
+  color: #53554d;
+  text-wrap: pretty;
+}
+.play-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+.play-ask strong {
+  font: 600 13px var(--body);
+  margin-right: 5px;
+}
+.play-ask button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #d8d6ca;
+  border-radius: 10px;
+  background: #fffefa;
+  color: #34332b;
+  font: 500 14px/1.35 var(--body);
+  text-align: left;
+  padding: 8px 11px;
+  cursor: pointer;
+}
+.play-ask svg {
+  flex: none;
+  color: #a73717;
+}
+.play-ask button:hover:enabled {
+  background: #f9ece1;
+  border-color: #d8bba7;
+}
+.play-ask button:disabled {
+  color: #696960;
+  cursor: wait;
+}
+.dm-feature .dm-example {
+  color: #91351a;
+  font-size: 15px;
+  margin-top: 10px;
+}
+@media (max-width: 720px) {
+  .play-ask {
+    display: grid;
+  }
+  .play-ask button {
+    justify-content: space-between;
+    min-height: 42px;
+  }
+  .play-goal {
+    font-size: 15px;
+  }
+}
+
+.play-tools > .shared-focus {
+  display: flex;
+  max-width: min(25vw, 250px);
+}
+@media (max-width: 969px) {
+  .play-tools > .shared-focus {max-width: min(49%, 230px);}
+}
+@media (max-width: 600px) {
+  .play-tools > .shared-focus {flex: 1 1 120px;max-width: 100%;}
+  .play-tools > span[role=status]:empty {display:none}
+}
+.play-ask button { min-width:0; max-width:100%;overflow-wrap:anywhere; }
+
+/* Reserve the visible desk for the app. Long prompts grow their own row. */
+@media (min-width: 970px) {
+  .dm main.dm-open:has(.play-session) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(340px, 38%);
+    grid-template-rows: auto auto auto minmax(420px, 1fr) 0;
+    column-gap: clamp(24px, 4vw, 64px);
+    height: min(1320px, calc(100dvh - 78px));
+    padding-block: 8px 12px;
+  }
+  .dm-open:has(.play-session) > :is(.dm-way, footer), .play-demo { grid-column: 1 / -1; }
+  .dm .dm-open:has(.play-session) > h1 {
+    margin: 6px 0;
+    align-self: end;
+    font-size: clamp(28px, 2.8vw, 38px);
+  }
+  .play-session { display: contents; }
+  .play-goal { grid-column: 1; font-size: 15px; max-width: 66ch; margin-bottom: 16px; }
+  .play-ask {
+    grid-column: 2;
+    grid-row: 2 / 4;
+    display: grid;
+    gap: 0;
+    align-self: center;
+    margin-bottom: 12px;
+  }
+  .play-ask strong { color: #64645b; margin: 0 8px 3px; font-size: 12px; }
+  .play-ask button {
+    justify-content: space-between;
+    background: transparent;
+    border: none;
+    font-size: 13px;
+    padding: 6px 8px;
+    border-radius: 6px;
+    min-height: 30px;
+  }
+  .play-ask button + button { border-top: 1px solid var(--line); border-radius: 0; }
+  .play-demo {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+    grid-row: 4;
+    min-height: 0;
+    border-radius: 12px;
+  }
+  .play-demo .xp-scene { width: 100%; height: 100%; min-height: 0; }
+  .dm-open:has(.play-session) > footer { align-self: start; }
+  .play-tools, .play-next { padding: 6px 12px; }
+}
+.play-demo .xp-scene[data-presence="sidebar"][data-host="ide"] .xp-layer {
+  border-color: #384051;
+  background: #1e2632;
+}

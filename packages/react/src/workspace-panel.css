@@ -1,0 +1,87 @@
+.ck-workspace-panel {
+  background: var(--ck-panel, #fff);
+  color: var(--ck-ink, inherit);
+  font: 14px/1.45 var(--ck-font, system-ui);
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.ck-workspace-paper {
+  padding: 18px;
+}
+.ck-workspace-paper h3 {
+  margin: 0 0 14px;
+}
+.ck-workspace-paper > button {
+  font: inherit;
+  color: inherit;
+  background: var(--ck-soft);
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  margin-top: 14px;
+}
+.ck-workspace-panel > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--ck-panel);
+  border-bottom: 1px solid var(--ck-line);
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.ck-workspace-panel > header button,
+.ck-workspace-files button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 9px;
+  padding: 8px;
+  cursor: pointer;
+  text-align: left;
+}
+.ck-workspace-panel > header button:hover,
+.ck-workspace-files button:hover {
+  background: var(--ck-soft);
+}
+.ck-workspace-files {
+  padding: 0 12px 20px;
+}
+.ck-workspace-files button {
+  width: 100%;
+  font-size: 14px;
+  font-weight: 550;
+  gap: 12px;
+  padding-block: 12px;
+}
+.ck-workspace-files button span {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.ck-workspace-files svg {
+  flex: none;
+  color: var(--ck-muted);
+}
+.ck-workspace-files small {
+  display: block;
+  font-size: 12px;
+  color: var(--ck-muted);
+  margin-top: 4px;
+  font-weight: 400;
+}
+.ck-workspace-files h3 {
+  font-size: 12px;
+  color: var(--ck-muted);
+  font-weight: 600;
+  margin: 22px 8px 6px;
+}

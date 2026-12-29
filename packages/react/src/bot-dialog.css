@@ -1,0 +1,1784 @@
+.ck-bd {
+  --bd-muted: var(--ck-muted, #616464);
+  --bd-rule: var(--ck-line, #dddfde);
+  --bd-soft: var(--ck-soft, #f0f1ef);
+  --bd-paper: var(--ck-panel, white);
+  --bd-tint: color-mix(in srgb, var(--ck-accent, #2f54bf) 8%, var(--bd-paper));
+  --bd-highlight: color-mix(
+    in srgb,
+    var(--ck-accent, #2f54bf) 74%,
+    var(--ck-ink, #202120)
+  );
+  --bd-copper: #944016;
+  --bd-indigo: #3c4da4;
+  --bd-teal: #106755;
+  --bd-bot-wash: 5%;
+  --bd-gutter: clamp(12px, 4cqi, 22px);
+}
+[data-ck-skin="midnight"] .ck-bd {
+  --bd-copper: #ffb588;
+  --bd-indigo: #aebeff;
+  --bd-teal: #81dbc8;
+  --bd-bot-wash: 8%;
+}
+.ck-bd-body {
+  display: flex;
+  flex-direction: column;
+  height: var(--ck-dialog-height, 582px);
+  min-height: 375px;
+  background: var(--bd-paper);
+  box-shadow: inset 0 0 0 1px var(--bd-rule);
+  border-radius: var(--ck-radius, 14px);
+}
+.ck-bd[data-embedded="true"] .ck-bd-body {
+  box-shadow: none;
+  border-radius: 0;
+}
+.ck-bd-subject {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.ck-bd-subject > div {
+  min-width: 0;
+}
+.ck-bd-subject strong {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+}
+.ck-bd-subject small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--bd-muted);
+  font-size: 12px;
+}
+.ck-bd-subject svg {
+  flex: none;
+}
+.ck-bd-about[hidden] {
+  display: none;
+}
+.ck-bd[data-embedded="true"][data-shared="true"] .ck-bd-head {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+.ck-bd[data-embedded="true"][data-shared="true"] .ck-bd-about {
+  padding: 4px 12px 8px;
+  border-bottom: 1px solid var(--bd-rule);
+}
+.ck-bd[data-embedded="true"] .ck-bd-scroll {
+  padding-inline: 12px;
+}
+.ck-bd[data-embedded="true"] .ck-bd-writer {
+  padding-inline: 8px;
+}
+.ck-bd[data-embedded="true"] .ck-bd-head {
+  padding-inline: 10px;
+}
+.ck-bd .ck-bd-subject small {
+  line-height: 1.4;
+}
+.ck-bd .ck-bd-log {
+  min-width: 0;
+}
+.ck-bd-head,
+.ck-bd-nav,
+.ck-bd-about,
+.ck-bd-members,
+.ck-bd-by,
+.ck-bd-find {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.ck-bd-head {
+  padding: 10px 12px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--bd-rule);
+}
+.ck-bd-head > strong {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  padding-inline: 4px;
+}
+.ck-bd-nav {
+  gap: 3px;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 3px;
+  margin: -3px;
+}
+.ck-bd-nav button,
+.ck-bd-members button,
+.ck-bd-icon-button,
+.ck-bd-latest {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  min-height: 34px;
+  background: transparent;
+  border: none;
+  color: var(--bd-muted);
+  border-radius: var(--ck-control-radius, 9px);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 540;
+}
+.ck-bd-nav button {
+  flex: none;
+  max-width: 100%;
+}
+.ck-bd-nav button span,
+.ck-bd-head .ck-p-trigger span,
+.ck-bd-writer .ck-p-trigger span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ck-bd-nav i {
+  width: 5px;
+  height: 5px;
+  border-radius: 100%;
+  background: var(--bd-highlight);
+}
+.ck-bd-icon-button {
+  flex: none;
+  width: 34px;
+  padding: 0;
+}
+.ck-bd-nav button:hover,
+.ck-bd-icon-button:hover,
+.ck-bd-members button:hover {
+  background: var(--bd-soft);
+  color: var(--ck-ink, #202120);
+}
+.ck-bd-nav button[aria-pressed="true"],
+.ck-bd-icon-button[aria-expanded="true"] {
+  background: var(--bd-soft);
+  color: var(--ck-ink, #202120);
+  font-weight: 650;
+}
+.ck-bd-about,
+.ck-bd-find {
+  padding: 8px var(--bd-gutter);
+  color: var(--bd-muted);
+  font-size: 12px;
+  min-height: 40px;
+}
+.ck-bd-about > svg,
+.ck-bd-nav svg {
+  flex: none;
+}
+.ck-bd-about > span {
+  min-width: 0;
+}
+.ck-bd-members {
+  gap: 3px;
+  margin-left: auto;
+  flex: none;
+  max-width: 46%;
+  overflow: auto;
+  scrollbar-width: thin;
+  padding: 3px;
+  margin-block: -3px;
+}
+.ck-bd-members button {
+  flex: none;
+  min-height: 30px;
+  width: 30px;
+  border-radius: 50%;
+  padding: 0;
+}
+.ck-bd-members button[aria-pressed="true"] {
+  background: color-mix(
+    in srgb,
+    var(--ck-accent, #2f54bf) 16%,
+    var(--bd-paper)
+  );
+  border-radius: 9px;
+}
+.ck-bd-find {
+  background: var(--bd-soft);
+}
+.ck-bd-find input {
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  min-width: 0;
+  flex: 1;
+  color: var(--ck-ink, #202120);
+}
+.ck-bd-find input:focus-visible {
+  outline: none;
+}
+.ck-bd-find:focus-within {
+  box-shadow: inset 3px 0 var(--bd-highlight);
+}
+.ck-bd-log {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+.ck-bd-scroll {
+  height: 100%;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 10px var(--bd-gutter) 16px;
+}
+
+.ck-bd-scroll:focus-visible {
+  outline: 2px solid var(--bd-highlight);
+  outline-offset: -2px;
+}
+.ck-bd-scroll article {
+  line-height: 1.48;
+  border-radius: 9px;
+  --bd-author: var(--bd-highlight);
+  transition: background-color 0.3s ease;
+}
+/* Names use the companions’ ink colors even inside a monochrome host. */
+.ck-bd-scroll [data-tone="0"] {
+  --bd-author: var(--bd-copper);
+}
+.ck-bd-scroll [data-tone="1"] {
+  --bd-author: var(--bd-indigo);
+}
+.ck-bd-scroll [data-tone="2"] {
+  --bd-author: var(--bd-teal);
+}
+.ck-bd-scroll [data-tone="-1"] {
+  --bd-author: var(--ck-ink, #202120);
+}
+.ck-bd-scroll article[data-marked="true"] {
+  background: var(--bd-tint);
+}
+.ck-bd-turn {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+}
+.ck-bd-message {
+  min-width: 0;
+  max-width: min(58ch, 90%);
+  padding: 6px 10px 8px;
+  background: color-mix(
+    in srgb,
+    var(--bd-author) var(--bd-bot-wash),
+    var(--bd-paper)
+  );
+  border-radius: 3px 14px 14px;
+}
+.ck-bd-icon {
+  margin-top: 3px;
+}
+.ck-bd-turn .ck-bd-message {
+  font-size: 13.5px;
+}
+.ck-bd-turn .ck-bd-by strong {
+  color: var(--bd-author);
+}
+.ck-bd-scroll article[data-mine="true"] .ck-bd-turn {
+  flex-direction: row-reverse;
+}
+.ck-bd-scroll article[data-mine="true"] .ck-bd-message {
+  background: color-mix(
+    in srgb,
+    var(--ck-accent, #2f54bf) 15%,
+    var(--bd-paper)
+  );
+  border-radius: 14px 14px 3px 14px;
+}
+.ck-bd[data-presentation="full"]
+  .ck-bd-scroll
+  article[data-mine="true"]
+  .ck-bd-message {
+  max-width: min(52ch, 78%);
+  padding: 8px 13px 10px;
+  font-weight: 490;
+}
+.ck-bd[data-presentation="full"]
+  .ck-bd-scroll
+  article[data-mine="true"]
+  .ck-bd-by {
+  justify-content: flex-end;
+}
+.ck-bd .ck-bd-message {
+  --bd-muted: color-mix(
+    in srgb,
+    var(--ck-muted, #616464) 70%,
+    var(--ck-ink, #202120)
+  );
+}
+.ck-bd-scroll article[data-mine="true"] .ck-bd-by strong {
+  color: inherit;
+}
+.ck-bd-scroll article + article {
+  margin-top: 11px;
+}
+.ck-bd-scroll article[data-grouped="true"] {
+  margin-top: 5px;
+}
+.ck-bd-scroll article[data-grouped="true"][data-mine="false"] {
+  padding-left: 37px;
+}
+.ck-bd-icon {
+  width: 30px;
+  flex: none;
+  text-align: center;
+}
+.ck-bd-by {
+  font-size: 12px;
+  gap: 9px;
+  margin-bottom: 2px;
+}
+.ck-bd-by strong {
+  font-weight: 660;
+}
+.ck-bd-by small {
+  font-size: 11px;
+  color: var(--bd-muted);
+  font-variant-numeric: tabular-nums;
+}
+.ck-bd-scroll p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.ck-bd-scroll p b {
+  color: var(--bd-author);
+  font-weight: 620;
+}
+.ck-bd .ck-bd-note {
+  color: var(--bd-muted);
+  font-size: 13px;
+  padding: 14px var(--bd-gutter);
+  margin: 0;
+}
+.ck-bd-latest {
+  position: absolute;
+  bottom: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 18px;
+  color: inherit;
+  border: 1px solid var(--bd-rule);
+  background: var(--bd-paper);
+  box-shadow: 0 3px 8px #0001;
+}
+.ck-bd-writer {
+  padding: 6px 12px 12px;
+}
+.ck-bd-writer .ck-composer textarea {
+  min-height: 38px;
+  max-height: 100px;
+  padding: 6px;
+}
+.ck-bd-writer
+  .ck-composer
+  .ck-composer-tools
+  > button.ck-p-trigger:not(.ck-send) {
+  width: auto;
+  flex: 0 1 auto;
+  box-shadow: none;
+  max-width: 70%;
+  gap: 3px;
+  color: var(--bd-highlight);
+  font-size: 13px;
+}
+.ck-bd-writer .ck-composer-tools small {
+  color: var(--bd-muted);
+  white-space: nowrap;
+  margin-inline: 5px;
+  font-size: 11px;
+}
+.ck-bd[data-presentation="compact"] .ck-bd-body {
+  height: var(--ck-dialog-height, 492px);
+}
+.ck-bd[data-presentation="compact"] .ck-bd-head {
+  padding: 7px 10px;
+}
+.ck-bd[data-presentation="compact"] .ck-bd-icon {
+  display: none;
+}
+@container (max-width:395px) {
+  .ck-bd-head {
+    padding: 8px;
+    gap: 4px;
+  }
+  .ck-bd-nav button {
+    font-size: 12px;
+    padding: 4px 7px;
+    gap: 3px;
+  }
+  .ck-bd[data-shared="false"] .ck-bd-nav button {
+    flex-direction: column;
+    min-width: 55px;
+    gap: 0;
+  }
+  .ck-bd-writer {
+    padding: 6px 8px 8px;
+  }
+  .ck-bd-scroll article {
+    font-size: 13px;
+  }
+}
+
+.ck-bd-writer .ck-composer {
+  padding: 7px;
+}
+.ck-bd .ck-bd-index,
+.ck-bd .ck-bd-index button,
+.ck-bd .ck-bd-event,
+.ck-bd-file summary,
+.ck-bd .ck-bd-reply,
+.ck-bd-replying {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ck-bd .ck-bd-index button,
+.ck-bd .ck-bd-reply,
+.ck-bd .ck-bd-quote {
+  font: inherit;
+  color: var(--bd-muted);
+  border: none;
+  padding: 5px;
+  background: none;
+}
+.ck-bd .ck-bd-reply {
+  opacity: 0;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  border-radius: 7px;
+  transition: opacity 120ms;
+}
+.ck-bd-turn:hover .ck-bd-reply,
+.ck-bd-turn:focus-within .ck-bd-reply {
+  opacity: 1;
+}
+.ck-bd .ck-bd-reply:hover,
+.ck-bd .ck-bd-index button:hover {
+  background: var(--bd-soft);
+}
+.ck-bd .ck-bd-quote {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: var(--bd-muted);
+  border-left: 2px solid var(--bd-author);
+  padding: 1px 7px;
+  font-size: 12px;
+  margin: 2px 0 6px;
+}
+.ck-bd .ck-bd-quote:not(:disabled):hover {
+  color: inherit;
+}
+.ck-bd .ck-bd-quote strong {
+  color: var(--bd-author);
+  display: block;
+  font-size: 11px;
+}
+.ck-bd .ck-bd-quote span,
+.ck-bd-replying > span {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ck-bd-event {
+  font-size: 11.5px;
+  justify-content: center;
+  color: var(--bd-muted);
+  margin: 10px auto;
+  flex-wrap: wrap;
+}
+.ck-bd-event strong {
+  font-size: 12px;
+}
+.ck-bd-event svg,
+.ck-bd-file summary svg,
+.ck-bd-index svg,
+.ck-bd-replying svg {
+  flex: none;
+}
+.ck-bd-file {
+  margin-top: 5px;
+  font-size: 13px;
+}
+.ck-bd-file summary {
+  list-style: none;
+  font-weight: 590;
+  color: var(--bd-highlight);
+  padding-block: 4px;
+}
+.ck-bd-file summary:hover span {
+  text-decoration: underline;
+}
+.ck-bd-file summary::-webkit-details-marker {
+  display: none;
+}
+.ck-bd-file[open] summary svg:last-child {
+  transform: rotate(90deg);
+}
+.ck-bd-file[open] p {
+  background: var(--bd-paper);
+  padding: 12px;
+  border-radius: 8px;
+  line-height: 1.65;
+  max-height: min(35vh, 230px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.ck-bd .ck-bd-index {
+  padding-inline: var(--bd-gutter);
+  gap: 4px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.ck-bd .ck-bd-index button {
+  font-size: 12px;
+  padding: 6px 8px;
+  border-radius: 7px;
+  gap: 4px;
+}
+.ck-bd .ck-bd-index button[aria-pressed="true"] {
+  font-weight: 620;
+  color: var(--bd-highlight);
+  background: var(--bd-tint);
+}
+.ck-bd .ck-bd-index small {
+  font-variant-numeric: tabular-nums;
+}
+.ck-bd-replying {
+  color: var(--bd-muted);
+  font-size: 12px;
+  line-height: 1.5;
+  padding: 0 6px 4px;
+}
+.ck-bd-replying strong {
+  color: var(--bd-highlight);
+  margin-right: 5px;
+}
+.ck-bd-replying button {
+  margin-left: auto;
+}
+.ck-bd .ck-bd-writer .ck-composer {
+  background: var(--bd-paper);
+  border-radius: 18px;
+  padding: 6px 7px 6px 11px;
+  box-shadow: 0 1px 3px #00000008;
+}
+.ck-bd .ck-bd-writer .ck-composer:focus-within {
+  border-color: var(--bd-highlight);
+  box-shadow: 0 0 0 3px var(--bd-tint);
+}
+.ck-bd .ck-bd-writer .ck-composer textarea {
+  padding: 6px 2px;
+  font-size: 14px;
+  min-height: 34px;
+}
+.ck-bd[data-shared="false"] .ck-bd-writer .ck-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 4px;
+}
+.ck-bd[data-shared="false"] .ck-composer > small {
+  grid-column: 1/-1;
+}
+.ck-bd[data-shared="true"] .ck-bd-writer .ck-p-trigger {
+  background: var(--bd-tint);
+  border-radius: 16px;
+  padding-inline: 9px;
+  min-height: 29px;
+}
+.ck-bd .ck-bd-writer .ck-composer-tools > button.ck-p-trigger:not(.ck-send) {
+  max-width: min(50%, 170px);
+}
+.ck-bd .ck-bd-writer .ck-composer-tools .ck-send {
+  margin-left: auto;
+}
+.ck-bd .ck-bd-typing {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.ck-bd-typing i {
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  background: var(--bd-highlight);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-bd-typing i {
+    animation: ck-bd-think 1.1s ease-in-out infinite;
+  }
+  .ck-bd-typing i:nth-child(2) {
+    animation-delay: 110ms;
+  }
+  .ck-bd-typing i:nth-child(3) {
+    animation-delay: 220ms;
+  }
+  @keyframes ck-bd-think {
+    0%,
+    55%,
+    100% {
+      opacity: 0.5;
+      transform: none;
+    }
+    25% {
+      transform: translateY(-3px);
+      opacity: 1;
+    }
+  }
+}
+@media (hover: none) {
+  .ck-bd .ck-bd-reply {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-bd .ck-bd-reply,
+  .ck-bd-scroll article {
+    transition: none;
+  }
+}
+.ck-bd[data-presentation="compact"] article .ck-bd-turn,
+.ck-bd[data-presentation="focus"] article .ck-bd-turn {
+  flex-direction: row;
+}
+.ck-bd[data-presentation="compact"] .ck-bd-turn .ck-bd-message,
+.ck-bd[data-presentation="focus"] .ck-bd-turn .ck-bd-message {
+  background: none;
+  flex: 1;
+  padding: 0;
+  max-width: 100%;
+}
+.ck-bd[data-presentation="compact"] .ck-bd-turn .ck-bd-message {
+  font-size: 13px;
+}
+.ck-bd[data-presentation="compact"]
+  .ck-bd-scroll
+  article[data-grouped="true"][data-mine="false"] {
+  padding: 0;
+}
+.ck-bd[data-presentation="compact"] .ck-bd-by {
+  justify-content: space-between;
+}
+.ck-bd[data-presentation="compact"] .ck-bd-scroll article + article {
+  margin-top: 9px;
+}
+.ck-bd[data-presentation="compact"] .ck-bd-log .ck-bd-scroll {
+  padding-top: 6px;
+}
+.ck-bd[data-presentation="focus"] .ck-bd-scroll article {
+  margin: 0 0 0 6px;
+  padding: 0 0 18px 16px;
+  position: relative;
+  border-radius: 0;
+  border-left: 1px solid var(--bd-rule);
+}
+.ck-bd[data-presentation="focus"] .ck-bd-scroll article:before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  background: var(--bd-author);
+  border-radius: 100%;
+  box-shadow: 0 0 0 3px var(--bd-paper);
+}
+.ck-bd[data-presentation="focus"] .ck-bd-icon {
+  display: none;
+}
+.ck-bd[data-presentation="focus"] .ck-bd-event {
+  justify-content: flex-start;
+  margin: 0 0 5px;
+}
+.ck-bd[data-presentation="focus"] .ck-bd-turn + .ck-bd-event {
+  margin: 6px 0 0;
+}
+@container (max-width:385px) {
+  .ck-bd[data-embedded="false"][data-presentation="full"] .ck-bd-body {
+    height: var(--ck-dialog-height, 675px);
+  }
+  .ck-bd[data-embedded="false"][data-presentation="compact"] .ck-bd-body {
+    height: var(--ck-dialog-height, 576px);
+  }
+  .ck-bd .ck-bd-writer .ck-composer-tools small {
+    display: none;
+  }
+  .ck-bd .ck-bd-message {
+    font-size: 13px;
+  }
+  .ck-bd .ck-bd-index {
+    padding-inline: 8px;
+  }
+  .ck-bd .ck-bd-message {
+    padding: 6px 8px;
+  }
+  .ck-bd .ck-bd-turn {
+    gap: 4px;
+  }
+  .ck-bd .ck-bd-event {
+    gap: 4px;
+    font-size: 11.5px;
+  }
+  .ck-bd .ck-bd-turn .ck-bd-reply {
+    width: 24px;
+  }
+  .ck-bd .ck-bd-icon {
+    width: 24px;
+  }
+  .ck-bd .ck-bd-icon svg {
+    max-width: 100%;
+  }
+  .ck-bd .ck-bd-scroll article[data-grouped="true"][data-mine="false"] {
+    padding-left: 28px;
+  }
+}
+
+.ck-bd-rooms,
+.ck-bd-current {
+  display: none;
+}
+.ck-bd-smallnav {
+  min-width: 0;
+  flex: 1;
+}
+.ck-bd-layout .ck-bd-body {
+  min-width: 0;
+}
+@container (min-width: 556px) {
+  .ck-bd-layout {
+    display: grid;
+    grid-template-columns: clamp(214px, 34%, 282px) minmax(0, 1fr);
+    border: 1px solid var(--bd-rule);
+    border-radius: var(--ck-radius, 14px);
+    background: var(--bd-paper);
+  }
+  .ck-bd-layout .ck-bd-body {
+    box-shadow: none;
+  }
+  .ck-bd-layout .ck-bd-rooms {
+    display: block;
+    min-width: 0;
+    border-right: 1px solid var(--bd-rule);
+    padding: 6px;
+    overflow: auto;
+    max-height: var(--ck-dialog-height, 582px);
+    scrollbar-width: thin;
+  }
+  .ck-bd-layout .ck-bd-current {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .ck-bd-layout .ck-bd-smallnav {
+    display: none;
+  }
+}
+.ck-bd .ck-bd-read {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  border: 0;
+  padding: 5px 0;
+  background: none;
+  color: var(--bd-highlight);
+  font: inherit;
+  font-weight: 600;
+}
+.ck-bd .ck-bd-read:hover {
+  text-decoration: underline;
+}
+.ck-bd[data-embedded="true"][data-shared="true"] .ck-bd-head {
+  border-bottom: 1px solid var(--bd-rule);
+  padding-bottom: 6px;
+}
+.ck-bd-head .ck-bd-members {
+  max-width: 40%;
+}
+@media (max-width: 1000px) {
+  .ck-bd[data-embedded="true"] .ck-bd-subject strong,
+  .ck-bd[data-embedded="true"] .ck-bd-subject > svg {
+    display: none;
+  }
+  .ck-bd[data-embedded="true"] .ck-bd-subject small {
+    font-size: 11.5px;
+  }
+}
+
+/* Preserve the kit's two-row composer in direct messages and channels alike. */
+.ck-bd .ck-bd-writer[data-rich="true"] .ck-composer {
+  display: block;
+  padding: 10px;
+}
+.ck-bd .ck-bd-writer[data-rich="true"] .ck-composer textarea {
+  min-height: 52px;
+  max-height: min(24dvh, 168px);
+  padding: 3px 6px 8px;
+  font-size: 15px;
+}
+.ck-bd
+  .ck-bd-writer[data-rich="true"]
+  .ck-composer-tools
+  > button.ck-p-trigger[data-variant="icon"]:not(.ck-send) {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 9px;
+  color: var(--bd-muted);
+  background: transparent;
+}
+.ck-bd
+  .ck-bd-writer[data-rich="true"]
+  .ck-composer-tools
+  > button.ck-p-trigger[data-variant="icon"]:is(
+    :hover,
+    [data-state="open"]
+  ):not(.ck-send) {
+  color: var(--bd-highlight);
+  background: var(--bd-tint);
+}
+.ck-bd
+  .ck-bd-writer[data-rich="true"]
+  .ck-composer-tools
+  > button.ck-p-trigger[data-variant="button"]:not(.ck-send) {
+  max-width: min(42%, 180px);
+}
+.ck-bd-import-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-basis: 100%;
+  order: -1;
+  color: var(--bd-copper);
+  font-size: 13px;
+  padding: 0 4px 6px;
+}
+.ck-bd-import-error button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  min-height: 30px;
+  border: none;
+  background: transparent;
+  color: inherit;
+}
+.ck-bd-context {
+  font-size: 12px;
+  margin-top: 6px;
+  color: var(--bd-muted);
+}
+.ck-bd-context summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+  list-style: none;
+}
+.ck-bd-context summary::-webkit-details-marker {
+  display: none;
+}
+.ck-bd-context[open] summary svg {
+  transform: rotate(90deg);
+}
+.ck-bd-context[open] > p {
+  margin-top: 5px;
+  max-width: 52ch;
+  line-height: 1.5;
+}
+.ck-bd .ck-bd-fact {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bd-highlight);
+  margin-block: 4px;
+}
+
+/* A contribution has one author, an optional role and a quiet timestamp. */
+.ck-bd .ck-bd-by {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 8px;
+  flex-wrap: wrap;
+}
+.ck-bd-by .ck-bd-role {
+  color: var(--bd-muted);
+  font-weight: 490;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.ck-bd-by small {
+  white-space: nowrap;
+}
+/* Keep the route alongside the sender, without inserting a second log event. */
+.ck-bd .ck-bd-assignment {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  color: var(--bd-author, var(--bd-muted));
+  font-size: 12px;
+  font-weight: 570;
+  overflow-wrap: anywhere;
+}
+.ck-bd-assignment > svg {
+  flex: none;
+  color: var(--bd-muted);
+}
+.ck-bd .ck-bd-assignment-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.ck-bd-dispatch {
+  background: var(--bd-paper);
+  border: 1px solid var(--bd-rule);
+  border-radius: 18px;
+  padding: 7px 8px 8px;
+  min-width: 0;
+}
+.ck-bd-dispatch:focus-within {
+  border-color: color-mix(in srgb, var(--bd-highlight) 50%, var(--bd-rule));
+}
+.ck-bd .ck-bd-writer[data-rich="true"] .ck-bd-dispatch .ck-composer {
+  background: transparent;
+  border: 0;
+  padding: 5px 0 0;
+  box-shadow: none;
+}
+.ck-bd .ck-bd-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+}
+.ck-bd .ck-bd-choice {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+.ck-bd-choice button {
+  appearance: none;
+  color: var(--bd-muted);
+  background: transparent;
+  border-radius: 9px;
+  border: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 560;
+  min-height: 32px;
+  padding: 4px 9px;
+  white-space: nowrap;
+}
+.ck-bd-choice button:hover {
+  color: var(--ck-ink);
+  background: var(--bd-soft);
+}
+.ck-bd-choice button[aria-pressed="true"] {
+  color: var(--bd-highlight);
+  background: var(--bd-tint);
+}
+.ck-bd .ck-bd-owner {
+  color: var(--bd-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.ck-bd .ck-bd-scope {
+  font: inherit;
+  color: inherit;
+}
+.ck-bd-scope::before {
+  content: " · ";
+  white-space: pre;
+}
+.ck-bd-mode > button {
+  margin-left: auto;
+}
+.ck-bd .ck-bd-delegating .ck-composer-tools .ck-p-trigger {
+  background: var(--bd-tint);
+  border-radius: 16px;
+  padding-inline: 5px 8px;
+}
+.ck-bd .ck-bd-delegating .ck-composer-tools .ck-p-trigger > svg {
+  flex: none;
+}
+.ck-bd .ck-bd-delegating .ck-composer-tools .ck-p-trigger span {
+  max-width: 26ch;
+}
+.ck-bd
+  .ck-bd-delegating[data-rich="true"]
+  .ck-bd-dispatch
+  .ck-composer-tools
+  > button.ck-p-trigger[data-variant="button"]:not(.ck-send) {
+  max-width: min(78%, 270px);
+  min-height: 34px;
+}
+@container (max-width: 540px) {
+  .ck-bd .ck-bd-owner {
+    order: 1;
+    flex-basis: 100%;
+    padding: 2px 6px 0;
+  }
+  .ck-bd-choice button {
+    padding-inline: 7px;
+  }
+}
+/* A channel can share the same messages between a chronological reading
+   column and a dialogue layout. Grouped turns use the same author gutter. */
+.ck-bd-person {
+  display: none;
+}
+.ck-bd .ck-bd-turn .ck-bd-by {
+  row-gap: 2px;
+  column-gap: 7px;
+  line-height: 1.35;
+  margin-bottom: 4px;
+}
+.ck-bd .ck-bd-by strong,
+.ck-bd .ck-bd-by .ck-bd-role,
+.ck-bd .ck-bd-event strong {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.ck-bd .ck-bd-by .ck-bd-role {
+  font-size: 11.5px;
+  line-height: 1.4;
+}
+.ck-bd .ck-bd-by small {
+  font-size: 11px;
+  font-weight: 420;
+}
+.ck-bd .ck-bd-message > p {
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.ck-bd .ck-bd-turn .ck-bd-message > p b {
+  color: var(--bd-author);
+  font-weight: 620;
+}
+.ck-bd .ck-bd-turn .ck-bd-message > p b[data-tone] {
+  background: color-mix(in srgb, var(--bd-author) 8%, transparent);
+  border-radius: 4px;
+  padding: 0 0.15em;
+  box-decoration-break: clone;
+}
+.ck-bd .ck-bd-file {
+  min-width: 0;
+  max-width: min(100%, 45ch);
+  width: fit-content;
+  margin-top: 7px;
+}
+.ck-bd .ck-bd-file summary {
+  color: var(--bd-highlight);
+  border-radius: 9px;
+  padding: 7px 9px;
+  text-align: start;
+  background: color-mix(in srgb, var(--bd-highlight) 7%, transparent);
+  gap: 7px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.ck-bd .ck-bd-file[data-approved="true"] summary {
+  color: color-mix(in srgb, var(--bd-teal) 75%, var(--ck-ink, #17231d));
+}
+.ck-bd .ck-bd-file summary span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.ck-bd .ck-bd-file summary svg:last-child {
+  margin-inline-start: auto;
+  transition: transform 0.15s ease;
+}
+.ck-bd .ck-bd-file summary:hover {
+  background: color-mix(in srgb, var(--bd-highlight) 12%, transparent);
+}
+.ck-bd .ck-bd-file summary:hover span {
+  text-decoration: none;
+}
+.ck-bd .ck-bd-file[open] {
+  max-width: min(100%, 62ch);
+}
+.ck-bd .ck-bd-file[open] p {
+  margin-block: 4px;
+  overflow-wrap: anywhere;
+}
+.ck-bd .ck-bd-file[open] .ck-bd-read {
+  min-height: 32px;
+}
+.ck-bd .ck-bd-event {
+  line-height: 1.45;
+  gap: 5px;
+}
+.ck-bd .ck-bd-quote {
+  padding-inline-start: 9px;
+}
+.ck-bd .ck-bd-quote span {
+  max-width: min(52ch, 100%);
+}
+.ck-bd .ck-bd-context summary {
+  min-height: 22px;
+}
+.ck-bd .ck-bd-context summary:hover {
+  color: var(--ck-ink);
+}
+.ck-bd .ck-bd-scroll article[data-grouped="true"] {
+  margin-block-start: 4px;
+}
+.ck-bd .ck-bd-writer .ck-composer:focus-within {
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--ck-ink, #333) 5%, transparent);
+  border-color: color-mix(in srgb, var(--bd-highlight) 50%, var(--bd-rule));
+}
+.ck-bd .ck-bd-writer .ck-composer > textarea:focus {
+  outline: 0;
+  box-shadow: none;
+}
+.ck-bd .ck-bd-writer .ck-composer-tools > button:focus-visible {
+  outline: 2px solid var(--bd-highlight);
+  outline-offset: 1px;
+}
+.ck-bd .ck-bd-writer[data-rich="true"] .ck-composer textarea {
+  min-height: 42px;
+  font-size: 15px;
+  line-height: 1.5;
+  padding-block: 4px 7px;
+}
+[data-dialog]
+  .ck-bd
+  .ck-bd-body
+  .ck-bd-log
+  .ck-bd-scroll
+  article[data-mine]
+  .ck-bd-turn
+  .ck-bd-message {
+  max-width: min(64ch, 88%);
+  font-size: clamp(14px, 1.5cqi, 15px);
+  line-height: 1.55;
+}
+[data-dialog="bubbles"]
+  .ck-bd
+  .ck-bd-body
+  .ck-bd-scroll
+  article[data-mine="false"]
+  .ck-bd-turn
+  .ck-bd-message {
+  border-radius: 5px 16px 16px;
+  background: color-mix(
+    in srgb,
+    var(--bd-author) var(--bd-bot-wash),
+    var(--bd-paper)
+  );
+  padding: 9px 13px 10px;
+}
+[data-dialog="bubbles"]
+  .ck-bd
+  .ck-bd-scroll
+  article[data-mine="true"]
+  .ck-bd-turn
+  .ck-bd-message {
+  border-radius: 16px 16px 5px;
+}
+[data-dialog="bubbles"]
+  .ck-bd
+  .ck-bd-scroll
+  article[data-grouped="true"]
+  .ck-bd-turn
+  .ck-bd-message {
+  border-radius: 13px;
+}
+[data-dialog="stream"] .ck-bd {
+  --bd-face: 30px;
+  --bd-gap: 11px;
+  --bd-column: calc(var(--bd-face) + var(--bd-gap));
+}
+[data-dialog="stream"] .ck-bd .ck-bd-scroll article .ck-bd-turn {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: row;
+  gap: var(--bd-gap);
+}
+[data-dialog="stream"]
+  .ck-bd
+  .ck-bd-scroll
+  article
+  .ck-bd-turn
+  :is(.ck-bd-icon, .ck-bd-person) {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--bd-muted);
+  width: var(--bd-face);
+  height: var(--bd-face);
+  margin-top: 0;
+}
+[data-dialog="stream"] .ck-bd .ck-bd-person {
+  border-radius: 50%;
+  background: var(--bd-soft);
+}
+[data-dialog="stream"]
+  .ck-bd
+  .ck-bd-body
+  .ck-bd-log
+  .ck-bd-scroll
+  article[data-mine]
+  .ck-bd-turn
+  .ck-bd-message {
+  padding: 0;
+  flex: 1;
+  background: transparent;
+  border-radius: 0;
+  max-width: 69ch;
+  font-weight: 400;
+}
+[data-dialog="stream"]
+  .ck-bd
+  .ck-bd-body
+  .ck-bd-scroll
+  article[data-mine]
+  .ck-bd-turn
+  .ck-bd-by {
+  justify-content: start;
+  font-size: 13.5px;
+}
+[data-dialog="stream"] .ck-bd .ck-bd-body .ck-bd-scroll article .ck-bd-event {
+  justify-content: start;
+  margin: 6px 0 0 var(--bd-column);
+}
+[data-dialog="stream"] .ck-bd .ck-bd-body .ck-bd-scroll article .ck-turn {
+  text-align: start;
+  margin-inline: calc(var(--bd-column) - 6px) 0;
+}
+[data-dialog="stream"] .ck-bd .ck-bd-body .ck-bd-scroll article + article {
+  margin-block-start: 14px;
+}
+[data-dialog="stream"]
+  .ck-bd
+  .ck-bd-body
+  .ck-bd-scroll
+  article[data-grouped="true"] {
+  padding-inline-start: var(--bd-column);
+  margin-block-start: 3px;
+}
+[data-dialog="stream"]
+  .ck-bd
+  .ck-bd-scroll
+  article[data-grouped="true"]
+  .ck-turn {
+  margin-inline-start: 0;
+}
+[data-dialog="stream"]
+  .ck-bd
+  .ck-bd-scroll
+  article[data-mine="true"]
+  .ck-bd-by
+  strong {
+  color: var(--ck-ink);
+}
+[data-dialog="stream"] .ck-bd .ck-bd-turn .ck-bd-reply {
+  margin-inline-start: auto;
+}
+/* The single-line entry grows from the same composer. Preserve the focused
+   toolbar when tabbing away from the textarea or opening the recipient menu. */
+[data-writer="line"]
+  .ck-bd
+  .ck-bd-writer[data-rich="true"][data-empty="true"]:not([data-writing]):not(
+    :has(.ck-bd-import-error)
+  )
+  .ck-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 7px 6px 13px;
+  border-radius: 21px;
+}
+[data-writer="line"]
+  .ck-bd
+  .ck-bd-writer[data-rich="true"][data-empty="true"]:not([data-writing])
+  .ck-composer
+  textarea {
+  align-self: center;
+  min-height: 32px;
+  height: 32px;
+  max-height: 32px;
+  min-width: 0;
+  padding: 5px 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+[data-writer="line"]
+  .ck-bd
+  .ck-bd-writer[data-rich="true"][data-empty="true"]:not([data-writing])
+  .ck-composer-tools {
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+[data-writer="line"]
+  .ck-bd
+  .ck-bd-writer[data-empty="true"]:not([data-writing])
+  .ck-composer-space {
+  display: none;
+}
+@container (max-width:480px) {
+  [data-dialog="stream"] .ck-bd {
+    --bd-face: 24px;
+    --bd-gap: 8px;
+  }
+  [data-dialog]
+    .ck-bd
+    .ck-bd-body
+    .ck-bd-scroll
+    article[data-mine]
+    .ck-bd-turn
+    .ck-bd-message {
+    line-height: 1.5;
+  }
+  [data-dialog="bubbles"]
+    .ck-bd
+    .ck-bd-body
+    .ck-bd-scroll
+    article[data-mine="false"]
+    .ck-bd-turn
+    .ck-bd-message {
+    padding: 8px 10px;
+  }
+  [data-dialog="stream"] .ck-bd .ck-bd-body .ck-bd-scroll article + article {
+    margin-block-start: 12px;
+  }
+  [data-dialog="stream"]
+    .ck-bd
+    .ck-bd-body
+    .ck-bd-scroll
+    article
+    .ck-turn[data-active="true"] {
+    margin-inline-start: 0;
+  }
+  .ck-bd .ck-bd-writer[data-rich="true"] .ck-composer textarea {
+    min-height: 38px;
+    font-size: 16px;
+  }
+  [data-writer="line"]
+    .ck-bd
+    .ck-bd-writer[data-empty="true"]:not([data-writing])
+    .ck-composer-tools
+    > button.ck-p-trigger[data-variant="button"]
+    span {
+    max-width: 7ch;
+  }
+}
+@container (max-width:365px) {
+  [data-writer="line"]
+    .ck-bd
+    .ck-bd-writer[data-empty="true"]:not([data-writing])
+    .ck-composer-tools
+    > button.ck-p-trigger[data-variant="button"]
+    > :is(span:not(.ck-bd-target), svg:last-child) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-bd
+    .ck-bd-scroll
+    article:last-child[data-contribution="true"]
+    .ck-bd-turn {
+    animation: ck-bd-contribution-in 175ms cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  @keyframes ck-bd-contribution-in {
+    from {
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+@container (max-width:490px) {
+  /* Keep the full channel name in the field on focus. At rest, the header
+     already supplies it and the short prompt leaves room for the tools. */
+  [data-writer="line"]
+    .ck-bd
+    .ck-bd-writer[data-rich="true"][data-empty="true"]:not([data-writing]):not(
+      :has(.ck-bd-import-error)
+    )
+    .ck-composer::before {
+    content: var(--ck-short-message, "Mensagem…") / "";
+    grid-area: 1/1;
+    pointer-events: none;
+    font-size: 14px;
+    min-width: 0;
+    white-space: nowrap;
+    color: var(--bd-muted);
+  }
+  [data-writer="line"]
+    .ck-bd
+    .ck-bd-writer[data-rich="true"][data-empty="true"]:not([data-writing]):not(
+      :has(.ck-bd-import-error)
+    )
+    .ck-composer
+    textarea {
+    grid-area: 1/1;
+  }
+  [data-writer="line"]
+    .ck-bd
+    .ck-bd-writer[data-rich="true"][data-empty="true"]:not([data-writing]):not(
+      :has(.ck-bd-import-error)
+    )
+    .ck-composer
+    textarea::placeholder {
+    color: transparent;
+  }
+}
+
+/* On touch hardware, older messages reveal their commands in place.
+   The most recent message always keeps its direct response affordances. */
+.ck-bd .ck-bd-more,
+.ck-bd .ck-bd-touch-quote {
+  display: none;
+}
+@media (hover: none) {
+  .ck-bd .ck-bd-scroll article[data-disclosure] .ck-bd-reply,
+  .ck-bd
+    .ck-bd-scroll
+    article[data-disclosure="collapsed"]
+    .ck-turn[data-active="false"] {
+    display: none;
+  }
+  .ck-bd .ck-bd-scroll .ck-bd-more,
+  .ck-bd .ck-bd-scroll .ck-bd-touch-quote {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    border: 0;
+    background: none;
+    color: var(--bd-muted);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    gap: 5px;
+    padding: 4px 7px;
+  }
+  .ck-bd .ck-bd-scroll .ck-bd-more {
+    margin-inline-start: auto;
+    flex: 0 0 32px;
+    padding: 0;
+  }
+  .ck-bd .ck-bd-scroll .ck-bd-more[aria-expanded="true"] {
+    color: var(--bd-highlight);
+    background: var(--bd-tint);
+  }
+  .ck-bd .ck-bd-scroll article[data-disclosure="expanded"] .ck-bd-touch-quote {
+    margin-inline-start: var(--bd-column, 28px);
+    vertical-align: middle;
+  }
+  .ck-bd
+    .ck-bd-body
+    .ck-bd-scroll
+    article[data-disclosure="expanded"]
+    .ck-turn[data-active="false"] {
+    display: inline-flex;
+    vertical-align: middle;
+    margin: 0;
+  }
+  .ck-bd .ck-bd-scroll article[data-disclosure="expanded"] .ck-turn button {
+    min-height: 34px;
+  }
+}
+
+/* Reply and delegation belong to a single turn, including the latest one. */
+.ck-bd .ck-bd-actions {
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  opacity: 0;
+  transition: opacity 100ms ease;
+}
+.ck-bd-scroll article:last-of-type .ck-bd-actions,
+.ck-bd .ck-bd-turn:is(:hover, :focus-within) .ck-bd-actions {
+  opacity: 1;
+}
+.ck-bd .ck-bd-turn .ck-bd-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--bd-muted);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  opacity: 1;
+  padding: 0;
+}
+.ck-bd .ck-bd-actions button:is(:hover, :focus-visible),
+.ck-bd .ck-bd-by .ck-bd-reference:is(:hover, :focus-visible) {
+  background: var(--bd-soft);
+  color: var(--ck-ink);
+}
+.ck-bd .ck-bd-by .ck-bd-reference {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  color: var(--bd-author);
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 560;
+  padding: 2px 4px;
+  margin: -2px 0;
+  border: none;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.ck-bd .ck-bd-members button[data-presence] {
+  position: relative;
+  overflow: visible;
+}
+.ck-bd-members button[data-presence]::after {
+  content: "";
+  border-radius: 50%;
+  width: 6px;
+  height: 6px;
+  position: absolute;
+  inset: auto 2px 2px auto;
+  box-shadow: 0 0 0 1.5px var(--bd-paper);
+  background: var(--bd-teal);
+}
+.ck-bd-members button[data-presence="busy"]::after {
+  border-radius: 1px;
+  transform: rotate(45deg);
+  background: var(--bd-copper);
+}
+.ck-bd-members button[data-presence="away"]::after {
+  background: var(--bd-paper);
+  border: 1px solid var(--bd-muted);
+}
+.ck-bd .ck-bd-icon {
+  background: color-mix(in srgb, var(--bd-author) 7%, var(--bd-paper));
+  border-radius: 50%;
+}
+.ck-bd .ck-bd-selection {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0 4px 4px;
+  color: var(--bd-muted);
+  font-size: 13px;
+}
+.ck-bd-selection details {
+  min-width: 0;
+}
+.ck-bd-selection summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 30px;
+}
+.ck-bd-selection summary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ck-bd-selection summary::-webkit-details-marker {
+  display: none;
+}
+.ck-bd-selection details[open] summary svg:last-child {
+  transform: rotate(180deg);
+}
+.ck-bd-selection p,
+.ck-bd-writer > .ck-attachments .ck-file-summary,
+.ck-bd-message details.ck-bd-file p {
+  overflow: auto;
+  max-height: min(14dvh, 100px);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+.ck-bd-writer > .ck-attachments {
+  padding: 0 4px 6px;
+  max-width: 100%;
+}
+@media (hover: none) {
+  .ck-bd .ck-bd-actions {
+    opacity: 1;
+  }
+  .ck-bd .ck-bd-scroll article[data-disclosure] .ck-bd-actions {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-bd .ck-bd-actions {
+    transition: none;
+  }
+}
+.ck-bd .ck-bd-message p .ck-bd-reference {
+  font: inherit;
+  font-weight: 620;
+  color: var(--bd-author);
+  background: color-mix(in srgb, var(--bd-author) 8%, transparent);
+  border-radius: 4px;
+  padding: 0 0.15em;
+  border: 0;
+  text-align: start;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.ck-bd .ck-bd-message p .ck-bd-reference:hover {
+  text-decoration: underline;
+}
+.ck-bd .ck-bd-writer .ck-composer-tools .ck-p-trigger span.ck-bd-target {
+  display: inline-flex;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+.ck-bd .ck-bd-writer .ck-composer-tools span.ck-bd-target svg {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+@container (max-width: 385px) {
+  .ck-bd .ck-bd-by:has(.ck-bd-reference) small {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+.ck-bd .ck-bd-members:has(.ck-bd-roster) {
+  overflow: visible;
+  min-width: 74px;
+  padding: 0;
+}
+.ck-bd[data-shared="true"] .ck-bd-members button.ck-bd-roster.ck-p-trigger {
+  display: inline-flex;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  gap: 4px;
+  padding: 3px 5px;
+  color: var(--ck-ink);
+  border-radius: 10px;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+}
+.ck-bd .ck-bd-members button.ck-bd-roster:is(:hover, [data-state="open"]) {
+  background: var(--bd-soft);
+}
+.ck-bd .ck-bd-members button.ck-bd-roster .ck-bd-roster-count {
+  flex: none;
+  white-space: nowrap;
+  line-height: 18px;
+  color: var(--ck-ink);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.ck-bd .ck-bd-members .ck-bd-roster-faces {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  isolation: isolate;
+  padding: 1px;
+}
+.ck-bd .ck-bd-members .ck-bd-roster-faces > span {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 25px;
+  height: 25px;
+  background: #f6f5ee;
+  box-shadow: 0 0 0 1px var(--bd-paper);
+}
+.ck-bd-roster-faces > span + span {
+  margin-left: -6px;
+}
+.ck-bd .ck-bd-roster-faces svg.ck-char-svg {
+  --ck-etch-ink: #1d222b;
+  --ck-etch-paper: #f6f5ee;
+}
+@container (max-width:540px) {
+  .ck-bd .ck-bd-members .ck-bd-roster-faces > span:nth-child(n + 2) {
+    display: none;
+  }
+  .ck-bd[data-shared="true"] .ck-bd-members button.ck-bd-roster.ck-p-trigger {
+    gap: 3px;
+    padding-inline: 2px;
+  }
+}
+
+/* The reply names its source, so keep the kind of work available on hover and to screen readers. */
+.ck-bd .ck-bd-by:has(.ck-bd-reference) .ck-bd-role {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+[data-writer="line"]
+  .ck-bd
+  .ck-bd-writer[data-rich="true"][data-empty="true"]:not([data-writing])
+  .ck-composer-tools
+  > button.ck-p-trigger[data-variant="button"]:has(.ck-bd-target) {
+  max-width: 126px;
+  flex-shrink: 0;
+}
+.ck-bd .ck-bd-assign-hint {
+  display: block;
+  color: var(--bd-muted);
+  padding: 2px 8px 5px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+@media (hover: hover) {
+  .ck-bd .ck-bd-scroll .ck-turn-start {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-inline-start: var(--bd-column, 28px);
+    border: 0;
+    border-radius: 8px;
+    background: var(--bd-soft);
+    color: var(--bd-highlight);
+    font: inherit;
+    font-size: 12px;
+    padding: 7px 10px;
+    cursor: pointer;
+  }
+}
+
+.ck-bd-writer:lang(en) { --ck-short-message: "Message…"; }

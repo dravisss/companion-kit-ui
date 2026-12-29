@@ -1,0 +1,801 @@
+.ck-index {
+  --si-bg: var(--ck-panel, #fff);
+  --si-ink: var(--ck-ink, #222421);
+  --si-quiet: color-mix(in srgb, var(--si-ink) 76%, var(--si-bg));
+  --si-wash: color-mix(in srgb, var(--si-ink) 5%, var(--si-bg));
+  --si-line: color-mix(in srgb, var(--si-ink) 13%, var(--si-bg));
+  --si-accent: color-mix(in srgb, var(--ck-accent, #bc4017) 70%, var(--si-ink));
+  width: min(100%, 340px);
+  height: 540px;
+  max-height: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 8px 8px;
+  background: var(--si-bg);
+  color: var(--si-ink);
+  border: 1px solid var(--si-line);
+  border-radius: var(--ck-radius, 14px);
+  font: 14px/1.38 var(--ck-font, system-ui);
+  text-align: left;
+  box-sizing: border-box;
+  min-width: 0;
+  container-type: inline-size;
+}
+.ck-index * {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.ck-index :is(header, button, label, footer, .ck-index-row) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.ck-index button,
+.ck-index input {
+  color: inherit;
+  font: inherit;
+  background: none;
+  border: 0;
+  margin: 0;
+  text-align: left;
+}
+.ck-index button {
+  cursor: pointer;
+  min-height: 32px;
+  padding: 6px;
+  border-radius: var(--ck-control-radius, 8px);
+  justify-content: center;
+}
+.ck-index button:hover,
+.ck-index button[aria-pressed="true"],
+.ck-index-row:hover {
+  background: var(--si-wash);
+}
+.ck-index button:focus-visible,
+.ck-index label:focus-within {
+  outline: 2px solid var(--si-accent);
+  outline-offset: -2px;
+}
+.ck-index svg:not(.ck-char-svg) {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.ck-index header,
+.ck-index label {
+  margin: 0 5px;
+}
+.ck-index header strong {
+  flex: 1;
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  padding-left: 4px;
+}
+.ck-index header button[aria-pressed="true"] {
+  color: var(--si-accent);
+  background: color-mix(in srgb, var(--si-accent) 10%, var(--si-bg));
+}
+.ck-index label {
+  padding: 0 10px;
+  height: 36px;
+  flex: none;
+  border-radius: var(--ck-control-radius, 8px);
+  color: var(--si-quiet);
+  background: var(--si-wash);
+}
+.ck-index input {
+  height: 100%;
+  flex: 1;
+  outline: none;
+  padding: 0;
+  font-size: 13px;
+  color: var(--si-ink);
+}
+.ck-index input::placeholder {
+  color: var(--si-quiet);
+}
+.ck-index-scroll {
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  flex: 1;
+}
+.ck-index-scroll section {
+  margin: 0 0 12px;
+  padding: 0;
+}
+.ck-index button.ck-index-group {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--si-quiet);
+  padding: 7px 9px;
+}
+.ck-index-group span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.ck-index .ck-index-group svg:not(.ck-char-svg) {
+  width: 14px;
+  height: 14px;
+}
+.ck-index small,
+.ck-index time {
+  font-size: 12px;
+  color: var(--si-quiet);
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+}
+.ck-index-row {
+  position: relative;
+  border-radius: var(--ck-control-radius, 8px);
+  margin: 1px 0;
+}
+.ck-index .ck-index-row[data-active="true"] {
+  background: color-mix(in srgb, var(--si-accent) 10%, var(--si-bg));
+}
+.ck-index .ck-index-row > button:first-child {
+  width: 100%;
+  padding: 8px 12px;
+  gap: 10px;
+  background: none;
+}
+.ck-index-row .ck-ix-copy {
+  flex: 1;
+}
+.ck-index b,
+.ck-index em {
+  display: block;
+  font-size: 13px;
+  font-weight: 540;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ck-index em,
+.ck-index footer {
+  font: 400 12px/1.45 var(--ck-font, system-ui);
+  white-space: normal;
+  color: var(--si-quiet);
+  margin-top: 3px;
+  overflow-wrap: anywhere;
+}
+.ck-index .ck-index-signal {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--si-line);
+}
+.ck-index-signal[data-status="waiting"] {
+  background: var(--ck-warning, #bf541d);
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+.ck-index-signal[data-status="running"] {
+  background: var(--ck-success, #288472);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ck-success, #288472) 12%, transparent);
+}
+.ck-index .ck-index-pin {
+  position: absolute;
+  right: 3px;
+  opacity: 0;
+}
+.ck-index .ck-index-pin[aria-pressed="true"] {
+  background: none;
+  color: var(--si-accent);
+}
+.ck-index-row:is(:hover, :focus-within) .ck-index-pin,
+.ck-index .ck-index-pin[aria-pressed="true"] {
+  opacity: 1;
+}
+.ck-index-row:is(:hover, :focus-within, :has([aria-pressed="true"])) time {
+  visibility: hidden;
+}
+.ck-index .ck-index-pin svg {
+  width: 14px;
+}
+.ck-index footer {
+  padding: 12px 8px;
+  border-top: 1px solid var(--si-line);
+  align-items: flex-start;
+}
+.ck-index footer b {
+  color: var(--si-ink);
+}
+.ck-index-scroll > div:is([role="status"], [role="alert"]) {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 40px 10px;
+  text-align: center;
+  color: var(--si-quiet);
+}
+.ck-index-scroll > div:is([role="status"], [role="alert"]) button {
+  background: var(--si-wash);
+  padding-inline: 12px;
+}
+.ck-index-scroll > [role="status"] i {
+  height: 20px;
+  width: 85%;
+  border-radius: 5px;
+  background: var(--si-wash);
+}
+.ck-index-scroll > [role="status"] i:nth-child(even) {
+  width: 66%;
+}
+@media (hover: none) {
+  .ck-index .ck-index-pin {
+    opacity: 1;
+  }
+  .ck-index time {
+    visibility: hidden;
+  }
+}
+.ck-index-scroll {
+  scrollbar-color: var(--si-line) transparent;
+}
+.ck-index .ck-ix-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 10px 6px;
+  font-size: 12px;
+  font-weight: 660;
+  color: var(--si-quiet);
+  overflow-wrap: anywhere;
+}
+.ck-index .ck-ix-heading small {
+  margin-left: auto;
+}
+.ck-index .ck-ix-copy small {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-top: 2px;
+}
+.ck-index .ck-ix-team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(29%, 92px), 1fr));
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--si-line);
+  padding-bottom: 12px;
+}
+.ck-index .ck-ix-team button {
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 1px;
+  border-radius: var(--ck-control-radius, 8px);
+}
+.ck-index .ck-ix-team b {
+  margin-top: 4px;
+  font-weight: 620;
+  max-width: 100%;
+}
+.ck-index .ck-ix-team button[aria-pressed="true"],
+.ck-index .ck-ix-step [aria-pressed="true"] {
+  color: var(--si-accent);
+  background: color-mix(in srgb, var(--si-accent) 8%, var(--si-bg));
+}
+.ck-index .ck-ix-team small {
+  font-size: 12px;
+  text-align: center;
+}
+.ck-index .ck-ix-initial {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  background: var(--si-wash);
+  font-weight: 650;
+}
+.ck-index .ck-ix-directory > button {
+  width: 100%;
+  gap: 10px;
+  padding: 12px 8px;
+}
+.ck-ix-directory > button > span:first-of-type {
+  flex: 1;
+}
+.ck-index .ck-ix-directory b {
+  font-weight: 650;
+}
+.ck-ix-directory > button > svg:last-child {
+  color: var(--si-quiet);
+}
+.ck-ix-faces {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.ck-ix-faces > * {
+  margin-left: -3px;
+}
+.ck-index .ck-ix-back {
+  font-size: 12px;
+  color: var(--si-quiet);
+  font-weight: 560;
+}
+.ck-index[data-layout="portfolio"] .ck-ix-directory > button {
+  padding: 16px 10px;
+  margin: 4px 0 9px;
+  background: var(--si-wash);
+  border-radius: var(--ck-control-radius, 8px);
+}
+.ck-index[data-layout="portfolio"] .ck-ix-directory > button:hover {
+  background: var(--si-line);
+}
+.ck-index .ck-ix-track {
+  display: flex;
+  gap: 3px;
+  margin: 8px 0 0;
+}
+.ck-index .ck-ix-track i {
+  background: var(--si-line);
+  height: 4px;
+  flex: 1;
+  border-radius: 4px;
+}
+.ck-index .ck-ix-track i[data-status="done"] {
+  background: var(--ck-success, #328572);
+}
+.ck-index .ck-ix-track i[data-status="waiting"] {
+  background: var(--ck-warning, #df7740);
+}
+.ck-index[data-layout="inbox"] .ck-index-row > button:first-child,
+.ck-index[data-layout="channels"] .ck-index-row > button:first-child {
+  padding: 10px 7px;
+  gap: 6px;
+}
+.ck-index:is([data-layout="inbox"], [data-layout="channels"]) .ck-index-signal {
+  position: absolute;
+  left: 30px;
+  top: 11px;
+  outline: 2px solid var(--si-bg);
+}
+.ck-index:is([data-layout="inbox"], [data-layout="channels"]) .ck-ix-copy {
+  margin-left: 5px;
+}
+.ck-index .ck-ix-matrix {
+  border-spacing: 3px;
+  table-layout: fixed;
+  width: 100%;
+  font-size: 11px;
+  text-align: center;
+  margin: 6px 0 12px;
+  color: var(--si-quiet);
+}
+.ck-index .ck-ix-matrix th {
+  padding: 3px 1px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.ck-index .ck-ix-matrix th:first-child {
+  text-align: left;
+  width: 36%;
+  padding-left: 4px;
+}
+.ck-index .ck-ix-matrix td {
+  padding: 0;
+}
+.ck-index .ck-ix-matrix button {
+  font-size: 13px;
+  font-weight: 650;
+  width: 100%;
+  height: 40px;
+  background: var(--si-wash);
+  color: var(--si-ink);
+}
+.ck-index .ck-ix-matrix button:hover {
+  background: var(--si-line);
+}
+.ck-index .ck-ix-matrix button[aria-pressed="true"],
+.ck-index .ck-ix-focus > button {
+  background: var(--si-ink);
+  color: var(--si-bg);
+}
+.ck-index .ck-ix-hour,
+.ck-index .ck-ix-number {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  color: var(--si-quiet);
+  flex: none;
+}
+.ck-index .ck-ix-hour {
+  width: 32px;
+  text-align: right;
+}
+.ck-index[data-layout="timeline"] .ck-index-row > button:first-child {
+  padding: 9px 29px 9px 2px;
+}
+.ck-index[data-layout="timeline"] .ck-index-row:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 47px;
+  top: 50%;
+  height: calc(100% + 1px);
+  width: 1px;
+  background: var(--si-line);
+  pointer-events: none;
+}
+.ck-index[data-layout="timeline"] .ck-index-signal {
+  z-index: 1;
+  outline: 3px solid var(--si-bg);
+}
+.ck-index .ck-ix-pins .ck-index-row {
+  border-radius: 10px;
+  background: var(--si-wash);
+  margin: 4px 0 6px;
+}
+.ck-index .ck-ix-pins .ck-index-row[data-active="true"] {
+  box-shadow: inset 0 0 0 1px var(--si-accent);
+}
+.ck-index .ck-ix-pins b {
+  font-size: 15px;
+  font-weight: 630;
+  white-space: normal;
+}
+.ck-index .ck-ix-tip {
+  padding: 8px;
+  font-size: 12px;
+  color: var(--si-quiet);
+}
+.ck-index .ck-ix-focus {
+  border-radius: var(--ck-control-radius, 8px);
+  background: var(--si-wash);
+  padding: 8px 15px 16px;
+  margin: 4px;
+}
+.ck-index .ck-ix-focus > div {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: var(--si-quiet);
+  margin-bottom: 8px;
+}
+.ck-index .ck-ix-focus > div span {
+  flex: 1;
+}
+.ck-index .ck-ix-focus button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.ck-index .ck-ix-focus strong {
+  display: block;
+  font-size: 18px;
+  letter-spacing: -0.035em;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.ck-index .ck-ix-focus p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--si-quiet);
+  margin: 6px 0 14px;
+  overflow-wrap: anywhere;
+}
+.ck-index .ck-ix-focus > button {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.ck-index .ck-ix-focus > button:hover {
+  opacity: 0.88;
+}
+.ck-index .ck-ix-step {
+  position: relative;
+}
+.ck-index .ck-ix-step > button:first-child {
+  width: 100%;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 9px 32px 9px 12px;
+}
+.ck-index .ck-ix-step .ck-index-pin {
+  top: 4px;
+}
+.ck-ix-step:is(:hover, :focus-within) .ck-index-pin {
+  opacity: 1;
+}
+.ck-index[data-layout="queue"] .ck-ix-number {
+  font-size: 16px;
+  font-weight: 550;
+  letter-spacing: -0.03em;
+}
+.ck-index[data-layout="queue"] .ck-index-row > button:first-child {
+  padding-left: 6px;
+  gap: 7px;
+}
+@container (max-width:260px) {
+  .ck-index .ck-index-row > button:first-child {
+    padding-inline: 6px 30px;
+    gap: 6px;
+  }
+  .ck-index .ck-index-row time {
+    display: none;
+  }
+  .ck-index .ck-ix-team small {
+    font-size: 11px;
+  }
+  .ck-index .ck-ix-matrix {
+    font-size: 11px;
+  }
+  .ck-index .ck-ix-matrix th:first-child {
+    width: 30%;
+  }
+  .ck-index .ck-ix-directory .ck-ix-faces > * + * {
+    margin-left: -6px;
+  }
+  .ck-index[data-layout="timeline"] .ck-index-row > button:first-child {
+    gap: 10px;
+  }
+}
+
+.ck-index-scroll .ck-ix-team button:not([aria-pressed="true"]):hover {
+  background: var(--si-wash);
+}
+.ck-index[data-layout="team"] .ck-index-row > button:first-child {
+  padding-block: 10px;
+}
+.ck-index .ck-ix-pins .ck-index-row > button:first-child {
+  padding: 15px 34px 15px 13px;
+  align-items: flex-start;
+}
+.ck-index .ck-ix-pins .ck-index-row time {
+  display: none;
+}
+.ck-index .ck-ix-pins .ck-index-signal {
+  margin-top: 6px;
+}
+.ck-index .ck-ix-pins .ck-index-row .ck-ix-copy small {
+  margin-top: 5px;
+}
+.ck-index .ck-ix-directory button[aria-current="true"] {
+  background: color-mix(in srgb, var(--si-accent) 9%, var(--si-bg));
+}
+.ck-index .ck-ix-heading {
+  min-height: 32px;
+}
+.ck-index .ck-ix-queue {
+  position: relative;
+}
+.ck-index .ck-ix-queue .ck-index-row > button:first-child {
+  padding-right: 58px;
+}
+.ck-index .ck-ix-queue .ck-index-row time {
+  display: none;
+}
+.ck-index .ck-ix-queue .ck-index-pin {
+  right: 29px;
+}
+.ck-index .ck-ix-promote {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  color: var(--si-quiet);
+}
+.ck-index .ck-ix-promote:hover {
+  color: var(--si-accent);
+}
+.ck-index .ck-ix-queue .ck-index-row > button:first-child .ck-ix-number {
+  font-size: 14px;
+}
+.ck-index .ck-ix-queue .ck-index-row > button:first-child .ck-index-signal {
+  display: none;
+}
+.ck-index .ck-ix-queue[data-status="waiting"] .ck-ix-number {
+  color: var(--si-accent);
+  font-weight: 690;
+}
+.ck-index .ck-index-row .ck-ix-copy b {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ck-index .ck-ix-step b,
+.ck-index .ck-ix-directory b {
+  white-space: normal;
+}
+.ck-index .ck-ix-copy .ck-ix-stamp {
+  display: none;
+}
+@container (max-width:260px) {
+  .ck-index .ck-ix-copy .ck-ix-stamp {
+    display: block;
+  }
+  .ck-index .ck-ix-copy b {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+}
+
+@container (max-width: 260px) {
+  .ck-index[data-layout="periods"] .ck-index-scroll section {
+    margin-bottom: 5px;
+  }
+  .ck-index[data-layout="periods"] .ck-index-row > button:first-child {
+    padding-block: 5px;
+  }
+}
+
+.ck-index-scroll {
+  scroll-padding-block: 8px;
+}
+.ck-index-group[aria-expanded="false"] .ck-ix-chevron {
+  transform: rotate(-90deg);
+}
+.ck-index label:focus-within > svg {
+  color: var(--si-accent);
+}
+.ck-index .ck-index-pin:is(:hover, :focus-visible) {
+  color: var(--si-accent);
+}
+.ck-index .ck-index-row[data-active="true"] .ck-ix-copy b {
+  font-weight: 640;
+}
+@media (hover: none), (pointer: coarse) {
+  .ck-index .ck-index-pin {
+    opacity: 1;
+  }
+  .ck-index :is(.ck-index-group, .ck-index-pin, header button) {
+    min-height: 36px;
+    min-width: 34px;
+  }
+  .ck-index input {
+    font-size: 16px;
+  }
+  .ck-index label {
+    height: 40px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-index button,
+  .ck-index-row,
+  .ck-index label {
+    transition:
+      background-color 125ms ease-out,
+      color 105ms ease-out;
+  }
+  .ck-index label:focus-within {
+    background-color: color-mix(in srgb, var(--si-accent) 6%, var(--si-bg));
+  }
+  .ck-index .ck-index-pin {
+    transition:
+      opacity 100ms ease-out,
+      color 110ms ease-out;
+  }
+  .ck-index .ck-ix-chevron,
+  .ck-index .ck-index-pin svg,
+  .ck-index .ck-ix-directory button > svg:last-child,
+  .ck-index header button > svg {
+    transition: transform 155ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ck-index .ck-index-pin[aria-pressed="true"] svg {
+    transform: rotate(20deg);
+  }
+  .ck-index .ck-index-pin:active svg,
+  .ck-index header button:active > svg {
+    transform: scale(0.85);
+  }
+  .ck-ix-directory button:is(:hover, :focus-visible) > svg:last-child {
+    transform: translateX(2px);
+  }
+}
+.ck-index-portrait {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+}
+.ck-index-portrait > :is(img, svg) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* A project reads as a tree, priorities as stages, history as a timeline. */
+.ck-index[data-layout="folders"] section {
+  position: relative;
+}
+.ck-index[data-layout="folders"] section:has([aria-expanded="true"])::before {
+  content: "";
+  position: absolute;
+  inset: 32px auto 12px 16px;
+  width: 1px;
+  background: var(--si-line);
+  pointer-events: none;
+}
+.ck-index[data-layout="folders"] .ck-index-row {
+  margin-inline-start: 24px;
+}
+.ck-index[data-layout="folders"] .ck-index-group {
+  color: var(--si-ink);
+  font-size: 13px;
+  font-weight: 620;
+}
+.ck-index[data-layout="folders"] .ck-index-group svg:first-child {
+  color: var(--si-accent);
+  fill: color-mix(in srgb, currentColor 10%, transparent);
+}
+.ck-index section[data-stage="waiting"] {
+  --si-stage: var(--ck-warning, #a24b1d);
+}
+.ck-index section[data-stage="running"] {
+  --si-stage: var(--ck-success, #267160);
+}
+.ck-index section[data-stage] .ck-index-group {
+  color: color-mix(in srgb, var(--si-stage, var(--si-quiet)) 78%, var(--si-ink));
+  background: color-mix(in srgb, currentColor 7%, var(--si-bg));
+}
+.ck-index section[data-stage] .ck-index-group:hover {
+  background: color-mix(in srgb, currentColor 12%, var(--si-bg));
+}
+.ck-index section[data-stage] .ck-index-group small {
+  color: inherit;
+  font-weight: 620;
+}
+.ck-index section[data-stage] .ck-index-signal {
+  position: absolute;
+  clip-path: inset(50%);
+}
+.ck-index section[data-stage] .ck-index-row {
+  margin-inline-start: 18px;
+}
+.ck-index .ck-index-row > button:first-child:has(time) time {
+  min-width: 28px;
+  text-align: end;
+}
+
+/* Two cut registration marks pick out the active portrait even without colour. */
+.ck-ix-target {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+}
+.ck-ix-target::before,
+.ck-ix-target::after {
+  content: "";
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 0 solid var(--si-accent);
+  opacity: 0;
+  pointer-events: none;
+}
+.ck-ix-target::before {
+  top: -2px;
+  left: -3px;
+  border-width: 1.5px 0 0 1.5px;
+  transform: translate(-3px, -3px);
+}
+.ck-ix-target::after {
+  right: -3px;
+  bottom: -2px;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translate(3px, 3px);
+}
+.ck-ix-team [aria-pressed="true"] .ck-ix-target::before,
+.ck-ix-team [aria-pressed="true"] .ck-ix-target::after {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-ix-target::before, .ck-ix-target::after {
+    transition:
+      transform var(--ck-settle, 200ms) var(--ck-ease-out, cubic-bezier(.23,1,.32,1)),
+      opacity var(--ck-fast, 120ms) ease-out;
+  }
+}
+.ck-ix-team button:focus-visible .ck-ix-target::before,
+.ck-ix-team button:focus-visible .ck-ix-target::after {transition: none}

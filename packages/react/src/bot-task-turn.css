@@ -1,0 +1,396 @@
+.ck-turn {
+  --turn-ink: var(--ck-ink, #242523);
+  --turn-muted: var(--ck-muted, #656561);
+  --turn-soft: var(--ck-soft, #f1f1ee);
+  --turn-accent: color-mix(
+    in srgb,
+    var(--ck-accent, #2f54bf) 78%,
+    var(--turn-ink)
+  );
+  font-size: 12px;
+  text-align: start;
+  max-width: 58ch;
+  min-width: 0;
+  color: var(--turn-muted);
+  margin-block: 4px 0;
+}
+.ck-turn button,
+.ck-turn textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 4px 7px;
+  border-radius: 7px;
+  min-width: 0;
+  max-width: 100%;
+}
+.ck-turn button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  line-height: 1.35;
+  min-height: 28px;
+  font-weight: 540;
+}
+.ck-turn small {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--turn-muted);
+}
+.ck-turn svg {
+  flex: none;
+}
+.ck-turn button:hover:not(:disabled),
+.ck-turn button[aria-pressed="true"] {
+  color: var(--turn-ink);
+  background: var(--turn-soft);
+}
+.ck-turn button:disabled {
+  opacity: 0.62;
+}
+.ck-turn-line {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+.ck-turn .ck-turn-line .ck-turn-pause {
+  flex: none;
+  width: 32px;
+  min-height: 32px;
+  color: var(--turn-ink);
+}
+.ck-turn .ck-turn-route {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  justify-content: flex-start;
+  text-align: start;
+  gap: 4px;
+}
+.ck-turn-route strong {
+  color: var(--turn-ink);
+  font-weight: 600;
+}
+.ck-turn-route .ck-turn-state {
+  margin-left: 3px;
+}
+.ck-turn-route .ck-turn-verb,
+.ck-turn-route .ck-turn-state {
+  flex: none;
+}
+.ck-turn[data-status] {
+  container: turn / inline-size;
+}
+.ck-turn-detail {
+  overflow-wrap: anywhere;
+}
+.ck-turn-detail p {
+  margin: 0;
+  white-space: pre-wrap;
+}
+.ck-turn[data-status="running"] .ck-turn-route,
+.ck-turn .ck-turn-buttons button:first-child {
+  color: var(--turn-accent);
+}
+.ck-turn-detail,
+.ck-turn form {
+  display: grid;
+  gap: 7px;
+  border-inline-start: 2px solid var(--ck-line, #ddd);
+  padding-left: 10px;
+  margin: 5px 0 5px 12px;
+}
+.ck-turn-detail p {
+  color: var(--turn-ink);
+  font-size: 13px;
+}
+.ck-turn form {
+  border-color: var(--turn-accent);
+}
+.ck-turn-buttons,
+.ck-turn-people,
+.ck-turn-send {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.ck-turn-buttons:empty {
+  display: none;
+}
+.ck-turn-buttons button.ck-turn-close {
+  margin-left: auto;
+}
+.ck-turn .ck-turn-people button {
+  gap: 7px;
+  text-align: start;
+  padding: 6px 9px;
+}
+.ck-turn-people button small {
+  display: block;
+  font-weight: 400;
+}
+.ck-turn .ck-turn-people button[aria-pressed="true"] {
+  background: color-mix(
+    in srgb,
+    var(--turn-accent) 10%,
+    var(--ck-panel, white)
+  );
+  color: var(--turn-accent);
+}
+.ck-turn form textarea {
+  resize: vertical;
+  width: 100%;
+  background: var(--turn-soft);
+  padding: 9px 10px;
+  color: var(--turn-ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.ck-turn .ck-turn-send {
+  justify-content: space-between;
+  gap: 7px;
+}
+.ck-turn-send button[type="submit"],
+.ck-turn-send button[type="submit"]:hover:not(:disabled) {
+  background: var(--turn-ink);
+  color: var(--ck-panel, white);
+  padding: 7px 11px;
+}
+.ck-bd-scroll article[data-mine="true"] .ck-turn[data-active="false"] {
+  text-align: end;
+  margin-left: auto;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ck-bd-scroll article:not(:last-of-type) .ck-turn[data-active="false"] {
+    position: absolute;
+    right: 0;
+    top: 27px;
+    margin: 0;
+  }
+  .ck-bd-scroll
+    article[data-mine="true"]:not(:last-of-type)
+    .ck-turn[data-active="false"] {
+    left: 0;
+    right: auto;
+  }
+  .ck-bd-scroll
+    article:not(:last-of-type)
+    .ck-turn[data-active="false"]
+    button {
+    font-size: 0;
+    gap: 0;
+  }
+  .ck-bd-scroll
+    article:not(:last-of-type):not(:hover):not(:focus-within)
+    .ck-turn[data-active="false"] {
+    opacity: 0;
+  }
+}
+.ck-bd-scroll article {
+  position: relative;
+}
+.ck-bd-scroll article:not(:last-of-type) .ck-turn[data-active="false"] button {
+  background: var(--bd-paper);
+}
+.ck-bd-scroll
+  article:not(:last-of-type)
+  .ck-turn[data-active="false"]
+  button:hover {
+  background: var(--bd-soft);
+}
+.ck-handoff-turn .ck-handoff-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 6px 0 12px;
+  font-size: 13px;
+}
+.ck-handoff-turn .ck-handoff-message > div {
+  background: var(--rel-soft);
+  padding: 8px 12px;
+  border-radius: 3px 14px 14px;
+}
+.ck-handoff-message strong {
+  font-size: 12px;
+  color: var(--rel-blue);
+}
+.ck-handoff-turn .ck-turn {
+  margin: 0 auto 10px 23px;
+}
+.ck-handoff-turn .ck-turn button {
+  font-size: 12px;
+  min-height: 30px;
+  padding: 5px 7px;
+  gap: 5px;
+  display: inline-flex;
+}
+.ck-handoff-turn .ck-turn small {
+  font-size: 11.5px;
+}
+.ck-handoff-turn .ck-handoff-reset {
+  color: var(--rel-blue);
+  margin-left: auto;
+}
+.ck-handoff-reset:hover {
+  background: var(--rel-soft);
+}
+@container (max-width:335px) {
+  .ck-handoff-turn .ck-turn {
+    margin-left: 0;
+  }
+  .ck-handoff-turn .ck-turn form {
+    margin-left: 2px;
+  }
+}
+.ck-turn-wait {
+  display: block;
+  margin-inline-start: 8px;
+}
+@container (max-width: 310px) {
+  .ck-turn form .ck-turn-buttons:first-child {
+    flex-wrap: nowrap;
+  }
+  .ck-turn form .ck-turn-buttons:first-child button {
+    padding-inline: 5px;
+  }
+  .ck-turn form .ck-turn-buttons:first-child button[aria-pressed] svg {
+    display: none;
+  }
+}
+
+/* The disclosure and the task state always travel together in a narrow row. */
+.ck-turn .ck-turn-route .ck-turn-state {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  font-size: 11.5px;
+  gap: 3px;
+}
+.ck-turn .ck-turn-route strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ck-turn .ck-turn-route[aria-expanded="true"] .ck-turn-state > svg:last-child {
+  transform: rotate(180deg);
+}
+@container turn (max-width: 350px) {
+  .ck-turn-route .ck-turn-state > span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .ck-turn-line .ck-turn-route {
+    gap: 3px;
+    padding-inline: 3px;
+  }
+  .ck-turn .ck-turn-buttons .ck-turn-cancel > span {
+    display: none;
+  }
+}
+@container turn (min-width: 351px) {
+  .ck-turn .ck-turn-buttons .ck-turn-cancel > svg,
+  .ck-turn-full-route {
+    display: none;
+  }
+}
+
+.ck-turn[data-status="failed"] .ck-turn-sign,
+.ck-turn[data-status="failed"] .ck-turn-state {
+  color: var(--bd-copper, var(--turn-accent));
+}
+.ck-turn[data-status="done"] .ck-turn-sign {
+  color: var(--bd-teal, var(--turn-accent));
+}
+.ck-turn .ck-turn-route .ck-turn-sign {
+  margin-inline-end: 2px;
+}
+.ck-turn[data-status] .ck-turn-buttons button {
+  font-size: 12px;
+  min-height: 31px;
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+.ck-turn:is([data-status="paused"], [data-status="failed"])
+  .ck-turn-buttons
+  button:first-child {
+  background: color-mix(in srgb, var(--turn-accent) 9%, transparent);
+}
+.ck-turn .ck-turn-wait {
+  font-size: 12px;
+  margin-block: 1px 6px;
+}
+@container (max-width:340px) {
+  .ck-turn[data-status] .ck-turn-buttons {
+    gap: 2px;
+  }
+  .ck-turn[data-status] .ck-turn-buttons button {
+    padding-inline: 5px;
+    gap: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-turn[data-status="running"] .ck-turn-sign {
+    animation: ck-rotate-turn 3s linear infinite;
+  }
+  @keyframes ck-rotate-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+.ck-turn-filter {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-inline: 9px;
+  border-radius: 8px;
+  color: var(--turn-muted);
+  background: var(--turn-soft);
+}
+.ck-turn-filter:focus-within {
+  box-shadow: inset 0 0 0 1px var(--turn-accent);
+}
+.ck-turn .ck-turn-filter input[type="search"] {
+  width: 100%;
+  min-width: 0;
+  min-height: 34px;
+  padding: 0;
+  border: none;
+  color: var(--turn-ink);
+  background: transparent;
+  outline: none;
+  box-shadow: none;
+  font: inherit;
+}
+.ck-turn .ck-turn-people[data-large] {
+  display: grid;
+  grid-auto-rows: 46px;
+  gap: 2px;
+  max-height: 142px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  scroll-snap-type: y proximity;
+}
+.ck-turn .ck-turn-people[data-large] button {
+  justify-content: flex-start;
+  scroll-snap-align: start;
+}
+.ck-turn .ck-turn-people[data-large] button > span,
+.ck-turn .ck-turn-people[data-large] button > span small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ck-turn .ck-turn-people[data-large] button > svg.lucide-check {
+  flex: none;
+  margin-left: auto;
+  color: var(--turn-accent);
+}

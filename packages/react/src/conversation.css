@@ -1,0 +1,957 @@
+.ck-talk {
+  font: inherit;
+  color: var(--ck-ink, #28372f);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.ck-talk :is(button, input, textarea, select),
+.ck-talk button {
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  max-width: 100%;
+  padding: 8px 11px;
+  background: var(--ck-panel, #fffefa);
+  border: 1px solid var(--ck-line, #d7dfd4);
+  border-radius: var(--ck-control-radius, 8px);
+}
+.ck-talk button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  min-height: 36px;
+  text-align: left;
+}
+.ck-talk button:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.ck-talk button:not(:disabled):hover,
+.ck-talk button[aria-pressed="true"] {
+  background: var(--ck-soft, #e6efdd);
+}
+.ck-talk :focus-visible {
+  outline: 2px solid var(--ck-accent, #54784b);
+  outline-offset: 2px;
+}
+.ck-talk small {
+  display: block;
+  color: var(--ck-muted, #566656);
+  font-size: 12px;
+}
+.ck-talk pre {
+  white-space: pre-wrap;
+}
+.ck-talk summary {
+  cursor: pointer;
+}
+.ck-inline,
+.ck-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0;
+}
+.ck-inline > span,
+.ck-inline > input {
+  flex: 1;
+  min-width: 0;
+}
+.ck-composer {
+  border: 1px solid var(--ck-line, #cdd7ca);
+  background: var(--ck-panel, #fffefa);
+  border-radius: var(--ck-radius, 18px);
+  padding: 10px;
+}
+.ck-composer textarea {
+  display: block;
+  width: 100%;
+  border: 0;
+  background: transparent;
+}
+.ck-composer .ck-inline {
+  margin-bottom: 0;
+}
+.ck-composer button.ck-send,
+.ck-composer button.ck-send:not(:disabled):hover {
+  margin-left: auto;
+  border-radius: 50%;
+  padding: 9px;
+  background: var(--ck-dark, #324b39);
+  color: #fff;
+  border: none;
+}
+.ck-thread {
+  display: grid;
+}
+.ck-thread > div[data-role="user"] {
+  justify-self: end;
+  background: var(--ck-soft, #e6efdd);
+  padding: 10px 15px;
+  max-width: 86%;
+  border-radius: 17px 17px 4px 17px;
+}
+.ck-thread p {
+  white-space: pre-wrap;
+  margin: 3px 0;
+}
+.ck-conversations {
+  display: grid;
+  gap: 4px;
+}
+.ck-conversations button {
+  border-color: transparent;
+  padding: 12px;
+  gap: 12px;
+  font-weight: 560;
+}
+.ck-conversations svg {
+  flex: none;
+  color: var(--ck-muted, #566656);
+}
+.ck-conversations button[data-progress="failed"] > svg {
+  color: var(--ck-danger, #b03c21);
+}
+.ck-conversations button:is([data-progress="running"], [data-progress="completed"]) > svg {
+  color: var(--ck-success, #32785a);
+}
+.ck-conversations button small {
+  font-weight: 400;
+}
+.ck-conversations button[aria-pressed="true"] {
+  color: var(--ck-ink, #28372f);
+  font-weight: 620;
+}
+.ck-composer {
+  container-type: inline-size;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ck-ink, #24382b) 5%, transparent);
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.ck-composer:focus-within {
+  border-color: color-mix(in srgb, var(--ck-accent, #54784b) 65%, var(--ck-line, #cdd7ca));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ck-accent, #54784b) 9%, transparent);
+}
+.ck-composer textarea {
+  field-sizing: content;
+  max-height: 210px;
+  line-height: 1.55;
+  font-size: 15px;
+  padding: 8px;
+  resize: none;
+  min-height: 64px;
+}
+.ck-composer > textarea:focus-visible {
+  outline: none;
+}
+.ck-composer-tools,
+.ck-composer-chips {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.ck-composer-tools > button:not(.ck-send) {
+  color: var(--ck-muted, #546159);
+  border: 0;
+  min-height: 34px;
+  min-width: 34px;
+  background: transparent;
+  padding: 7px;
+  border-radius: 9px;
+  justify-content: center;
+}
+.ck-composer-tools > button:is(:hover, [data-state="open"]):not(.ck-send) {
+  background: var(--ck-soft, #edf1eb);
+  color: var(--ck-ink, #27392f);
+}
+.ck-composer-tools > button:active {
+  transform: scale(0.96);
+}
+.ck-composer-space {
+  flex: 1;
+}
+.ck-composer-tools button.ck-send,
+.ck-composer-tools button.ck-send:not(:disabled):hover {
+  margin-left: 4px;
+  padding: 8px;
+  min-height: 34px;
+  transition:
+    opacity 140ms,
+    transform 110ms;
+}
+.ck-composer-tools button.ck-send:disabled {
+  opacity: 0.35;
+}
+.ck-composer-chips {
+  gap: 6px;
+  padding: 5px;
+}
+.ck-composer-chips button {
+  padding: 4px 8px;
+  min-height: 28px;
+  font-size: 12px;
+  border-color: transparent;
+  background: var(--ck-soft, #ebf0e9);
+  border-radius: 9px;
+}
+.ck-composer-chips button .ck-p-mark,
+.ck-composer-chips button .ck-char-svg {
+  width: 18px;
+  height: 18px;
+  box-shadow: none;
+  background: transparent;
+}
+.ck-composer[data-density="compact"] textarea {
+  min-height: 46px;
+  font-size: 14px;
+}
+@container (max-width:345px) {
+  .ck-composer-tools {
+    gap: 1px;
+  }
+  .ck-composer-tools button[data-variant="compact"] {
+    max-width: 102px;
+  }
+  .ck-composer-tools button[data-variant="compact"] svg:first-child {
+    display: none;
+  }
+}
+@container (max-width:344px) {
+  .ck-composer-tools button[data-variant="compact"] {
+    flex: 0 0 30px;
+    justify-content: center;
+  }
+  .ck-composer-tools button[data-variant="compact"] svg:first-child {
+    display: block;
+  }
+  .ck-composer-tools button[data-variant="compact"] :is(span, svg:last-child) {
+    display: none;
+  }
+  .ck-composer-tools > button:not(.ck-send) {
+    min-width: 28px;
+    padding: 5px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-composer,
+  .ck-composer button {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+.ck-talk :is(input, textarea)::placeholder {
+  color: var(--ck-muted, #657468);
+  opacity: 1;
+}
+.ck-queue header,
+.ck-message-head,
+.ck-call summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ck-queue header {
+  justify-content: space-between;
+  padding-block: 0 12px;
+}
+.ck-queue header strong {
+  font-size: 15px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+}
+.ck-queue .ck-inline {
+  padding-block: 8px;
+  margin: 0;
+  border-top: 1px solid var(--ck-line, #ddd);
+}
+.ck-queue .ck-inline[draggable="true"] > svg {
+  cursor: grab;
+}
+.ck-queue .ck-inline[data-grabbed="true"] {
+  background: var(--ck-soft, #eee);
+}
+.ck-queue .ck-inline small {
+  font-variant-numeric: tabular-nums;
+  margin-right: 6px;
+}
+.ck-queue .ck-inline button,
+.ck-message-head button {
+  border: none;
+  background: none;
+  min-height: 32px;
+  padding: 7px;
+  color: var(--ck-muted, #575e56);
+  font-size: 12px;
+}
+.ck-queue .ck-inline button:disabled {
+  visibility: hidden;
+}
+.ck-announce {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.ck-attachments button {
+  font-size: 13px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: 9px;
+  gap: 7px;
+}
+.ck-attachments button svg {
+  flex: none;
+}
+.ck-attachments button :last-child {
+  margin-left: auto;
+}
+.ck-message-head {
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.ck-message-head button {
+  margin-left: auto;
+  min-width: 30px;
+  justify-content: center;
+}
+.ck-thread [data-role="user"] .ck-message-head {
+  font-size: 12px;
+  opacity: 0.92;
+  margin-bottom: 3px;
+}
+.ck-thread [data-role="user"] small:empty {
+  display: none;
+}
+.ck-thread [data-role="user"] .ck-message-head button {
+  color: inherit;
+  border: 1px solid currentColor;
+  background: transparent;
+  min-height: 26px;
+  padding: 3px 6px;
+}
+.ck-thread [data-role="assistant"] p {
+  max-width: 64ch;
+  line-height: 1.65;
+  font-size: 15px;
+}
+.ck-thread [data-role="assistant"] {
+  max-width: 100%;
+  justify-self: start;
+  width: 100%;
+}
+.ck-thread {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+.ck-thread .ck-writing {
+  display: inline-block;
+  width: 6px;
+  height: 1em;
+  background: currentColor;
+  vertical-align: -0.12em;
+  margin-left: 3px;
+  opacity: 0.6;
+}
+.ck-talk.ck-call {
+  border-block: 1px solid var(--ck-line, #ddd);
+  font-size: 14px;
+}
+.ck-call summary {
+  list-style: none;
+  padding: 12px 0;
+}
+.ck-call summary::-webkit-details-marker {
+  display: none;
+}
+.ck-call summary span {
+  flex: 1;
+  font:
+    600 14px/1.5 var(--ck-font, system-ui);
+}
+.ck-call summary span small {
+  font-weight: 400;
+  margin-top: 2px;
+}
+.ck-call summary > svg {
+  flex: none;
+}
+.ck-call[open] summary > svg:last-child {
+  transform: rotate(90deg);
+}
+.ck-call summary > small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ck-call summary > small:before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.ck-call[data-status="completed"] summary small:before {
+  background: var(--ck-success, #39855b);
+}
+.ck-call[data-status="failed"] summary small:before {
+  background: var(--ck-danger, #cf4326);
+}
+.ck-call > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 10px;
+  padding: 0 0 12px;
+}
+.ck-call > div > small {
+  grid-column: 1/-1;
+}
+.ck-call section {
+  background: var(--ck-soft, #ecefe7);
+  border-radius: var(--ck-radius, 10px);
+  padding: 11px;
+  font-size: 12px;
+}
+.ck-call section pre {
+  margin: 8px 0 0;
+  font:
+    13px/1.45 ui-monospace,
+    monospace;
+  max-height: 220px;
+  overflow: auto;
+}
+.ck-branch > .ck-inline {
+  margin-top: 18px;
+  border-top: 1px solid var(--ck-line, #ddd);
+  padding-top: 10px;
+  font-size: 13px;
+}
+.ck-conversations button[data-progress="waiting"] > svg {
+  color: var(--ck-accent, #995228);
+}
+.ck-conversations button span {
+  display: grid;
+  gap: 2px;
+  line-height: 1.4;
+}
+.ck-talk .ck-composer-tools button {
+  transition:
+    background-color 0.12s,
+    transform 0.12s;
+}
+.ck-composer-tools button:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.ck-talk .ck-composer-chips button {
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 510;
+  padding: 5px 8px;
+  min-height: 30px;
+}
+.ck-composer .ck-composer-chips button .ck-char-svg {
+  width: 21px;
+  height: 21px;
+}
+.ck-talk .ck-composer-chips {
+  gap: 5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-writing {
+    animation: ck-writing 1.3s ease-in-out infinite alternate;
+  }
+  @keyframes ck-writing {
+    to {
+      opacity: 0.12;
+    }
+  }
+  .ck-composer-chips button {
+    animation: ck-chip-in 0.16s cubic-bezier(0.2, 0.75, 0.24, 1);
+  }
+  @keyframes ck-chip-in {
+    from {
+      transform: translateY(3px);
+      opacity: 0.4;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-talk .ck-composer-tools button {
+    transition: none;
+  }
+  .ck-composer-tools button:active:not(:disabled) {
+    transform: none;
+  }
+}
+
+.ck-composer .ck-composer-tools button.ck-send {
+  margin-left: 2px;
+  width: 34px;
+  height: 34px;
+  min-height: 34px;
+  justify-content: center;
+  flex: none;
+}
+.ck-composer-tools button[data-variant="compact"] {
+  max-width: min(184px, 38cqi);
+}
+.ck-dictation {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding-left: 7px;
+  color: var(--ck-ink);
+  font-size: 13px;
+}
+.ck-dictation span {
+  flex: 1;
+}
+.ck-dictation button {
+  padding: 7px;
+  min-height: 32px;
+  background: none;
+  border: none;
+}
+.ck-dictation button:last-child:not(:only-of-type) {
+  background: var(--ck-dark, #202120);
+  color: white;
+  border-radius: 50%;
+}
+@container (max-width:390px) {
+  .ck-composer-tools > button:not(.ck-send) {
+    padding-inline: 5px;
+    min-width: 29px;
+  }
+  .ck-composer-tools {
+    gap: 1px;
+  }
+}
+@container (max-width:344px) {
+  .ck-composer .ck-composer-tools > button:not(.ck-send) {
+    width: 29px;
+    min-width: 0;
+    flex: 0 1 29px;
+    padding-inline: 3px;
+  }
+  .ck-composer .ck-composer-tools > button svg {
+    flex: none;
+  }
+  .ck-composer-tools {
+    flex-wrap: nowrap;
+  }
+}
+
+.ck-composer-context:empty {
+  display: none;
+}
+.ck-composer-context {
+  /* Four complete rows in the standalone example. Embedded chats reserve
+     room for history and keep all rows reachable by focus and scroll. */
+  --ck-context-rows: 4;
+  --ck-chip-size: 32px;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 4px;
+  max-height: calc(var(--ck-context-rows) * (var(--ck-chip-size) + 4px));
+  scroll-padding: 2px;
+  scroll-snap-type: y proximity;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  padding: 2px;
+}
+.ck-composer textarea {
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ck-hub .ck-composer-context {
+  --ck-context-rows: 2;
+}
+.ck-hud .ck-composer-context {
+  --ck-context-rows: 2;
+  --ck-chip-size: 26px;
+}
+@container companion (max-height: 440px) {
+  .ck-hub > .ck-composer .ck-composer-context:not(:empty) {
+    --ck-chip-size: 28px;
+    max-height: 32px;
+  }
+}
+.ck-attachments[data-compact] {
+  max-height: 156px;
+  overflow: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  padding: 2px;
+}
+.ck-composer-context :is(.ck-attachments, .ck-composer-chips) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: 4px;
+  max-height: none;
+  overflow: visible;
+}
+.ck-composer-context :is(.ck-attachments, .ck-composer-chips) button,
+.ck-attachments[data-compact] button {
+  flex: 0 1 auto;
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  height: var(--ck-chip-size, 32px);
+  min-height: 0;
+  padding: 2px 7px;
+  gap: 5px;
+  font-size: 12px;
+  scroll-snap-align: start;
+}
+.ck-composer-context button:focus-visible,
+.ck-attachments[data-compact] button:focus-visible {
+  outline-offset: -2px;
+}
+.ck-composer-context button > svg {
+  flex: none;
+}
+.ck-composer-context button > span:last-of-type,
+.ck-attachments[data-compact] button > span:last-of-type {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ck-composer-context .ck-attachments small,
+.ck-attachments[data-compact] small {
+  display: none;
+}
+.ck-attachments[data-compact] button {
+  font-size: 12px;
+  padding-inline: 6px;
+  gap: 4px;
+}
+.ck-attachments[data-compact] button svg {
+  width: 15px;
+  height: 15px;
+}
+.ck-call {
+  container: ck-call / inline-size;
+}
+.ck-call summary > small {
+  flex: none;
+}
+.ck-call section {
+  min-width: 0;
+}
+.ck-call summary > svg:last-child {
+  transition: transform 140ms;
+}
+@container ck-call (max-width: 345px) {
+  .ck-call summary {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 3px 9px;
+  }
+  .ck-call summary > small {
+    grid-area: 2 / 2;
+  }
+  .ck-call summary svg:last-child {
+    grid-area: 1 / 3 / 3;
+  }
+}
+.ck-talk-results,
+.ck-talk-session {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 12px;
+}
+.ck-talk-results {
+  border-top: 1px solid var(--ck-line, #d7dfd4);
+}
+.ck-talk-session > div {
+  display: grid;
+  gap: 3px;
+}
+.ck-talk-session > button,
+.ck-talk-session > button:hover:not(:disabled) {
+  background: var(--ck-dark, #28372f);
+  color: white;
+}
+.ck-talk-session > button:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+.ck-conversations button[data-progress="waiting"] small {
+  color: color-mix(
+    in srgb,
+    var(--ck-accent, #995228) 68%,
+    var(--ck-ink, #28372f)
+  );
+  font-weight: 550;
+}
+.ck-queue .ck-inline button:not(:disabled) {
+  color: var(--ck-ink, #28372f);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ck-call summary > svg:last-child {
+    transition: none;
+  }
+}
+@container (max-width:344px) {
+  .ck-composer .ck-composer-tools button.ck-p-trigger:has(> b) {
+    position: relative;
+    margin-inline-end: 4px;
+  }
+  .ck-composer-tools .ck-p-trigger > b {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: -2px;
+    font: 650 10px/15px var(--ck-font, system-ui);
+    padding: 0 4px;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--ck-panel, white);
+  }
+}
+
+@container (min-width:275px) and (max-width:344px) {
+  .ck-composer
+    .ck-composer-tools
+    > button.ck-p-trigger[data-variant="compact"]:not(.ck-send) {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: calc(100% - 167px);
+    padding-inline: 4px;
+    gap: 3px;
+  }
+  .ck-composer
+    .ck-composer-tools
+    button.ck-p-trigger[data-variant="compact"]
+    > span {
+    display: inline-block;
+    min-width: 0;
+    font-size: 12px;
+  }
+  .ck-composer-tools .ck-p-trigger[data-variant="compact"] svg:first-child {
+    display: none;
+  }
+}
+
+.ck-composer .ck-composer-tools .ck-send[aria-busy="true"] {
+  opacity: 0.8;
+  cursor: progress;
+}
+.ck-talk :is(.ck-composer-chips, .ck-attachments) button > .lucide-x {
+  opacity: 0.67;
+}
+.ck-talk
+  :is(.ck-composer-chips, .ck-attachments)
+  button:is(:hover, :focus-visible)
+  > .lucide-x {
+  opacity: 1;
+}
+.ck-composer-context [data-chip]:is(:hover, :focus-visible) {
+  background: color-mix(
+    in srgb,
+    var(--ck-ink, #25312a) 10%,
+    var(--ck-panel, #fff)
+  );
+}
+@media (pointer: coarse) {
+  .ck-composer textarea,
+  .ck-composer[data-density="compact"] textarea,
+  .ck-search-talk input {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-talk .ck-attachments button[data-chip] {
+    animation: ck-chip-in 145ms cubic-bezier(0.2, 0.75, 0.24, 1);
+  }
+  .ck-talk button[data-chip] {
+    transition: background-color 120ms ease-out;
+  }
+  .ck-talk button[data-chip] > .lucide-x {
+    transition:
+      opacity 110ms ease-out,
+      transform 140ms ease-out;
+  }
+  .ck-talk button[data-chip]:active > .lucide-x {
+    transform: scale(0.8);
+  }
+  .ck-action-glyph path {
+    transition:
+      transform var(--ck-settle, 200ms) var(--ck-ease-out, cubic-bezier(.23,1,.32,1)),
+      opacity var(--ck-fast, 120ms) ease-out;
+  }
+  .ck-thread .ck-message-head button[data-copied="true"] svg path {
+    stroke-dasharray: 25;
+    animation: ck-copy-trace var(--ck-settle, 200ms) ease-out;
+  }
+  @keyframes ck-copy-trace {
+    from { stroke-dashoffset: 25; }
+  }
+  .ck-composer .ck-send[aria-busy="true"] > svg {
+    animation: ck-sending 0.82s linear infinite;
+  }
+  @keyframes ck-sending {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+
+.ck-composer .ck-composer-context[hidden] {
+  display: none;
+}
+.ck-composer button.ck-context-summary {
+  max-width: 100%;
+  min-height: 28px;
+  padding: 3px 6px;
+  background: var(--ck-soft, #eef3ea);
+  border: none;
+  font-size: 12px;
+  grid-column: 1/-1;
+  font-weight: 500;
+  color: var(--ck-muted, #526553);
+}
+.ck-context-summary svg {
+  color: var(--ck-accent, #54784b);
+}
+.ck-context-summary span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ck-context-summary svg {
+  flex: none;
+}
+.ck-hud .ck-composer[data-simple="true"]:has(.ck-context-summary) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ck-hud
+  .ck-composer[data-simple="true"]:has(.ck-context-summary)
+  .ck-composer-context {
+  width: 100%;
+}
+.ck-hud .ck-composer[data-simple="true"]:has(.ck-context-summary) textarea {
+  flex: 1;
+  min-width: 0;
+}
+.ck-talk .ck-file-ref {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--ck-soft, #eef3ea);
+  border-radius: 9px;
+}
+.ck-talk .ck-file-ref button {
+  min-width: 0;
+  background: none;
+  border: none;
+  gap: 5px;
+  padding: 4px 7px;
+}
+.ck-talk .ck-file-ref button:first-child {
+  flex: 1 1 auto;
+}
+.ck-talk .ck-file-ref button[data-chip] {
+  flex: none;
+  min-width: 28px;
+}
+.ck-talk .ck-file-ref button:not(:disabled):hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+.ck-file-summary {
+  font-size: 13px;
+  flex-basis: 100%;
+  padding-inline: 7px;
+}
+.ck-queue .ck-inline {
+  gap: 3px;
+}
+.ck-queue .ck-inline > span {
+  flex: 1 1 95px;
+}
+.ck-queue .ck-inline > input {
+  flex: 1 1 80px;
+}
+.ck-queue .ck-inline button {
+  padding: 4px;
+  min-width: 25px;
+  justify-content: center;
+}
+.ck-branch > [role="group"],
+.ck-draft-list {
+  max-height: 116px;
+  overflow: auto;
+}
+.ck-branch .ck-inline button,
+.ck-draft-list button {
+  font-size: 12px;
+  min-height: 30px;
+  padding: 4px 8px;
+}
+.ck-branch .ck-composer {
+  margin-top: 10px;
+}
+@container (max-width:344px) {
+  .ck-composer
+    .ck-composer-tools
+    > button.ck-p-trigger[data-variant="compact"]:not(.ck-send) {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: calc(100% - 164px);
+    gap: 2px;
+  }
+  .ck-composer
+    .ck-composer-tools
+    button.ck-p-trigger[data-variant="compact"]
+    > svg:first-child {
+    display: none;
+  }
+  .ck-composer
+    .ck-composer-tools
+    button.ck-p-trigger[data-variant="compact"]
+    > span {
+    display: inline-block;
+    min-width: 0;
+    font-size: 12px;
+  }
+  .ck-composer
+    .ck-composer-tools
+    button.ck-p-trigger[data-variant="compact"]
+    > span:has(+ .ck-p-short) {
+    display: none;
+  }
+}
+.ck-queue .ck-inline[data-queue-row]{flex-wrap:nowrap;align-items:center}
+.ck-queue .ck-inline[data-queue-row]>span,.ck-queue .ck-inline[data-queue-row]>input{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.ck-queue .ck-inline[data-queue-row]>button{flex:0 0 26px}
+.ck-queue .ck-inline[data-queue-row]>small{margin:0 3px 0 0}
+
+/* Geometry lives outside the motion query, so both symbols work without animation. */
+.ck-action-glyph { flex: none; }
+.ck-action-glyph path { transform-origin: 0 0; }
+.ck-send[data-action="send"] .ck-action-edges {
+  transform: translateX(6px) scaleX(.5);
+  opacity: 0;
+}
+.ck-send[data-action="send"] .ck-action-left {
+  transform: translate(12px,4px) rotate(45deg) translate(-7.5px,-6px);
+}
+.ck-send[data-action="send"] .ck-action-right {
+  transform: translate(12px,4px) rotate(-45deg) translate(-16.5px,-10px);
+}
+.ck-thread .ck-message-head button[data-copied="true"] {
+  color: var(--ck-success, #266748);
+  background: color-mix(in srgb, currentColor 9%, transparent);
+}

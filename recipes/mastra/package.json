@@ -1,0 +1,16 @@
+{
+  "name": "@companion-examples/mastra",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "@mastra/ai-sdk": "1.12.4",
+    "@mastra/core": "1.91.0",
+    "ai": "7.1.21",
+    "zod": "4.3.6"
+  },
+  "scripts": {
+    "test": "../../node_modules/.bin/tsx --test *.test.ts",
+    "check": "../../node_modules/.bin/tsc --noEmit -p tsconfig.json"
+  }
+}

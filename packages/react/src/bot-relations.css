@@ -1,0 +1,601 @@
+.ck-rel {
+  --rel-bg: var(--ck-panel, #fff);
+  --rel-ink: var(--ck-ink, #202120);
+  --rel-quiet: color-mix(in srgb, var(--rel-ink) 75%, var(--rel-bg));
+  --rel-line: var(--ck-line, #dddfde);
+  --rel-tint: color-mix(in srgb, var(--ck-accent, #2f54bf) 9%, var(--rel-bg));
+  --rel-blue: color-mix(in srgb, var(--ck-accent, #2f54bf) 72%, var(--rel-ink));
+  --rel-soft: var(--ck-soft, #f1f2f2);
+  --rel-gap: clamp(12px, 4%, 20px);
+  border: 1px solid var(--rel-line);
+  border-radius: var(--ck-radius, 12px);
+  background: var(--rel-bg);
+  padding: var(--rel-gap);
+  text-align: start;
+}
+.ck-rel[data-presentation="compact"] {
+  --rel-gap: 12px;
+}
+.ck-rel :where(strong, p, span, div, button, form) {
+  min-width: 0;
+}
+.ck-rel p {
+  margin: 0;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.ck-rel :is(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+  margin: 0;
+  background: none;
+  border: none;
+  letter-spacing: inherit;
+  max-width: 100%;
+}
+.ck-rel
+  :is(
+    button,
+    .ck-rel-caption,
+    .ck-rel-actions,
+    .ck-rel-owner,
+    .ck-rel-issue,
+    .ck-rel-head,
+    .ck-rel-by,
+    .ck-rel-pager,
+    .ck-rel-note,
+    .ck-rel-notes label
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ck-rel button {
+  font-size: 13px;
+  font-weight: 550;
+  line-height: 1.38;
+  min-height: 34px;
+  padding: 6px 10px;
+  border-radius: var(--ck-control-radius, 8px);
+  justify-content: center;
+  overflow-wrap: anywhere;
+}
+.ck-rel button:disabled {
+  color: var(--rel-quiet);
+}
+.ck-rel :is(small, time, .ck-rel-caption, .ck-rel-pager) {
+  color: var(--rel-quiet);
+  font: 480 12px/1.45 var(--ck-font, system-ui, sans-serif);
+}
+.ck-rel :is(time, .ck-rel-pager) {
+  font-variant-numeric: tabular-nums;
+}
+.ck-rel :where(strong) {
+  font-weight: 620;
+}
+.ck-rel svg {
+  flex: none;
+}
+.ck-rel svg.lucide {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+.ck-rel-head {
+  min-height: 34px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  gap: 6px;
+}
+.ck-rel-head > svg {
+  color: var(--rel-blue);
+}
+.ck-rel-head > strong {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  margin-inline-end: auto;
+}
+[data-ck-skin="press"] .ck-rel-head > strong {
+  font:
+    19px/1.3 Georgia,
+    serif;
+}
+.ck-rel-head > button {
+  color: var(--rel-quiet);
+  font-size: 12px;
+  padding: 6px 9px;
+}
+.ck-rel-head > button[aria-pressed="true"] {
+  background: var(--rel-tint);
+  color: var(--rel-blue);
+}
+.ck-rel-pager {
+  gap: 3px;
+}
+.ck-rel-pager button,
+.ck-rel-remove {
+  width: 32px;
+  height: 32px;
+  padding: 4px;
+  flex: none;
+}
+.ck-rel-row {
+  padding-block: 5px;
+}
+.ck-rel-row + .ck-rel-row {
+  border-top: 1px solid var(--rel-line);
+}
+.ck-rel .ck-rel-issue {
+  width: 100%;
+  padding: 10px 6px;
+  text-align: start;
+  font-size: 14px;
+  gap: 12px;
+}
+.ck-rel .ck-rel-issue > svg.lucide {
+  color: var(--rel-quiet);
+}
+.ck-rel-copy {
+  display: grid;
+  gap: 4px;
+  flex: 1;
+}
+.ck-rel-by {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 12px;
+  color: var(--rel-quiet);
+}
+.ck-rel-by span {
+  font-weight: 460;
+}
+.ck-rel-by time {
+  margin-inline-start: auto;
+}
+.ck-rel-by [data-kind="approval"] {
+  color: var(--ck-warning, #83500a);
+}
+.ck-rel-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin: 0 7px 2px 0;
+  background: var(--rel-blue);
+}
+.ck-rel-issue[aria-expanded="true"] > svg.lucide {
+  transform: rotate(-180deg);
+}
+.ck-rel-detail {
+  display: grid;
+  gap: 12px;
+  padding: 4px 8px 10px 50px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ck-rel[data-presentation="compact"] .ck-rel-detail {
+  padding: 4px 4px 0;
+}
+.ck-rel-detail p {
+  font-weight: 400;
+  font-size: 14px;
+  color: var(--rel-quiet);
+}
+.ck-rel .ck-rel-actions {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ck-rel-actions button {
+  background: var(--rel-soft);
+}
+.ck-rel .ck-rel-go {
+  background: var(--ck-dark, #212222);
+  color: #fff;
+  margin-inline-start: auto;
+}
+.ck-rel button.ck-rel-go:disabled {
+  background: var(--rel-soft);
+  color: var(--rel-quiet);
+}
+.ck-rel-owner {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ck-rel-cycle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  color: var(--rel-blue);
+  border-radius: 50%;
+  background: var(--rel-tint);
+  flex: none;
+}
+.ck-rel-cycle[data-paused="true"] {
+  color: var(--rel-quiet);
+  background: var(--rel-soft);
+}
+.ck-rel-editor {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ck-rel textarea,
+.ck-rel-notes label {
+  background: color-mix(in srgb, var(--rel-soft) 45%, var(--rel-bg));
+  border: 1px solid var(--rel-line);
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--ck-control-radius, 8px);
+  resize: vertical;
+}
+.ck-rel textarea::placeholder,
+.ck-rel input::placeholder {
+  color: var(--rel-quiet);
+}
+.ck-rel .ck-rel-empty {
+  padding: 18px 6px;
+  text-align: center;
+  color: var(--rel-quiet);
+}
+.ck-rel [role="alert"]:not(.ck-bot-fallback) {
+  font-size: 13px;
+  color: var(--ck-danger, #aa3224);
+}
+.ck-rel-notes label {
+  padding-block: 8px;
+  margin-bottom: 8px;
+}
+.ck-rel-notes input {
+  width: 100%;
+  padding: 0;
+}
+.ck-rel-note {
+  gap: 2px;
+  padding-block: 4px;
+}
+.ck-rel-note + .ck-rel-note {
+  border-top: 1px solid var(--rel-line);
+}
+.ck-rel .ck-rel-note-text {
+  flex: 1;
+  text-align: start;
+  font-weight: 440;
+  justify-content: space-between;
+  padding: 9px 6px;
+  font-size: 14px;
+}
+.ck-rel .ck-rel-note-text svg,
+.ck-rel .ck-rel-remove {
+  color: var(--rel-quiet);
+}
+.ck-rel-notes > .ck-rel-actions {
+  margin-top: 10px;
+}
+.ck-rel-editor {
+  padding-block: 8px;
+}
+.ck-rel .ck-rel-editor .ck-rel-actions {
+  justify-content: flex-end;
+}
+.ck-rel-editor button.ck-rel-go {
+  margin: 0;
+}
+@container (max-width:330px) {
+  .ck-rel-detail {
+    padding: 4px 4px 8px;
+  }
+  .ck-rel .ck-rel-issue {
+    gap: 8px;
+    padding: 10px 2px;
+  }
+  .ck-rel .ck-rel-actions {
+    gap: 6px;
+  }
+  .ck-rel-actions button {
+    font-size: 12px;
+    gap: 5px;
+    padding: 7px 8px;
+  }
+  .ck-rel .ck-rel-head {
+    margin-bottom: 6px;
+  }
+  .ck-rel-head > button {
+    padding-inline: 5px;
+  }
+  .ck-rel .ck-rel-caption {
+    gap: 4px;
+  }
+  .ck-rel-pager button {
+    width: 26px;
+  }
+  .ck-rel .ck-rel-note-text {
+    font-size: 13px;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .ck-rel button:enabled:not([aria-pressed="true"], .ck-rel-go):hover {
+    background: var(--rel-soft);
+  }
+  .ck-rel .ck-rel-remove:enabled:hover {
+    color: var(--ck-danger, #aa3224);
+  }
+  .ck-rel .ck-rel-go:enabled:hover {
+    background: color-mix(in srgb, var(--ck-dark, #212222) 87%, black);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-rel button {
+    transition: background-color var(--ck-fast, 120ms) ease;
+  }
+  .ck-rel-issue > svg.lucide {
+    transition: transform var(--ck-settle, 200ms) var(--ck-ease-out, ease-out);
+  }
+}
+
+/* Activity gets one continuous surface. Thread marks group related events. */
+.ck-rel {
+  --thread: color-mix(in srgb, var(--rel-blue) 24%, var(--rel-bg));
+  --rel-quiet: color-mix(in srgb, var(--rel-ink) 78%, var(--rel-bg));
+  border: 0;
+  padding: clamp(14px, 4%, 24px);
+}
+.ck-rel .ck-rel-head {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rel-line);
+  margin: 0 0 10px;
+}
+.ck-rel .ck-rel-head > strong {
+  font-size: 17px;
+  letter-spacing: -0.028em;
+}
+.ck-rel .ck-rel-head > svg.lucide {
+  width: 19px;
+  height: 19px;
+}
+.ck-rel .ck-rel-preview {
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--rel-quiet);
+  font-weight: 400;
+}
+.ck-rel .ck-rel-copy {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ck-rel [data-read="true"] .ck-rel-copy strong {
+  font-weight: 480;
+}
+.ck-rel .ck-rel-by {
+  font-size: 13px;
+  font-weight: 600;
+}
+.ck-rel .ck-rel-by [data-kind] {
+  font-size: 12px;
+}
+.ck-rel .ck-rel-row[data-priority="true"] .ck-rel-dot {
+  background: var(--ck-warning, #83500a);
+}
+.ck-rel .ck-rel-choice,
+.ck-rel .ck-rel-filter,
+.ck-rel .ck-rel-next,
+.ck-rel .ck-rel-origin,
+.ck-rel-entry summary,
+.ck-rel-entry summary span {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ck-rel-choice {
+  padding-block: 4px;
+}
+.ck-rel-choice small {
+  margin-right: auto;
+}
+.ck-rel .ck-rel-choice button {
+  background: var(--rel-soft);
+}
+.ck-rel .ck-rel-choice button.ck-rel-go {
+  background: var(--ck-dark, #212222);
+  margin: 0;
+}
+.ck-rel .ck-rel-filter {
+  margin-block: 10px;
+}
+.ck-rel .ck-rel-filter button[aria-pressed="true"] {
+  color: var(--rel-blue);
+  background: var(--rel-tint);
+}
+.ck-rel .ck-rel-filter button {
+  flex: none;
+}
+.ck-rel .ck-rel-row[data-priority="true"] .ck-rel-detail {
+  padding-top: 0;
+}
+.ck-rel .ck-rel-row .ck-rel-detail p {
+  color: var(--rel-ink);
+}
+.ck-rel .ck-rel-schedule:not(:last-child) {
+  position: relative;
+  border-bottom: 0;
+}
+.ck-rel .ck-rel-schedule + .ck-rel-schedule {
+  border-top: none;
+}
+.ck-rel .ck-rel-schedule:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 60px;
+  left: 22px;
+  bottom: -13px;
+  width: 1px;
+  background: var(--thread);
+  pointer-events: none;
+}
+.ck-rel[data-presentation="focus"] .ck-rel-schedule:before {
+  display: none;
+}
+.ck-rel[data-presentation="focus"] .ck-rel-schedule + .ck-rel-schedule {
+  border-top: 1px solid var(--rel-line);
+}
+.ck-rel .ck-rel-schedule .ck-rel-detail {
+  gap: 9px;
+}
+.ck-rel .ck-rel-next {
+  color: var(--rel-blue);
+}
+.ck-rel .ck-rel-next svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.ck-rel .ck-rel-running {
+  font-size: 13px;
+  color: var(--rel-blue);
+}
+.ck-rel .ck-rel-prompt {
+  font-size: 14px;
+  margin: 5px 0 -7px;
+}
+.ck-rel-entry ol {
+  margin: 0;
+  padding: 0 0 0 6px;
+  list-style: none;
+}
+.ck-rel-entry li {
+  position: relative;
+  padding: 0 0 16px 18px;
+  font-size: 13px;
+}
+.ck-rel-entry li:before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rel-blue);
+}
+.ck-rel-entry li:not(:last-child):after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 16px;
+  bottom: -4px;
+  width: 1px;
+  background: var(--thread);
+}
+.ck-rel-entry li:last-child {
+  padding-bottom: 0;
+}
+.ck-rel .ck-rel-entry {
+  padding: 10px 0 14px;
+}
+.ck-rel .ck-rel-entry + .ck-rel-entry {
+  border-top: 1px solid var(--rel-line);
+}
+.ck-rel .ck-rel-entry .ck-rel-note-text {
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 530;
+  padding-block: 4px;
+}
+.ck-rel .ck-rel-entry summary {
+  list-style: none;
+  font-size: 12px;
+  color: var(--rel-quiet);
+  padding: 0 6px;
+  gap: 4px 12px;
+  min-height: 28px;
+}
+.ck-rel .ck-rel-entry summary::-webkit-details-marker {
+  display: none;
+}
+.ck-rel .ck-rel-entry summary svg.lucide {
+  width: 13px;
+  height: 13px;
+}
+.ck-rel .ck-rel-entry summary > svg {
+  margin-left: auto;
+}
+.ck-rel .ck-rel-entry details[open] summary > svg {
+  transform: rotate(180deg);
+}
+.ck-rel .ck-rel-entry summary span:first-child {
+  color: var(--rel-blue);
+}
+.ck-rel .ck-rel-entry details > small {
+  display: block;
+  margin-top: 6px;
+  padding-left: 6px;
+}
+.ck-rel .ck-rel-entry ol {
+  margin: 10px 6px 0;
+  color: var(--rel-quiet);
+}
+.ck-rel .ck-rel-entry .ck-rel-origin {
+  padding-inline: 6px;
+  color: var(--rel-blue);
+}
+.ck-rel[data-presentation="compact"] .ck-rel-entry {
+  padding: 3px 0;
+}
+.ck-rel[data-presentation="compact"] .ck-rel-note-text {
+  font-size: 14px;
+}
+.ck-rel .ck-rel-notes label input {
+  min-width: 0;
+}
+@container (max-width:370px) {
+  .ck-rel .ck-rel-schedule:not(:last-child)::before {
+    display: none;
+  }
+  .ck-rel .ck-rel-schedule + .ck-rel-schedule {
+    border-top: 1px solid var(--rel-line);
+  }
+  .ck-rel .ck-rel-detail {
+    padding-left: 3px;
+  }
+  .ck-rel .ck-rel-issue {
+    gap: 8px;
+  }
+  .ck-rel .ck-rel-head > strong {
+    font-size: 15px;
+  }
+  .ck-rel .ck-rel-entry .ck-rel-note-text {
+    font-size: 14px;
+  }
+  .ck-rel .ck-rel-actions small {
+    flex: 1;
+    min-width: 90px;
+  }
+  .ck-rel .ck-rel-by time {
+    font-size: 11px;
+  }
+}
+@container (max-width:350px) {
+  .ck-rel .ck-rel-choice small {
+    flex-basis: 100%;
+  }
+  .ck-rel .ck-rel-choice button {
+    flex: 1;
+  }
+  .ck-rel .ck-rel-filter button {
+    font-size: 12px;
+    padding-inline: 6px;
+    gap: 5px;
+  }
+  .ck-rel .ck-rel-filter:has(svg:not(.lucide)) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(67px, 1fr));
+    gap: 2px;
+  }
+  .ck-rel .ck-rel-filter button svg:not(.lucide) {
+    width: 19px;
+    height: 19px;
+  }
+}

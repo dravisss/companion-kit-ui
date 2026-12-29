@@ -1,0 +1,264 @@
+.ck-bi .ck-be,
+.ck-bi .ck-be-stack,
+.ck-bi .ck-be-tags,
+.ck-bi .ck-be-person > div,
+.ck-bi .ck-be-header > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+}
+.ck-bi .ck-be-stack {
+  gap: 14px;
+  padding: 6px 0 16px;
+}
+.ck-bi .ck-be-header,
+.ck-bi .ck-be-actions,
+.ck-bi .ck-be-add,
+.ck-bi .ck-be-person {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ck-bi .ck-be-header strong {
+  font-size: 20px;
+  letter-spacing: -0.025em;
+}
+.ck-bi .ck-be-actions {
+  flex-wrap: wrap;
+}
+.ck-bi .ck-be-actions small {
+  flex: 1 1 128px;
+}
+.ck-bi .ck-be-person > div {
+  flex: 1;
+  gap: 10px;
+}
+.ck-bi .ck-be-person > button {
+  background: #f8f6ef;
+  color: #262823;
+  position: relative;
+  min-width: 66px;
+  min-height: 66px;
+  border-radius: 50%;
+  padding: 6px;
+}
+.ck-bi .ck-be-person > button > .lucide {
+  position: absolute;
+  bottom: -2px;
+  right: 0;
+  padding: 4px;
+  background: var(--bi-paper);
+  color: var(--bi-ink);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.ck-bi .ck-be label,
+.ck-bi .ck-be legend,
+.ck-bi .ck-be-tags > strong {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--bi-muted);
+  cursor: text;
+}
+.ck-bi .ck-be :is(input:not([type="radio"]), textarea) {
+  appearance: none;
+  width: 100%;
+  padding: 8px 10px;
+  margin: 0;
+  background: var(--bi-soft);
+  border: 1px solid transparent;
+  border-radius: var(--bi-corner);
+  font: 400 14px/1.52 var(--ck-font, system-ui, sans-serif);
+  color: var(--bi-ink);
+  resize: vertical;
+}
+.ck-bi .ck-be :is(input, textarea)::placeholder {
+  color: var(--bi-muted);
+  opacity: 1;
+}
+.ck-bi .ck-be :is(input:not([type="radio"]), textarea):focus {
+  background: var(--bi-paper);
+  outline: none;
+  border-color: var(--bi-focus);
+}
+.ck-bi .ck-be .ck-be-prompt {
+  line-height: 1.62;
+  min-height: 124px;
+}
+.ck-bi .ck-be .ck-be-soul {
+  border: none;
+  padding: 0;
+}
+.ck-bi .ck-be .ck-be-soul summary {
+  font:
+    500 12px/1.45 ui-monospace,
+    monospace;
+  min-height: 26px;
+}
+.ck-bi .ck-be .ck-be-soul summary small {
+  font-family: var(--ck-font, system-ui, sans-serif);
+}
+.ck-bi .ck-be .ck-be-soul textarea {
+  margin-top: 8px;
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+}
+.ck-bi .ck-be details {
+  min-width: 0;
+  padding: 4px 0;
+}
+.ck-bi .ck-be details > summary {
+  min-height: 40px;
+}
+.ck-bi .ck-be details > summary > .lucide-chevron-right {
+  margin-left: auto;
+  transform: none;
+}
+.ck-bi .ck-be details[open] > summary > .lucide-chevron-right {
+  transform: rotate(90deg);
+}
+.ck-bi .ck-be fieldset {
+  min-width: 0;
+  border: 0;
+}
+.ck-bi .ck-be fieldset label {
+  display: flex;
+  align-items: center;
+  padding: 6px 0;
+  gap: 8px;
+  cursor: pointer;
+  color: var(--bi-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.ck-bi .ck-be input[type="radio"] {
+  width: 23px;
+  height: 23px;
+  accent-color: var(--bi-focus);
+  margin: 0;
+  cursor: pointer;
+}
+.ck-bi .ck-be-tags {
+  gap: 8px;
+}
+.ck-bi .ck-be-tags ul,
+.ck-bi .ck-be-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ck-bi .ck-be-tags li {
+  max-width: 100%;
+}
+.ck-bi .ck-be-tags button,
+.ck-bi .ck-be-add button {
+  background: var(--bi-soft);
+}
+.ck-bi .ck-be-tags button[aria-pressed="false"] {
+  color: var(--bi-muted);
+}
+.ck-bi .ck-be-add {
+  gap: 6px;
+  align-items: flex-end;
+}
+.ck-bi .ck-be-add button {
+  min-width: 38px;
+  min-height: 38px;
+}
+.ck-bi .ck-be-result {
+  white-space: pre-wrap;
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  font-size: 14px;
+}
+.ck-bi .ck-be-bio {
+  color: var(--bi-muted);
+  font-size: 14px;
+}
+.ck-bi-profile .ck-bi-body:has(> .ck-be) {
+  gap: 12px;
+}
+.ck-bi .ck-be + details.ck-bi-notes {
+  margin-top: -12px;
+}
+.ck-bi .ck-bi-strip[open] > .ck-be + details.ck-bi-notes {
+  margin-top: 0;
+}
+.ck-bi .ck-be-actions [role="alert"],
+.ck-bi .ck-be [role="alert"] {
+  color: var(--ck-danger, #a43728);
+}
+@container (min-width: 540px) {
+  .ck-bi .ck-be-person > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .ck-bi-creator[data-presentation="focus"] .ck-be {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    column-gap: 28px;
+    align-items: start;
+  }
+  .ck-bi-creator[data-presentation="focus"] .ck-be > details {
+    grid-column: 1;
+  }
+  .ck-bi-creator[data-presentation="focus"] .ck-be > details.ck-be-test {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+  }
+  .ck-bi-creator[data-presentation="focus"] .ck-be-person > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@container (max-width: 320px) {
+  .ck-bi .ck-be-person {
+    align-items: flex-start;
+  }
+  .ck-bi .ck-be-person > button {
+    margin-top: 20px;
+  }
+  .ck-bi .ck-be summary {
+    gap: 5px;
+  }
+  .ck-bi .ck-be summary small {
+    display: none;
+  }
+}
+.ck-bi .ck-be-history li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 4px;
+  font-size: 13px;
+}
+.ck-bi .ck-be-history button {
+  justify-self: start;
+  background: var(--bi-soft);
+}
+.ck-bi-profile[data-presentation="focus"] .ck-be + details.ck-bi-notes {
+  margin-top: 0;
+}
+/* Nested disclosures must track their own state, including inside a compact profile. */
+.ck-bi
+  .ck-bi-body
+  .ck-be
+  details:not([open])
+  > summary
+  > .lucide-chevron-right {
+  transform: none;
+}
+.ck-bi .ck-be .ck-be-prompt,
+.ck-bi .ck-be .ck-be-soul textarea {
+  field-sizing: content;
+  min-height: 120px;
+  max-height: min(480px, 55vh);
+}
+.ck-bi .ck-be .ck-be-soul textarea {
+  min-height: 148px;
+}

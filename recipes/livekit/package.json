@@ -1,0 +1,11 @@
+{
+  "name": "@companion-examples/livekit",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": { "livekit-client": "2.26.3" },
+  "scripts": {
+    "test": "../../node_modules/.bin/tsx --test *.test.ts",
+    "check": "../../node_modules/.bin/tsc --noEmit -p tsconfig.json"
+  }
+}

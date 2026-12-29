@@ -1,0 +1,144 @@
+.ck-return .cr-sheet {
+  border: 1px solid var(--ck-line, #dedede);
+  background: var(--ck-panel, white);
+  border-radius: var(--ck-radius, 14px);
+  padding: 16px;
+  display: grid;
+  gap: 13px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ck-return .cr-take {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ck-return :is(header, footer, summary, button, .cr-search, .cr-filters) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ck-return :is(header, footer) {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.ck-return :is(.cr-take header, summary) {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+}
+.ck-return :is(small, strong) {
+  display: block;
+  text-align: left;
+}
+.ck-return small {
+  font-size: 12px;
+  color: var(--ck-muted, #5d5e5e);
+}
+.ck-return :is(button, input) {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 8px 10px;
+  min-width: 0;
+  border-radius: var(--ck-control-radius, 9px);
+  line-height: 1.35;
+}
+.ck-return svg {
+  flex: none;
+}
+.ck-return svg.lucide {
+  width: 15px;
+  height: 15px;
+}
+.ck-return p {
+  margin: 0;
+}
+.ck-return button {
+  font-size: 13px;
+  text-align: left;
+  font-weight: 550;
+}
+.ck-return :is(.cr-search, blockquote, button:hover) {
+  background: color-mix(in srgb, currentColor 5%, transparent);
+}
+.ck-return button[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--ck-accent, #3552ac) 13%, transparent);
+}
+.ck-return button.cr-main {
+  color: white;
+  background: var(--ck-dark, #232621);
+  min-height: 35px;
+}
+.ck-return button.cr-main:hover {
+  filter: brightness(1.14);
+}
+.ck-return blockquote {
+  margin: 0;
+  padding: 14px;
+  border-inline-start: 2px solid var(--ck-accent, #3552ac);
+  font-size: 15px;
+}
+.ck-return blockquote small {
+  margin-top: 8px;
+}
+.ck-return .cr-filters {
+  flex-wrap: wrap;
+  gap: 3px;
+}
+.ck-return .cr-search {
+  padding: 3px 10px;
+  border-radius: 9px;
+  gap: 0;
+}
+.ck-return input {
+  width: 100%;
+}
+.ck-return .cr-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 106px), 1fr));
+  gap: 4px;
+}
+.ck-return .cr-gallery button {
+  flex-direction: column;
+  padding-block: 15px;
+}
+.ck-return .cr-gallery :is(small, strong) {
+  text-align: center;
+}
+.ck-return .cr-list button {
+  width: 100%;
+  min-height: 44px;
+}
+.ck-return :is(.cr-list, summary) svg.lucide {
+  margin-left: auto;
+}
+.ck-return .cr-task {
+  border-top: 1px solid var(--ck-line, #dedede);
+  padding-top: 12px;
+}
+.ck-return .cr-task[open] summary svg.lucide {
+  transform: rotate(180deg);
+}
+.ck-return .cr-task summary::-webkit-details-marker {
+  display: none;
+}
+.ck-return .cr-task > :not(summary) {
+  margin-top: 12px;
+}
+@container (max-width:350px) {
+  .ck-return .cr-sheet {
+    padding: 12px;
+  }
+  .ck-return .cr-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ck-return .cr-gallery button {
+    padding-inline: 1px;
+  }
+  .ck-return .cr-filters button {
+    padding-inline: 7px;
+  }
+  .ck-return footer button {
+    margin-left: auto;
+  }
+}

@@ -1,0 +1,224 @@
+.ck-decision,
+.ck-artdiff,
+.ck-round-pop {
+  --paper: var(--ck-panel, #fff);
+  --ink: var(--ck-ink, #202120);
+  --quiet: var(--ck-muted, #606562);
+  --tint: var(--ck-accent, #275d44);
+  --divider: var(--ck-line, #d9dfd9);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.45;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+.ck-decision {
+  container: decision / inline-size;
+  background: color-mix(in srgb, var(--tint) 7%, var(--paper));
+  border-radius: var(--ck-radius, 14px);
+  padding: 6px 11px 8px;
+}
+.ck-decision[data-deferred="true"] {
+  padding-block: 2px;
+}
+.ck-decision-title,
+.ck-decision-buttons {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: wrap;
+}
+.ck-decision-title strong {
+  flex: 1 1 115px;
+  font-size: 13px;
+  letter-spacing: -0.015em;
+}
+.ck-decision-title button {
+  color: var(--quiet);
+}
+.ck-decision-buttons i {
+  flex: auto;
+}
+.ck-decision-buttons small {
+  margin-right: auto;
+  color: var(--quiet);
+  font-size: 12px;
+}
+.ck-decision p,
+.ck-artdiff p,
+.ck-round-pop p {
+  margin: 1px 0 7px;
+  line-height: 1.5;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.ck-decision .ck-decision-text {
+  max-height: min(15vh, 6em);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.ck-decision del,
+.ck-artdiff del,
+.ck-round-pop button[data-danger] {
+  color: var(--ck-danger, #ae3227);
+}
+.ck-decision button,
+.ck-round-pop button,
+.ck-coord .ck-round-more {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border-radius: var(--ck-control-radius, 9px);
+  padding: 6px 9px;
+  min-height: 33px;
+  white-space: nowrap;
+  line-height: 1.35;
+}
+.ck-decision button:is(:hover, :focus-visible):not(:disabled),
+.ck-round-pop button:is(:hover, :focus-visible),
+.ck-coord .ck-round-more:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.ck-decision button[data-accept],
+.ck-decision button[data-accept]:is(:hover, :focus-visible):not(:disabled) {
+  background: var(--tint);
+  color: var(--paper);
+  padding-inline: 12px;
+}
+.ck-decision button[data-accept]:hover:not(:disabled) {
+  filter: brightness(0.94);
+}
+.ck-decision button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.ck-decision .ck-decision-title button,
+.ck-coord .ck-round-more {
+  padding: 5px 7px;
+  color: var(--ck-muted, #606562);
+}
+.ck-round-pop {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--divider);
+  border-radius: 13px;
+  padding: 6px;
+  background: var(--paper);
+  box-shadow: var(--ck-elevation, 0 12px 32px #0002);
+}
+.ck-round-pop button {
+  width: 100%;
+  justify-content: flex-start;
+}
+.ck-round-pop strong,
+.ck-round-pop p {
+  display: block;
+  margin: 7px 9px;
+}
+.ck-round-pop p {
+  color: var(--quiet);
+}
+.ck-artdiff {
+  container: artdiff / inline-size;
+}
+.ck-artdiff strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: var(--quiet);
+}
+.ck-artdiff .ck-artdiff-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.ck-artdiff .ck-artdiff-pair > div,
+.ck-artdiff > div:not(.ck-artdiff-pair) {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--divider);
+}
+.ck-artdiff p {
+  margin: 0;
+}
+.ck-artdiff ins,
+.ck-artdiff del {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+  border-radius: 3px;
+}
+.ck-artdiff ins {
+  color: var(--ck-success, #186449);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.ck-decision .ck-artdiff {
+  max-height: min(26vh, 220px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin: 3px 0 7px;
+}
+.ck-artdiff textarea,
+.ck-decision textarea.ck-decision-editor {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  max-height: 25vh;
+  display: block;
+  border: 1px solid var(--divider);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: var(--paper);
+  margin-bottom: 6px;
+}
+@container artdiff (max-width:460px) {
+  .ck-artdiff .ck-artdiff-pair {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .ck-artdiff .ck-artdiff-pair > div {
+    padding: 6px 9px;
+  }
+}
+@container decision (max-width:420px) {
+  .ck-decision button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  .ck-decision button span {
+    display: none;
+  }
+  .ck-decision button[data-accept] {
+    padding-inline: 9px;
+  }
+}
+@container decision (max-width:288px) {
+  .ck-decision .ck-decision-buttons button {
+    padding-inline: 6px;
+  }
+  .ck-decision button[data-accept] svg,
+  .ck-decision button[aria-pressed] svg {
+    display: none;
+  }
+}
+.ck-decision .ck-round-pop button[data-danger],
+.ck-coord .ck-round-pop button[data-danger] {
+  color: var(--ck-danger, #ae3227);
+}

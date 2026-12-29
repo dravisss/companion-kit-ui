@@ -1,0 +1,235 @@
+:where([data-ck-skin]) {
+  --ck-fast: 120ms;
+  --ck-settle: 200ms;
+  --ck-ease-out: cubic-bezier(.23, 1, .32, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where([data-ck-skin]) {
+    --ck-fast: 0ms;
+    --ck-settle: 0ms;
+  }
+}
+/* Interaction details inherit the active surface, including a nested dark HUD. */
+:where([data-ck-skin]) {
+  color-scheme: light;
+  font-optical-sizing: auto;
+  font-kerning: normal;
+  text-underline-offset: .18em;
+  scrollbar-color: color-mix(in srgb, var(--ck-muted) 55%, transparent) transparent;
+}
+[data-ck-skin] ::selection {
+  color: var(--ck-ink);
+  background: color-mix(in srgb, var(--ck-accent) 22%, var(--ck-panel));
+}
+[data-ck-skin] :where(textarea, input, [contenteditable]) {
+  caret-color: var(--ck-accent);
+}
+[data-ck-skin] :where(time, output, [role="timer"], [role="progressbar"]) {
+  font-variant-numeric: tabular-nums;
+}
+[data-ck-skin] :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--ck-accent);
+  outline-offset: 2px;
+}
+[data-ck-skin] :where(button, a) > svg.lucide:not([stroke-width="1.5"]) {
+  stroke-width: 1.75;
+  flex-shrink: 0;
+}
+.ck-theme {
+  color: var(--ck-ink);
+  font: 14px/1.48 var(--ck-font, system-ui, sans-serif);
+  min-width: 0;
+  box-sizing: border-box;
+}
+[data-ck-skin]
+  :is(
+    .ck-work,
+    .ck-results,
+    .ck-talk,
+    .ck-rt,
+    .ck-hub,
+    .ck-hub-layout,
+    .ck-p-trigger
+  ) {
+  font-family: var(--ck-font, system-ui, sans-serif);
+}
+[data-ck-skin] :is(.ck-composer, .ck-rt, .ck-s-window, .ck-p-menu) {
+  border-radius: var(--ck-radius);
+}
+[data-ck-skin]
+  :is(.ck-talk, .ck-work, .ck-results)
+  button:not(.ck-send, .ck-p-trigger, [data-variant="icon"], .ck-w-filters button, [role="tab"]) {
+  border-radius: var(--ck-control-radius, 8px);
+}
+[data-ck-skin] :is(.ck-hub-layout, .ck-hub) {
+  color: var(--ck-ink);
+  background: var(--ck-panel);
+}
+[data-ck-skin] .ck-hub-layout > aside {
+  padding: 16px 12px;
+}
+[data-ck-skin] .ck-hub-start strong {
+  font-size: clamp(18px, 5cqi, 26px);
+  letter-spacing: -0.035em;
+  line-height: 1.14;
+}
+[data-ck-skin] .ck-hub-start p {
+  font-size: 14px;
+  margin: 10px auto 18px;
+}
+[data-ck-skin] .ck-hub-start button {
+  background: var(--ck-dark);
+  color: #fff;
+  border: 0;
+  border-radius: var(--ck-radius);
+  padding: 10px 16px;
+}
+[data-ck-skin] .ck-composer {
+  background: var(--ck-panel);
+  color: var(--ck-ink);
+}
+[data-ck-skin="minimal"] :is(.ck-work, .ck-results, .ck-rt) {
+  box-shadow: none;
+}
+[data-ck-skin="minimal"] .ck-hub-layout > aside {
+  flex-basis: 21%;
+  background: var(--ck-panel);
+}
+[data-ck-skin="minimal"] .ck-thread > div[data-role="user"] {
+  background: var(--ck-ink);
+  color: white;
+  border-radius: 16px 16px 3px 16px;
+}
+[data-ck-skin="minimal"] .ck-thread > div[data-role="user"] small {
+  color: #e5e6eb;
+}
+[data-ck-skin="organic"] .ck-hub-layout > aside {
+  background: color-mix(in srgb, var(--ck-soft) 50%, var(--ck-panel));
+}
+[data-ck-skin="organic"] .ck-hub-start button {
+  border-radius: 40px;
+}
+[data-ck-skin="midnight"] {
+  color-scheme: dark;
+}
+[data-ck-skin="midnight"] :is(.ck-work, .ck-results, .ck-rt) {
+  padding: 12px;
+  gap: 8px;
+  font-size: 13px;
+  box-shadow: none;
+}
+[data-ck-skin="midnight"]
+  :is(
+    .ck-hub-layout > aside > strong,
+    .ck-hub-identity > small,
+    .ck-strip,
+    .ck-hub-identity time
+  ) {
+  font:
+    600 12px/1.4 ui-monospace,
+    monospace;
+  letter-spacing: 0.015em;
+}
+[data-ck-skin="midnight"] .ck-hub {
+  gap: 8px;
+  padding: 12px;
+}
+[data-ck-skin="midnight"] .ck-composer textarea {
+  min-height: 46px;
+  font: 14px/1.5 var(--ck-font, system-ui, sans-serif);
+}
+[data-ck-skin="midnight"] .ck-hub-layout > aside {
+  padding: 12px 8px;
+  background: #171f2a;
+}
+[data-ck-skin="midnight"] .ck-hub-layout .ck-files input {
+  background: #222d3b;
+  color: #f3f4fb;
+}
+[data-ck-skin="midnight"] .ck-hub-start {
+  justify-items: start;
+  text-align: left;
+  max-width: 370px;
+  margin: auto;
+  padding: 18px;
+}
+[data-ck-skin="midnight"] .ck-hub-start :is(p, svg) {
+  margin-inline: 0;
+}
+[data-ck-skin="press"] :is(.ck-work, .ck-results, .ck-rt, .ck-composer) {
+  box-shadow: none;
+  border-inline: 0;
+  border-top: 1px solid var(--ck-ink);
+  border-bottom: 1px solid var(--ck-line);
+  padding-inline: 10px;
+}
+[data-ck-skin="press"]
+  :is(
+    .ck-hub-start strong,
+    .ck-thread p,
+    .ck-r-question strong,
+    .ck-work h3,
+    .ck-results h3,
+    .ck-work > header strong,
+    .ck-r-row > strong,
+    .ck-w-title
+  ) {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  letter-spacing: -0.018em;
+  line-height: 1.28;
+}
+[data-ck-skin="press"] .ck-hub-start strong {
+  font-size: clamp(23px, 7cqi, 35px);
+}
+[data-ck-skin="press"] .ck-hub-start p {
+  max-width: 40ch;
+}
+[data-ck-skin="press"] .ck-thread p {
+  font-size: 17px;
+  line-height: 1.53;
+}
+[data-ck-skin="press"] .ck-thread > div[data-role="user"] {
+  margin: 0;
+  max-width: none;
+  border-radius: 0;
+  background: none;
+  padding: 8px 0;
+  border-block: 1px solid var(--ck-line);
+}
+[data-ck-skin="press"] .ck-thread small {
+  color: var(--ck-accent);
+  font-weight: 620;
+}
+[data-ck-skin="press"] .ck-hub-layout > aside {
+  flex-basis: 22%;
+  background: var(--ck-panel);
+  padding-top: 18px;
+}
+[data-ck-skin="press"] .ck-hub-layout > aside > strong {
+  font:
+    italic 21px Georgia,
+    serif;
+  border-bottom: 1px solid var(--ck-ink);
+  padding: 0 0 10px;
+}
+.ck-mini-presence {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+.ck-mini-presence > button {
+  border: 0;
+  border-radius: 8px;
+  background: var(--ck-dark, #822f20);
+  color: white;
+  padding: 8px 12px;
+}
+.ck-hud-frame {
+  position: relative;
+  isolation: isolate;
+  min-height: 340px;
+  height: clamp(360px, 65dvh, 690px);
+  width: 100%;
+}

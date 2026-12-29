@@ -1,0 +1,126 @@
+.team-shift {
+  max-width: 780px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  font: 450 14px/1.5 var(--body, system-ui);
+  color: var(--ck-ink);
+  padding: 12px clamp(2px, 2vw, 20px) 36px;
+  container-type: inline-size;
+}
+.team-shift > header,
+.team-shift .shift-time,
+.team-shift .shift-select,
+.team-shift .shift-resume,
+.team-shift .shift-modes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  justify-content: space-between;
+}
+.team-shift h2 {
+  margin: 0;
+  font: 650 23px/1.2 var(--body, system-ui);
+  letter-spacing: -0.035em;
+}
+.team-shift > header > div > span,
+.team-shift .shift-help,
+.team-shift .shift-status,
+.team-shift .shift-time span,
+.team-shift .shift-resume span {
+  display: block;
+  margin: 4px 0 0;
+  color: var(--ck-muted);
+  font-size: 13px;
+  overflow-wrap: break-word;
+}
+.team-shift .shift-help {
+  margin-top: 12px;
+}
+.team-shift .shift-time,
+.team-shift .shift-resume {
+  margin: 20px 0 12px;
+  padding: 14px;
+  background: color-mix(in srgb, var(--ck-accent) 8%, var(--ck-panel));
+  border-radius: var(--ck-radius, 12px);
+}
+.team-shift .shift-time > div,
+.team-shift .shift-resume > div {
+  flex: 1 1 195px;
+  min-width: 0;
+}
+.team-shift
+  :is(.shift-time, .shift-select, .shift-resume, .shift-modes)
+  > button:not(.ck-p-trigger) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  font: 560 13px/1.4 var(--body, system-ui);
+  border-radius: var(--ck-control-radius, 8px);
+  padding: 7px 11px;
+  color: var(--ck-ink);
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+}
+.team-shift :is(.shift-time, .shift-resume) > button:not(.ck-p-trigger) {
+  background: var(--ck-ink);
+  color: var(--ck-panel);
+}
+.team-shift .shift-time > button:disabled {
+  opacity: 0.5;
+}
+.team-shift .shift-time > button:hover:not(:disabled),
+.team-shift .shift-resume > button:hover {
+  opacity: 0.86;
+}
+.team-shift .shift-modes {
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 2px 0 10px;
+  border-bottom: 1px solid var(--ck-line);
+}
+.team-shift .shift-modes > button[aria-pressed="true"]:not(.ck-p-trigger),
+.team-shift :is(.shift-select, .shift-modes) > button:hover:not(.ck-p-trigger) {
+  background: var(--ck-soft);
+}
+.team-shift .shift-status {
+  margin: 10px 0;
+}
+.team-shift .shift-action {
+  margin-top: 12px;
+}
+.team-shift .shift-select {
+  margin-bottom: 8px;
+}
+.team-shift .ck-p-trigger {
+  max-width: 100%;
+  min-width: 0;
+}
+.team-shift .shift-select .ck-p-trigger {
+  max-width: min(100%, 360px);
+}
+.team-shift .ck-bw-feature strong,
+.team-shift .ck-life-lead strong {
+  overflow-wrap: anywhere;
+}
+@container (max-width: 420px) {
+  .team-shift .shift-time {
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .team-shift .shift-time > div {
+    flex: 1 1 75%;
+  }
+  .team-shift .shift-time > button {
+    margin-left: 28px;
+  }
+  .team-shift .ck-bw-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+}

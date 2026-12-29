@@ -1,0 +1,174 @@
+.site .guide {
+  max-width: 890px;
+  counter-reset: guide-step;
+}
+.guide .guide-lead {
+  max-width: 65ch;
+  font-size: 18px;
+  color: #52524b;
+  line-height: 1.5;
+}
+.guide-choice {
+  display: inline-flex;
+  gap: 4px;
+  background: #eae9e0;
+  border-radius: 11px;
+  padding: 4px;
+  margin: 6px 0 30px;
+}
+.guide-choice button {
+  background: transparent;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 16px;
+  border: 0;
+  color: inherit;
+  border-radius: 8px;
+  font: 600 15px var(--body);
+}
+.guide-choice button[aria-pressed="true"] {
+  background: var(--coal);
+  color: white;
+}
+.guide-choice button[aria-pressed="false"]:hover {
+  background: #deddd4;
+}
+.guide > section {
+  padding: 28px 0 34px 48px;
+  border-top: 1px solid var(--line);
+  position: relative;
+}
+.guide section h2 {
+  margin: 0;
+  font: 650 clamp(23px, 2vw, 32px)/1.15 var(--title);
+  letter-spacing: -0.03em;
+}
+.guide section h2::before {
+  counter-increment: guide-step;
+  content: counter(guide-step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  margin-top: 6px;
+  color: var(--tint);
+  font: 600 15px var(--body);
+  font-variant-numeric: tabular-nums;
+}
+.guide section p {
+  max-width: 72ch;
+  font-size: 16px;
+  color: #4a4a44;
+  margin: 12px 0 16px;
+}
+.guide section p code {
+  font-size: 0.88em;
+  overflow-wrap: anywhere;
+}
+.guide .guide-lead a,
+.guide section p a {
+  color: var(--tint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.guide section p a svg {
+  vertical-align: text-bottom;
+}
+.site .guide .guide-links {
+  margin: 10px 0 0;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+}
+.site .guide .guide-links a,
+.guide summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 5px 0;
+  border: 0;
+  color: #42423e;
+  background: none;
+}
+.site .guide .guide-links a:hover,
+.site .guide .guide-sources a:hover,
+.guide summary:hover {
+  color: var(--tint);
+}
+.guide details {
+  margin-top: 16px;
+}
+.guide summary {
+  margin-bottom: 12px;
+}
+.guide .guide-sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(228px, 100%), 1fr));
+  column-gap: 32px;
+  margin-block: 20px;
+}
+.guide .guide-sources a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+  font-weight: 550;
+}
+.guide section p.guide-note {
+  font-size: 14px;
+  margin-top: 32px;
+}
+.site .guide .snippet {
+  padding: 0;
+}
+.site .guide .snippet-language {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  border-bottom: 1px solid #ffffff24;
+  color: #d9d9d7;
+  font: 500 13px var(--body);
+  padding-inline: 16px;
+}
+.site .guide .snippet button {
+  top: 5px;
+  right: 7px;
+  background: transparent;
+}
+.site .guide .snippet button:hover {
+  background: #393b40;
+}
+.site .guide .snippet pre {
+  padding: 14px 16px 16px;
+  font-size: 13px;
+  white-space: pre;
+  overflow-wrap: normal;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #8b8b8b transparent;
+}
+.site .guide .snippet pre:focus-visible {
+  outline-color: #aec5ff;
+  outline-offset: -3px;
+}
+@media (max-width: 620px) {
+  .guide > section {
+    padding: 24px 0;
+  }
+  .guide section h2 {
+    padding-left: 32px;
+  }
+  .guide section h2::before {
+    margin-top: 4px;
+  }
+  .guide .guide-lead {
+    font-size: 16px;
+  }
+  .site .guide .guide-links {
+    gap: 4px 14px;
+  }
+  .guide section p {
+    font-size: 15px;
+  }
+}

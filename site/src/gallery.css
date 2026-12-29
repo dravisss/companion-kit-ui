@@ -1,0 +1,206 @@
+.site .gallery:has(> .gallery-entry:only-child) {
+  grid-template-columns: minmax(0, 480px);
+}
+.gallery-entry {
+  position: relative;
+  min-width: 0;
+}
+.site .gallery-entry > a {
+  height: 100%;
+}
+.site .gallery-entry > a small,
+.site .gallery-entry > a strong {
+  padding-inline-end: 36px;
+}
+.site .gallery-entry[data-preview] > a {
+  background: #efeee6;
+}
+.site .gallery-entry[data-preview] > a i {
+  color: var(--tint);
+}
+.gallery-eye,
+:is(.gallery-head, .gallery-foot) button,
+.gallery-foot a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  border: none;
+  border-radius: 7px;
+  padding: 0;
+  min-width: 32px;
+  height: 32px;
+}
+.site .gallery-entry > .gallery-eye {
+  position: absolute;
+  right: 4px;
+  top: 12px;
+  width: 34px;
+  height: 34px;
+  color: #74746b;
+}
+.site .gallery-entry > .gallery-eye svg {
+  color: inherit;
+}
+.site .gallery-entry > .gallery-eye:hover,
+.site .gallery-entry > .gallery-eye[aria-expanded="true"],
+:is(.gallery-head, .gallery-foot) button:hover,
+.gallery-foot a:hover {
+  color: #963309;
+  background: #eae6df;
+}
+.gallery-pop {
+  margin: 0;
+  position: fixed;
+  inset: auto;
+  z-index: 55;
+  width: min(428px, calc(100vw - 20px));
+  max-width: none;
+  max-height: calc(100dvh - 18px);
+  overflow: auto;
+  border: 1px solid #cfcfc6;
+  border-radius: 15px;
+  background: #fffefa;
+  color: #22231f;
+  padding: 0;
+  box-shadow:
+    0 3px 9px #23241c12,
+    0 20px 57px -11px #17170e37;
+  font: 14px var(--body);
+}
+.gallery-pop::backdrop {
+  background: none;
+  pointer-events: none;
+}
+.gallery-head,
+.gallery-foot,
+.gallery-foot > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.gallery-head {
+  padding: 6px 8px 6px 15px;
+}
+.gallery-head strong {
+  font: 650 17px/1.15 var(--title);
+  letter-spacing: -0.02em;
+}
+.gallery-foot {
+  padding: 7px 8px;
+  flex-wrap: wrap;
+}
+.gallery-foot span {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: #56564e;
+}
+.gallery-foot a {
+  padding-inline: 8px;
+  gap: 4px;
+  font-weight: 600;
+  color: #8c3314;
+}
+.gallery-foot .gallery-colors {
+  gap: 1px;
+}
+.gallery-colors button {
+  min-width: 27px;
+}
+.gallery-colors i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #0001 inset;
+}
+.gallery-colors [aria-pressed="true"] i {
+  outline: 1.5px solid #353632;
+  outline-offset: 2px;
+}
+.gallery-window {
+  display: grid;
+  place-items: center;
+  grid-template-columns: 100%;
+  grid-template-rows: 100%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #eaeae5;
+  pointer-events: none;
+}
+.gallery-window[data-palette="Midnight"] {
+  background: #141921;
+}
+.gallery-window[data-palette="Press"] {
+  background: #e7dccb;
+}
+.gallery-window[data-palette="Organic"] {
+  background: #e4ebdf;
+}
+.site .gallery-window > .live-box {
+  width: 452px;
+  max-width: none;
+  transform-origin: center;
+  transition: none;
+}
+.site .gallery-window > .live-box:has(.sl-lab, .extension, .ck-hub-layout) {
+  width: 620px;
+}
+.site .gallery-window .extension {
+  height: 410px;
+}
+.site .gallery-window .sample {
+  max-width: 100%;
+  box-shadow: none;
+}
+.site .gallery-window .sample:has(> .ck-p-menu) {
+  display: grid;
+  place-items: center;
+  background: none;
+  padding: 0;
+}
+.site .gallery-window .ck-p-menu {
+  width: 100%;
+}
+.site .gallery-window .ck-p-menu [cmdk-list] {
+  max-height: 350px;
+}
+.site .gallery-window .ck-char-tap {
+  margin-inline: auto;
+}
+@media (max-width: 580px), (pointer: coarse) {
+  .site .gallery-entry > .gallery-eye {
+    width: 40px;
+    height: 40px;
+    top: 7px;
+    right: 0;
+  }
+  :is(.gallery-head, .gallery-foot) button,
+  .gallery-foot a {
+    min-height: 39px;
+  }
+  .gallery-foot {
+    padding: 5px;
+  }
+  .gallery-foot > div {
+    gap: 0;
+  }
+  .gallery-foot .gallery-colors button {
+    min-width: 26px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-pop:popover-open {
+    animation: gallery-arrive 0.14s ease-out;
+  }
+  @keyframes gallery-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+}

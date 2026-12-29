@@ -1,0 +1,62 @@
+.folio-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+button.ck-language,
+.site .bar button.ck-language,
+.team-top button.ck-language,
+.lab-bar button.ck-language {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: none;
+  min-height: 34px;
+  width: auto;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: 600 12px/1 var(--body);
+  letter-spacing: 0.025em;
+  border-radius: 7px;
+}
+button.ck-language:hover {
+  background: color-mix(in srgb, currentColor 7%, transparent);
+}
+button.ck-language:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.site .bar .ck-language {
+  margin-left: auto;
+}
+.site .bar .ck-language + .catalog-search {
+  margin-left: 0;
+}
+@media (max-width: 1060px) {
+  .folio-top nav {
+    gap: 13px;
+  }
+}
+@media (max-width: 550px) {
+  .folio-actions {
+    gap: 4px;
+  }
+  .ck-language svg,
+  .folio-actions .folio-config svg {
+    display: none;
+  }
+  .folio-top .folio-logo {
+    font-size: 17px;
+    gap: 3px;
+  }
+  .folio-top .folio-logo svg {
+    width: 24px;
+  }
+  .team-top .team-engine {
+    display: none;
+  }
+}

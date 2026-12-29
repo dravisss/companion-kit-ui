@@ -1,0 +1,46 @@
+.team-operations {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding-block: 10px;
+  overflow-wrap: anywhere;
+}
+.team-operations > p,
+.team-operations > details,
+.team-op-line {
+  color: var(--ck-muted);
+  font: 450 13px/1.55 var(--ck-font, system-ui, sans-serif);
+  margin: 0;
+  padding-inline: 8px;
+}
+.team-op-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.team-op-line > button:not(.ck-p-trigger) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  border-radius: var(--ck-control-radius, 8px);
+  font: inherit;
+  color: var(--ck-ink);
+  min-height: 34px;
+  padding: 5px 8px;
+}
+.team-op-line > button:not(.ck-p-trigger):hover {
+  background: var(--ck-soft);
+}
+.team-op-line .ck-p-trigger {
+  max-width: 100%;
+}
+.team-operations summary {
+  cursor: pointer;
+}
+.team-operations .ck-life-time time {
+  overflow-wrap: normal;
+}

@@ -1,0 +1,32 @@
+{
+  "name": "companion-kit",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.1",
+  "scripts": {
+    "dev": "pnpm prepare-site && vite site --port 5186 --strictPort",
+    "build": "pnpm prepare-site && vite build site",
+    "registry": "node scripts/registry.mjs && node scripts/docs.mjs",
+    "package": "node scripts/package.mjs",
+    "prepare-site": "pnpm registry && pnpm package",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "test:recipes": "pnpm exec tsc -p recipes/tsconfig.json && npm --prefix recipes/ai-sdk test && npm --prefix recipes/mastra test && npm --prefix recipes/copilotkit test && npm --prefix recipes/livekit test",
+    "test:release": "node scripts/verify-release.mjs && node tests/production.mjs && node tests/bilingual.mjs && node tests/catalog-release.mjs && CK_LANG=en node tests/catalog-release.mjs",
+    "test:host": "bash scripts/check-host.sh",
+    "test:a11y": "node tests/accessibility.mjs",
+    "test:site": "node tests/site.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.56.0",
+    "prettier": "^3.6.0",
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  },
+  "license": "0BSD"
+}

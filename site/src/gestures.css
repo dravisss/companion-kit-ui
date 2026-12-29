@@ -1,0 +1,256 @@
+.gs h1 {
+  font: 680 clamp(34px, 4vw, 52px)/1.1 var(--title);
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.gs > p {
+  color: #565650;
+  margin: 10px 0 28px;
+}
+.gs-layout {
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.gs-list {
+  display: grid;
+  gap: 3px;
+}
+.gs-list button,
+.gs-tools button,
+.gs-paper > button,
+.gs-cast > div button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 34px;
+  min-width: 32px;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 9px;
+  font: 540 13px/1.4 var(--body);
+}
+.gs-list button {
+  text-align: left;
+  justify-content: start;
+  min-height: 40px;
+  font-size: 14px;
+}
+.gs-list button[aria-pressed="true"],
+.gs-tools button[aria-pressed="true"] {
+  background: #e8e7df;
+  color: #181915;
+}
+.gs-list button[aria-pressed="true"] svg {
+  color: #aa3718;
+}
+.gs-study {
+  min-width: 0;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.gs-tools,
+.gs-tools > div,
+.gs-study footer,
+.gs-study a {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.gs-tools {
+  padding: 10px 14px;
+  gap: 8px;
+  font-size: 13px;
+}
+.gs-tools .live-pills {
+  gap: 0;
+  margin-right: auto;
+}
+.gs-tools .live-pills span {
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.gs-tools .live-pills button {
+  padding: 5px;
+}
+.gs-stage.canvas {
+  padding: clamp(12px, 3vw, 40px);
+  min-height: clamp(390px, 54vh, 620px);
+}
+.gs-stage .ck-theme {
+  width: min(100%, 500px);
+}
+.gs-stage[data-piece="bot-sidebar"] .ck-theme {
+  max-width: 350px;
+}
+.gs-stage[data-piece="procedural-mascot"] .ck-theme {
+  max-width: 390px;
+}
+.gs-study footer {
+  align-items: start;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 20px;
+}
+.gs-study footer div {
+  flex: 1 1 290px;
+}
+.gs-study h2 {
+  font: 650 19px var(--title);
+  margin: 0;
+}
+.gs-study footer p {
+  font-size: 14px;
+  color: #53554f;
+  margin: 5px 0 0;
+  max-width: 54ch;
+}
+.gs-study footer a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #963516;
+  padding-block: 5px;
+}
+.gs-paper {
+  background: var(--ck-panel);
+  border-radius: var(--ck-radius);
+  padding: clamp(14px, 3vw, 28px);
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.gs-paper > button {
+  color: var(--ck-muted);
+  padding: 0;
+}
+.gs-paper blockquote {
+  font:
+    24px/1.32 Georgia,
+    serif;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.gs-cast {
+  display: grid;
+  justify-items: center;
+  gap: 36px;
+}
+.gs-cast > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+.gs-cast > div button {
+  padding: 6px;
+}
+.gs-cast > div button[aria-pressed="true"] {
+  background: var(--ck-panel);
+  box-shadow: 0 2px 8px #0001;
+}
+.gs-sent {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  text-align: center;
+  color: var(--ck-ink);
+  margin-top: 14px;
+}
+@media (hover: hover) {
+  .gs-tools button:hover,
+  .gs-list button:hover {
+    background: #f3f2eb;
+  }
+  .gs-cast > div button:hover {
+    background: var(--ck-soft);
+  }
+}
+@media (max-width: 1100px) {
+  .gs-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .gs-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .gs-list button {
+    min-height: 34px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 540px) {
+  .gs-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .gs-list button {
+    gap: 5px;
+    padding: 6px;
+    font-size: 12px;
+  }
+  .gs-tools {
+    padding: 8px;
+    gap: 4px;
+  }
+  .gs-tools .live-pills {
+    order: -2;
+  }
+  .gs-tools > button {
+    order: -1;
+  }
+  .gs-tools > div:not(.live-pills) {
+    flex-basis: 100%;
+  }
+  .gs-study footer {
+    padding: 14px;
+  }
+  .gs > p {
+    margin-bottom: 14px;
+  }
+}
+.gs-cast > output {
+  color: var(--ck-ink);
+  font-size: 14px;
+  font-weight: 560;
+  margin-top: -20px;
+}
+.gs-cast > div {
+  width: 100%;
+}
+.gs-stage[data-piece="task-list"] {
+  align-items: start;
+  min-height: 530px;
+}
+@media (max-width: 540px) {
+  .gs-cast > div {
+    display: grid;
+    grid-template-columns: repeat(3, 48px);
+    gap: 6px;
+  }
+  .gs-stage[data-piece="task-list"] {
+    min-height: 590px;
+  }
+  .gs-stage.canvas:not([data-piece="task-list"]) {
+    min-height: 320px;
+  }
+}
+@media (max-width: 540px) {
+  .gs-stage[data-piece="procedural-mascot"] {
+    padding-block: 24px;
+  }
+  .gs-stage[data-piece="task-list"] {
+    align-content: start;
+  }
+}

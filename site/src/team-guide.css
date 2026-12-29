@@ -1,0 +1,503 @@
+.team-spine {
+  display: none;
+}
+.team-top .tg-launch,
+.team-guide,
+.team-guide button,
+.team-spine button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.team-top .tg-launch {
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 19%, transparent);
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 550;
+  padding: 7px 13px;
+  white-space: nowrap;
+}
+.team-top .tg-launch:hover {
+  background: #8882;
+}
+.team-guide {
+  color: #273d32;
+  background: #edf3e9;
+  padding: 10px 20px;
+  font: 13px/1.45 var(--body);
+  gap: 18px;
+  border-bottom: 1px solid #8883;
+}
+.atlas .team-guide {
+  background: #242e42;
+  color: #eff3ff;
+}
+.team-guide button,
+.team-spine button {
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  border: none;
+  background: none;
+  border-radius: 9px;
+  padding: 8px;
+}
+.team-guide button:hover,
+.team-guide .case-close:hover {
+  background: #8882;
+}
+.team-guide button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.tg-copy {
+  flex: 1;
+  min-width: 0;
+}
+.tg-copy strong {
+  display: block;
+  font-size: 14px;
+}
+.tg-copy span {
+  opacity: 0.87;
+}
+.team-guide button.tg-next {
+  background: #284935;
+  color: white;
+  font-weight: 600;
+  padding-inline: 12px;
+}
+.atlas .team-guide button.tg-next {
+  background: #c4d4ff;
+  color: #172139;
+}
+.team-harness .team-stage {
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.team-harness .team-stage > .team-tabs {
+  margin-bottom: 12px;
+}
+.team-harness .team-stage:has(.ck-bd) > .team-tabs {
+  margin-bottom: 0;
+}
+.team-harness .team-stage:not(:has(.ck-bd)) > .team-tabs {
+  border-bottom: 1px solid var(--ck-line);
+  padding-bottom: 10px;
+}
+@media (min-width: 1001px) {
+  .team-app .team-harness {
+    position: relative;
+    margin-left: 48px;
+    --team-roster: clamp(248px, 21vw, 314px);
+  }
+  .team-app .team-harness.with-artifacts {
+    --team-roster: clamp(218px, 19vw, 300px);
+  }
+  .team-spine {
+    position: absolute;
+    right: 100%;
+    width: 48px;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 6px;
+    background: var(--ck-panel);
+    border-right: 1px solid var(--ck-line);
+    padding-top: 15px;
+  }
+  .team-spine button {
+    position: relative;
+    display: flex;
+    color: var(--ck-muted);
+    padding: 9px;
+  }
+  .team-spine button[aria-pressed="true"],
+  .team-spine button:hover {
+    background: var(--ck-soft);
+    color: var(--ck-ink);
+  }
+  .team-spine i {
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    background: var(--ck-accent);
+    height: 6px;
+    width: 6px;
+    border-radius: 50%;
+  }
+  .team-harness .team-stage > .team-tabs > button:nth-child(2),
+  .team-harness .team-stage > .team-tabs > button:nth-child(3) {
+    display: none;
+  }
+  .team-harness .team-tabs > button:first-child[aria-pressed="true"] {
+    background: none;
+    color: var(--ck-muted);
+  }
+  .team-harness .team-stage:has(> .ck-bd) > .team-tabs {
+    position: relative;
+    z-index: 6;
+    justify-content: flex-end;
+    width: 78px;
+    margin: 5px 0 -40px auto;
+  }
+  .team-harness .team-stage:has(> .ck-bd) > .team-tabs .team-pop {
+    width: 254px;
+  }
+  .team-harness .team-stage:has(> .ck-bd) > .team-tabs > button:first-child {
+    display: none;
+  }
+  .team-harness
+    .team-stage:has(> .ck-bd)
+    > .team-tabs
+    .team-artifacts-toggle
+    span {
+    display: none;
+  }
+  .team-harness .team-stage > .ck-bd {
+    max-width: none;
+  }
+  .team-harness .team-stage > .ck-bd .ck-bd-head {
+    padding-right: 85px;
+  }
+  .team-harness .team-stage > .ck-bd .ck-bd-head {
+    min-height: 50px;
+  }
+  .team-app:has(.team-guide) .team-harness {
+    min-height: calc(100dvh - 144px);
+  }
+  .team-app:has(.team-guide)
+    .team-harness
+    :is(.team-stage, .team-files, aside) {
+    max-height: calc(100dvh - 144px);
+  }
+  .team-app:has(.team-guide) .team-harness .team-stage {
+    --ck-dialog-height: max(370px, calc(100dvh - 233px));
+  }
+  .team-app .team-harness .team-stage:has(> .ck-bd) {
+    padding-inline: clamp(12px, 2vw, 34px);
+  }
+  .team-app .team-harness.with-artifacts .team-stage:has(> .ck-bd) {
+    padding-inline: 12px;
+  }
+}
+@media (max-width: 1000px) {
+  .team-app .team-top {
+    gap: 8px;
+    padding: 6px 12px;
+    min-height: 52px;
+  }
+  .team-top .team-engine {
+    display: none;
+  }
+  .team-top .tg-launch {
+    margin-left: auto;
+    font-size: 12px;
+    padding: 6px 9px;
+  }
+  .team-guide {
+    padding: 10px 12px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 6px 10px;
+  }
+  .team-guide .case-close {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: start;
+  }
+  .team-guide .tg-next {
+    grid-column: 2/-1;
+    justify-self: start;
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+  .team-guide .tg-copy {
+    font-size: 12px;
+  }
+  .team-guide .case-progress {
+    align-self: start;
+  }
+  .team-app:has(.team-guide) .team-harness .team-stage {
+    --ck-dialog-height: max(325px, calc(100dvh - 317px));
+  }
+  .team-app:has(.team-guide) .team-files {
+    height: calc(100dvh - 186px);
+  }
+  .team-app:has(.team-guide) .team-harness {
+    min-height: calc(100dvh - 186px);
+  }
+}
+.case-progress {
+  font-weight: 600;
+  border: 1px solid #8884;
+  border-radius: 24px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding: 5px 10px;
+}
+.team-guide button {
+  white-space: nowrap;
+}
+.team-app .team-output textarea {
+  box-sizing: border-box;
+  min-width: 0;
+}
+.team-app.atlas {
+  background: #1e2632;
+}
+@media (min-width: 1001px) {
+  .team-app {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .team-app > .team-top,
+  .team-app > .team-guide {
+    flex: none;
+  }
+  .team-app .team-layout.team-harness,
+  .team-app:has(.team-guide) .team-layout.team-harness {
+    flex: 1;
+    min-height: 0;
+    align-items: stretch;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .team-app .team-layout.team-harness > :is(aside, .team-stage, .team-files) {
+    max-height: none;
+    height: auto;
+    min-height: 0;
+  }
+  .team-app .team-layout.team-harness > .team-stage:has(> .ck-bd) {
+    container-type: size;
+    --ck-dialog-height: 100cqh;
+  }
+  .team-app .team-layout.team-harness > .team-stage > .ck-bd {
+    height: 100%;
+    --ck-dialog-height: 100%;
+  }
+  .team-app .team-stage > .ck-bd > .ck-bd-body {
+    height: 100%;
+  }
+  .team-app .team-harness .team-stage:has(> .ck-bd) > .team-tabs {
+    top: 14px;
+  }
+}
+@media (min-width: 1001px) {
+  .team-app .team-layout.team-harness > .team-stage {
+    align-self: stretch;
+    position: relative;
+  }
+  .team-harness .team-stage > .ck-bd .ck-bd-body {
+    height: 100%;
+  }
+}
+@media (max-width: 1000px) {
+  .team-app:has(.team-guide) .team-top > button:last-child {
+    margin-left: auto;
+  }
+}
+@media (min-width: 1001px) {
+  .team-app .team-stage .ck-bd-body .ck-bd-scroll {
+    padding-block: 12px;
+  }
+  .team-app .team-stage .ck-bd-scroll article + article {
+    margin-top: 14px;
+  }
+  .team-app
+    .team-stage
+    .ck-bd-scroll
+    article[data-mine="false"]
+    .ck-bd-message {
+    line-height: 1.45;
+    font-size: 14px;
+  }
+  .team-app .team-harness .team-stage:has(> .ck-bd) > .team-tabs {
+    top: 11px;
+  }
+  .team-app .team-stage .ck-bd-head {
+    padding-block: 12px;
+  }
+  .team-app .team-harness .team-spine button::after {
+    content: attr(aria-label);
+    position: absolute;
+    left: calc(100% + 6px);
+    pointer-events: none;
+    opacity: 0;
+    white-space: nowrap;
+    background: var(--ck-ink);
+    color: var(--ck-panel);
+    border-radius: 7px;
+    padding: 6px 10px;
+    font-size: 12px;
+    transition: opacity 0.12s;
+  }
+  .team-app .team-harness .team-spine button:is(:hover, :focus-visible)::after {
+    opacity: 1;
+  }
+  .team-spine {
+    z-index: 10;
+  }
+}
+.team-stage .tg-context {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ck-muted);
+  font: 500 13px/1.45 var(--body);
+  margin-bottom: 12px;
+}
+.team-stage .tg-context button {
+  color: var(--ck-ink);
+  font: inherit;
+}
+.team-app .team-harness .team-spine button:not(:hover, :focus-visible)::after {
+  display: none;
+}
+@media (min-width: 1001px) {
+  .team-app
+    .team-harness
+    .team-stage
+    .ck-bd
+    .ck-bd-scroll
+    article[data-mine="false"]
+    .ck-bd-message {
+    background: color-mix(in srgb, var(--ck-ink) 4%, var(--ck-panel));
+    padding: 7px 12px 9px;
+    border-radius: 4px 14px 14px 14px;
+  }
+  .team-app .team-stage .ck-bd-body .ck-bd-scroll {
+    padding-block: 9px;
+  }
+  .team-app .team-stage .ck-bd-scroll article + article {
+    margin-top: 10px;
+  }
+  .team-app .team-stage .ck-bd .ck-bd-event {
+    margin-top: 6px;
+  }
+  .team-app .team-stage .ck-bd .atlas-report {
+    margin-top: 8px;
+    padding-block: 9px;
+  }
+}
+.team-stage .tg-context {
+  flex-wrap: wrap;
+}
+@media (max-width: 350px) {
+  .team-app .team-top {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+  .team-top .tg-launch svg {
+    display: none;
+  }
+}
+/* Keep the inbox and delivery action in reach as the roster grows. */
+@media (min-width: 1001px) {
+  .team-app .team-harness > aside {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .team-harness > aside > .ck-workspace-nav,
+  .team-harness > aside .bw-sheet {
+    height: 100%;
+    min-height: 0;
+    --bw-height: none;
+  }
+  .team-harness > aside .bw-sheet > .bn-search {
+    flex: none;
+  }
+  .team-harness > aside .bw-pins {
+    max-height: 88px;
+    overflow: auto;
+    flex: none;
+  }
+}
+.team-feedback {
+  position: fixed;
+  z-index: 60;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 24px);
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 12px;
+  padding: 9px 12px 9px 16px;
+  background: var(--ck-ink);
+  color: var(--ck-panel);
+  box-shadow: 0 4px 20px #0002;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.team-feedback button {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  background: none;
+  color: inherit;
+  border: 0;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+@media (min-width: 1001px) {
+  .team-app
+    .team-layout.team-harness:not(
+      :has(.ck-workspace-nav[data-collapsed="true"])
+    ) {
+    --team-roster: var(--ck-user-roster, clamp(248px, 21vw, 314px));
+  }
+  .team-app
+    .team-layout.team-harness.with-artifacts:not(
+      :has(.ck-workspace-nav[data-collapsed="true"])
+    ) {
+    --team-roster: min(
+      var(--ck-user-roster, clamp(218px, 19vw, 300px)),
+      max(218px, calc(100vw - 796px))
+    );
+  }
+  .team-harness > aside {
+    position: relative;
+  }
+  .team-harness > aside:has([data-collapsed="true"]) .roster-handle {
+    display: none;
+  }
+  .roster-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 7px;
+    z-index: 2;
+    cursor: col-resize;
+    touch-action: none;
+  }
+  .roster-right .roster-handle {
+    right: auto;
+    left: 0;
+  }
+  .roster-handle:is(:hover, :focus-visible, :active) {
+    background: color-mix(in srgb, var(--ck-accent) 25%, transparent);
+    outline: none;
+  }
+}
+.team-feedback:has(.ck-undo) {
+  width: min(390px, calc(100vw - 24px));
+  padding-block: 2px;
+}
+.team-feedback .ck-undo .ck-undo-line button {
+  white-space: nowrap;
+}
+.team-feedback .ck-undo .ck-undo-state svg {
+  display: none;
+}
+.team-guide .tg-copy {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,269 @@
+.ck-cm {
+  --cm-bg: var(--ck-panel, #fff);
+  --cm-fg: var(--ck-ink, #232622);
+  --cm-muted: var(--ck-muted, #5b635c);
+  --cm-line: var(--ck-line, #e1e5e0);
+  --cm-accent: var(--ck-accent, #407557);
+  --cm-tone: var(--cm-accent);
+  --cm-other: color-mix(in srgb, var(--cm-fg) 55%, var(--cm-bg));
+  --cm-soft: var(--ck-soft, #f2f4f1);
+  box-sizing: border-box;
+  font: normal 14px/1.42 var(--ck-font, Inter, system-ui, sans-serif);
+  color: var(--cm-fg);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.ck-cm[data-excess="true"] {
+  --cm-tone: var(--ck-danger, color-mix(in srgb, #d96845 75%, var(--cm-fg)));
+}
+.ck-cm * {
+  box-sizing: border-box;
+}
+.ck-cm-trigger.ck-cm {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  width: min(100%, 390px);
+  background: var(--cm-bg);
+  border: 1px solid var(--cm-line);
+  padding: 16px;
+  border-radius: var(--ck-radius, 14px);
+  cursor: pointer;
+  vertical-align: middle;
+}
+.ck-cm-trigger.ck-cm:is(:hover, [aria-expanded="true"]) {
+  border-color: var(--cm-accent);
+  box-shadow: 0 2px 8px #191e2210;
+}
+.ck-cm-trigger:focus-visible,
+.ck-cm-detail button:focus-visible {
+  outline: 2px solid var(--cm-accent);
+  outline-offset: 3px;
+}
+.ck-cm .ck-cm-main {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 8px;
+}
+.ck-cm .ck-cm-title,
+.ck-cm-detail dl > div,
+.ck-cm-detail dt,
+.ck-cm-summary,
+.ck-cm-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ck-cm .ck-cm-title strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  font-weight: 620;
+}
+.ck-cm .ck-cm-title b {
+  font-weight: 620;
+  letter-spacing: -0.01em;
+}
+.ck-cm small,
+.ck-cm .ck-cm-status,
+.ck-cm-info {
+  font: normal 12px/1.5 var(--ck-font, Inter, system-ui, sans-serif);
+  color: var(--cm-muted);
+  display: block;
+}
+.ck-cm .ck-cm-rail {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 6px;
+  background: var(--cm-line);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.ck-cm .ck-cm-rail i {
+  position: absolute;
+  inset: 0;
+}
+.ck-cm .ck-cm-ring {
+  width: 44px;
+  height: 44px;
+  flex: none;
+}
+.ck-cm .ck-cm-more {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--cm-muted);
+}
+.ck-cm[aria-expanded="true"] .ck-cm-more {
+  transform: rotate(180deg);
+}
+.ck-cm-trigger.ck-cm[data-presentation="compact"] {
+  padding: 5px 7px;
+  min-height: 32px;
+  border: 1px solid transparent;
+  width: auto;
+  max-width: 100%;
+  gap: 6px;
+  font-size: 12px;
+  background: none;
+  color: var(--cm-fg);
+  border-radius: var(--ck-control-radius, 8px);
+}
+.ck-cm-trigger.ck-cm[data-presentation="compact"]:is(
+    :hover,
+    [aria-expanded="true"]
+  ) {
+  background: var(--cm-soft);
+  box-shadow: none;
+}
+.ck-cm-trigger[data-presentation="compact"] .ck-cm-ring {
+  width: 20px;
+  height: 20px;
+}
+.ck-cm-trigger[data-presentation="compact"] .ck-cm-more {
+  width: 12px;
+  height: 12px;
+}
+.ck-cm-trigger[data-presentation="compact"] strong {
+  font-weight: 560;
+  white-space: nowrap;
+}
+.ck-cm-detail {
+  z-index: var(--ck-overlay-index, 1150);
+  background: var(--cm-bg);
+  border: 1px solid var(--cm-line);
+  padding: 16px;
+  border-radius: var(--ck-radius, 15px);
+  width: min(
+    326px,
+    calc(100vw - 24px),
+    var(--radix-popover-content-available-width)
+  );
+  max-height: min(
+    calc(100dvh - 24px),
+    var(--radix-popover-content-available-height)
+  );
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: var(
+    --ck-elevation,
+    0 12px 42px -8px #111c2030,
+    0 2px 5px #1517160a
+  );
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.ck-cm-detail .ck-cm-title button {
+  cursor: pointer;
+  border: none;
+  display: grid;
+  place-items: center;
+  color: inherit;
+  background: none;
+  padding: 8px;
+  border-radius: var(--ck-control-radius, 8px);
+}
+.ck-cm-detail .ck-cm-title button:hover {
+  background: var(--cm-soft);
+}
+.ck-cm-summary {
+  gap: 12px;
+  padding: 2px 0 4px;
+}
+.ck-cm-summary b {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+  font-weight: 640;
+}
+.ck-cm-detail .ck-cm-status {
+  margin-top: -5px;
+}
+.ck-cm-detail dl {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--cm-line);
+  margin: 0;
+  padding: 13px 0 0;
+  font-size: 13px;
+}
+.ck-cm-detail dd {
+  margin: 0 0 0 auto;
+  font-weight: 580;
+}
+.ck-cm-detail dt {
+  min-width: 0;
+}
+.ck-cm-detail dt i {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 3px;
+}
+.ck-cm .ck-cm-info {
+  display: flex;
+  align-items: flex-start;
+  background: var(--cm-soft);
+  border-radius: var(--ck-control-radius, 8px);
+  padding: 9px 11px;
+}
+.ck-cm-info svg {
+  margin-top: 2px;
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ck-cm .ck-cm-more {
+    transition: transform var(--ck-fast, 120ms) ease-out;
+  }
+  .ck-cm .ck-cm-ring circle {
+    transition: stroke-dasharray var(--ck-settle, 200ms) ease-out;
+  }
+  .ck-cm .ck-cm-rail i {
+    transition: clip-path var(--ck-settle, 200ms) var(--ck-ease-out, ease-out);
+  }
+  .ck-cm-detail {
+    animation: ck-cm-appear 0.14s ease-out;
+    transform-origin: var(--radix-popover-content-transform-origin);
+  }
+  @keyframes ck-cm-appear {
+    from {
+      opacity: 0;
+      transform: scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+/* A small empty dial needs more contrast than the full-width track. */
+.ck-cm-trigger[data-presentation="compact"] .ck-cm-ring circle:first-child {
+  stroke: color-mix(in srgb, var(--cm-fg) 32%, var(--cm-bg));
+}
+.ck-cm-trigger.ck-cm[data-presentation="compact"]:focus-visible {
+  outline: 2px solid var(--cm-accent);
+  outline-offset: 0;
+}
+.ck-cm-main > small {
+  text-wrap: balance;
+}
+.ck-cm-detail > button {
+  display: inline-flex;
+  justify-content: center;
+  border: 0;
+  border-radius: var(--ck-control-radius, 8px);
+  background: var(--cm-soft);
+  color: var(--cm-fg);
+  font: 500 13px/1.4 var(--ck-font, system-ui);
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.ck-cm-detail > button:hover {
+  background: color-mix(in srgb, var(--cm-accent) 12%, var(--cm-bg));
+}

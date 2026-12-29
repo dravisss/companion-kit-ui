@@ -1,0 +1,191 @@
+.ck-dock-bed {
+  position: absolute;
+  inset: 12px 82px 82px 12px;
+  pointer-events: none;
+  container-type: inline-size;
+}
+.ck-dock {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  pointer-events: auto;
+  z-index: 3;
+  color: var(--ck-ink, #1d1d1c);
+  isolation: isolate;
+  font: 14px/1.35 var(--ck-font, system-ui, sans-serif);
+}
+.ck-dock button {
+  font: inherit;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+.ck-dock button:focus-visible {
+  outline: 2px solid var(--ck-accent, #1c58c5);
+  outline-offset: 2px;
+}
+.ck-dock button.ck-dock-pet {
+  width: 70px;
+  height: 70px;
+  touch-action: none;
+  cursor: grab;
+  filter: drop-shadow(0 2px 3px #17203924);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse closest-side,
+    color-mix(in srgb, var(--ck-panel, #fffdf9) 76%, transparent),
+    transparent
+  );
+}
+.ck-dock button.ck-dock-pet:active {
+  cursor: grabbing;
+}
+.ck-dock-actions,
+.ck-dock-notice {
+  position: absolute;
+  display: flex;
+  align-items: center;
+}
+.ck-dock-actions {
+  padding: 4px;
+  border: 1px solid transparent;
+  isolation: isolate;
+  box-sizing: border-box;
+  overflow: auto;
+  scrollbar-width: none;
+  color: #fff;
+
+  box-shadow: var(--ck-elevation, 0 4px 14px #1114);
+  border-radius: 26px;
+}
+.ck-dock-actions[data-scroll="true"] { background: var(--ck-dark, #242527); }
+.ck-dock-actions[data-scroll="false"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: var(--ck-dark, #242527);
+}
+.ck-dock-actions button {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+}
+.ck-dock-actions svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.75;
+}
+.ck-dock-notice {
+  display: grid;
+  gap: 4px;
+  padding: 12px;
+  border-radius: 14px 14px 3px 14px;
+  background: var(--ck-panel, #fffdf8);
+  box-shadow: var(--ck-elevation, 0 6px 22px #27211b20, 0 1px 2px #201e1c22);
+  overflow-wrap: anywhere;
+}
+.ck-dock-notice span {
+  font-size: 13px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding-right: 12px;
+}
+.ck-dock-notice button:first-child {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--ck-control-radius, 8px);
+  color: var(--ck-muted, #595959);
+}
+.ck-dock-notice button:last-child {
+  font-size: 13px;
+  font-weight: 620;
+  min-height: 26px;
+  gap: 4px;
+  color: var(--ck-accent, #9a351a);
+  justify-content: start;
+}
+
+.ck-dock:is([data-placement="left"], [data-placement="right"])
+  .ck-dock-actions {
+  flex-direction: column;
+}
+.ck-dock-actions button:focus-visible {
+  outline: 2px solid white;
+  outline-offset: -3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .ck-dock-actions button:hover { background: #ffffff24; }
+  .ck-dock-notice button:first-child:hover { background: var(--ck-soft, #efefef); }
+  .ck-dock-notice button:last-child:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.ck-dock-notice {
+  box-sizing: border-box;
+  border: 1px solid var(--ck-line, #2920151f);
+}
+.ck-dock[data-left="true"] .ck-dock-notice {
+  border-radius: 14px 14px 14px 3px;
+}
+.ck-dock[data-top="true"] .ck-dock-notice {
+  border-radius: 14px;
+}
+.ck-dock[data-moving="true"] .ck-dock-pet {
+  filter: drop-shadow(0 5px 7px #17203935);
+}
+.ck-dock-actions {
+  pointer-events: auto;
+}
+/* The toolbar opens at the edge facing the mascot. Keep its target rectangles
+   still so it can be clicked or dragged before the reveal finishes. */
+@media (prefers-reduced-motion: no-preference) {
+  .ck-dock-actions button {
+    transition: background-color var(--ck-fast, 120ms) ease;
+  }
+  .ck-dock-actions button svg, .ck-dock-pet > svg {
+    transition: transform var(--ck-fast, 120ms) var(--ck-ease-out, ease-out);
+  }
+  .ck-dock-actions button:active svg { transform: scale(.9); }
+  .ck-dock-pet:active > svg { transform: scale(.95); }
+  .ck-dock[data-moving="true"] .ck-dock-pet > svg { transform: scale(1.04); }
+  .ck-dock[data-placement="top"] .ck-dock-actions { --dock-fold: inset(65% 38% 0 round 23px); }
+  .ck-dock[data-placement="bottom"] .ck-dock-actions { --dock-fold: inset(0 38% 65% round 23px); }
+  .ck-dock[data-placement="left"] .ck-dock-actions { --dock-fold: inset(38% 0 38% 65% round 23px); }
+  .ck-dock[data-placement="right"] .ck-dock-actions { --dock-fold: inset(38% 65% 38% 0 round 23px); }
+  .ck-dock:not(:focus-within) .ck-dock-actions[data-scroll="false"]::before {
+    animation: ck-dock-unfold var(--ck-settle, 200ms) var(--ck-ease-out, ease-out);
+  }
+  .ck-dock:not(:focus-within) .ck-dock-actions button svg {
+    animation: ck-dock-ink var(--ck-fast, 120ms) ease-out;
+  }
+  .ck-dock-notice[data-above="true"] { transform-origin: center bottom; }
+  .ck-dock-notice[data-above="false"] { transform-origin: center top; }
+  .ck-dock-notice {
+    animation: ck-dock-note var(--ck-settle, 200ms) var(--ck-ease-out, ease-out);
+  }
+  @keyframes ck-dock-note {
+    from { opacity: .3; transform: scale(.96); }
+  }
+  @keyframes ck-dock-unfold {
+    from { clip-path: var(--dock-fold); }
+    to { clip-path: inset(0 round 23px); }
+  }
+  @keyframes ck-dock-ink {
+    from { opacity: .25; }
+  }
+}

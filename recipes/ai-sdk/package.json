@@ -1,0 +1,16 @@
+{
+  "name": "@companion-examples/ai-sdk",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "dependencies": {
+    "ai": "7.1.21",
+    "@ai-sdk/react": "4.0.217",
+    "react": "19.2.4",
+    "zod": "4.3.6"
+  },
+  "scripts": {
+    "test": "../../node_modules/.bin/tsx --test *.test.ts",
+    "check": "../../node_modules/.bin/tsc --noEmit -p tsconfig.json"
+  }
+}
