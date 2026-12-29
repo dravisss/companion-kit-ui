@@ -1,6 +1,16 @@
 # Companion Kit for React 19
 
-Start with a React 19 app, React DOM 19 and a bundler that supports ES modules and CSS. Run the following commands from your app’s root directory using Bash, curl and shasum. They download both packages and verify their checksums before installing them.
+Use React 19, React DOM 19 and a bundler that supports ES modules and CSS. Run this in your project directory.
+
+```sh
+npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
+```
+
+Import the stylesheet once. Keep the two packages on the same version when you upgrade.
+
+## Install from archives
+
+If you prefer local files, use Bash, curl and shasum to download and verify the archives instead.
 
 If you host your own catalog, set `CK_ORIGIN` to its base URL, including the scheme and any subdirectory. Omit the trailing slash.
 

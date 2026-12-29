@@ -1,8 +1,10 @@
 # Companion Kit
 
-> React 19 interfaces for in-app companions and persistent bot teams. The host supplies data, authorization and a runtime. Install the beta from downloadable archives or copy components from the shadcn registry. Original code is under 0BSD. Third-party terms apply separately. English and Brazilian Portuguese are available. Use ?lang=en or ?lang=pt-BR before the route fragment.
+> React 19 interfaces for in-app companions and persistent bot teams. The host supplies data, authorization and a runtime. Install the beta from npm or downloadable archives or copy components from the shadcn registry. Original code is under 0BSD. Third-party terms apply separately. English and Brazilian Portuguese are available. Use ?lang=en or ?lang=pt-BR before the route fragment.
 
 ## Get started
+
+Install matching packages in a React 19 app with `npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1`. Import `@companion-kit/react/styles.css` once.
 
 - [Agent instructions](/companion-kit-ui/SKILL.md) — choose an integration and verify host boundaries.
 - [React installation](/companion-kit-ui/en/recipes/react.md) — archives, registry, styles and a controlled example.

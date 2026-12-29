@@ -1,11 +1,9 @@
 # Executar uma missão com o núcleo
 
-O pacote ESM @companion-kit/core separa o estado da sessão da interface. Baixe `companion-kit-core-0.1.0-beta.1.tgz` em `/companion-kit-ui/downloads/` no catálogo ou gere os arquivos com `pnpm package` no repositório. O código original usa a licença 0BSD. O exemplo abaixo roda em Node 22 com relógio manual, sem um provedor. A aprovação automática só serve para este ensaio com dados fictícios.
-
-Na pasta do aplicativo, coloque o arquivo em `vendor/companion-kit` e instale o núcleo. Se já instalou os dois pacotes pelo guia React, pule esta etapa.
+O núcleo roda sem React. Para este exemplo, use Node.js 22 ou superior. Se já instalou os dois pacotes pelo guia React, pule esta etapa.
 
 ```sh
-npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz
+npm install @companion-kit/core@0.1.0-beta.1
 ```
 
 Salve o exemplo em `mission.mjs` e rode `node mission.mjs`. A execução deve imprimir o título de um artefato.

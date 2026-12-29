@@ -1,8 +1,10 @@
 # Companion Kit
 
-> React 19 interfaces for in-app companions and persistent bot teams. The host supplies data, authorization and a runtime. This beta ships as downloadable archives and a shadcn registry. Original code is under 0BSD. Third-party terms apply separately. English and Brazilian Portuguese are available. Use ?lang=en or ?lang=pt-BR before the route fragment.
+> React 19 interfaces for in-app companions and persistent bot teams. The host supplies data, authorization and a runtime. This beta is available through npm, downloadable archives and a shadcn registry. Original code is under 0BSD. Third-party terms apply separately. English and Brazilian Portuguese are available. Use ?lang=en or ?lang=pt-BR before the route fragment.
 
 ## Get started
+
+Install matching packages in a React 19 app with `npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1`. Import `@companion-kit/react/styles.css` once.
 
 - [Agent instructions](/companion-kit-ui/SKILL.md) — choose an integration and verify host boundaries.
 - [React installation](/companion-kit-ui/recipes/react.md) — archives, registry, styles and a controlled example.
@@ -32,13 +34,21 @@
 
 Selecione um caminho para o seu aplicativo. Instale os pacotes para atualizar por versão ou copie o código pelo registry para adaptá-lo. O código original usa a licença 0BSD.
 
+## Instalar pelo npm
+
+Em um projeto com React 19 e React DOM 19, instale os dois pacotes na mesma versão.
+
+```sh
+npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
+```
+
 ## Idioma por área
 
 O idioma padrão é o português brasileiro. Envolva os componentes em `<CompanionLocale language="en" messages={english}>` para usar inglês. Importe `CompanionLocale` e `english` de `@companion-kit/react`. Mantenha o provedor montado para preservar o estado e alterne para `language="pt-BR"` com `messages={{}}`. O catálogo usa `examples` para traduzir também seus exemplos. [Guia em inglês](en/recipes/react.md).
 
 ## Pacotes locais
 
-Use React 19, React DOM 19 e um bundler com suporte a módulos ESM e CSS. Esta prévia usa os arquivos da versão 0.1.0-beta.1. Os dois pacotes precisam estar na mesma instalação para o npm resolver a dependência do núcleo.
+Use React 19, React DOM 19 e um bundler com suporte a módulos ESM e CSS. Esta opção usa os arquivos da versão 0.1.0-beta.1. Os dois pacotes precisam estar na mesma instalação para o npm resolver a dependência do núcleo.
 
 Abra o terminal no projeto que receberá o kit. Defina CK_ORIGIN com a origem do catálogo, com protocolo, porta quando necessária e caminho do projeto, sem barra final. O comando usa curl e shasum.
 
@@ -125,12 +135,10 @@ Use `selectedRunId` com `value` para distinguir agentes de mesmo ID. Em `Schedul
 
 # Executar uma missão com o núcleo
 
-O pacote ESM @companion-kit/core separa o estado da sessão da interface. Baixe `companion-kit-core-0.1.0-beta.1.tgz` em `/companion-kit-ui/downloads/` no catálogo ou gere os arquivos com `pnpm package` no repositório. O código original usa a licença 0BSD. O exemplo abaixo roda em Node 22 com relógio manual, sem um provedor. A aprovação automática só serve para este ensaio com dados fictícios.
-
-Na pasta do aplicativo, coloque o arquivo em `vendor/companion-kit` e instale o núcleo. Se já instalou os dois pacotes pelo guia React, pule esta etapa.
+O núcleo roda sem React. Para este exemplo, use Node.js 22 ou superior. Se já instalou os dois pacotes pelo guia React, pule esta etapa.
 
 ```sh
-npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz
+npm install @companion-kit/core@0.1.0-beta.1
 ```
 
 Salve o exemplo em `mission.mjs` e rode `node mission.mjs`. A execução deve imprimir o título de um artefato.

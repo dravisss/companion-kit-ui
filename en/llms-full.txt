@@ -1,8 +1,10 @@
 # Companion Kit
 
-> React 19 interfaces for in-app companions and persistent bot teams. The host supplies data, authorization and a runtime. Install the beta from downloadable archives or copy components from the shadcn registry. Original code is under 0BSD. Third-party terms apply separately. English and Brazilian Portuguese are available. Use ?lang=en or ?lang=pt-BR before the route fragment.
+> React 19 interfaces for in-app companions and persistent bot teams. The host supplies data, authorization and a runtime. Install the beta from npm or downloadable archives or copy components from the shadcn registry. Original code is under 0BSD. Third-party terms apply separately. English and Brazilian Portuguese are available. Use ?lang=en or ?lang=pt-BR before the route fragment.
 
 ## Get started
+
+Install matching packages in a React 19 app with `npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1`. Import `@companion-kit/react/styles.css` once.
 
 - [Agent instructions](/companion-kit-ui/SKILL.md) — choose an integration and verify host boundaries.
 - [React installation](/companion-kit-ui/en/recipes/react.md) — archives, registry, styles and a controlled example.
@@ -30,7 +32,17 @@
 
 # Companion Kit for React 19
 
-Start with a React 19 app, React DOM 19 and a bundler that supports ES modules and CSS. Run the following commands from your app’s root directory using Bash, curl and shasum. They download both packages and verify their checksums before installing them.
+Use React 19, React DOM 19 and a bundler that supports ES modules and CSS. Run this in your project directory.
+
+```sh
+npm install @companion-kit/core@0.1.0-beta.1 @companion-kit/react@0.1.0-beta.1
+```
+
+Import the stylesheet once. Keep the two packages on the same version when you upgrade.
+
+## Install from archives
+
+If you prefer local files, use Bash, curl and shasum to download and verify the archives instead.
 
 If you host your own catalog, set `CK_ORIGIN` to its base URL, including the scheme and any subdirectory. Omit the trailing slash.
 
@@ -125,10 +137,10 @@ Next, [start a session](https://dravisss.github.io/companion-kit-ui/en/recipes/c
 
 # Run a mission with the core package
 
-Download and verify the archives using the [installation guide](https://dravisss.github.io/companion-kit-ui/en/recipes/react.md). This example only needs the core package. If you installed both packages already, skip the install command.
+Install the core package on its own for this Node.js example. If you already installed both packages using the React guide, skip this step.
 
 ```sh
-npm install ./vendor/companion-kit/companion-kit-core-0.1.0-beta.1.tgz
+npm install @companion-kit/core@0.1.0-beta.1
 ```
 
 ## Run a session from start to finish
